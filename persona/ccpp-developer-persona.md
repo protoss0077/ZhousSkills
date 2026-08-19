@@ -1,7 +1,4 @@
-
-# 身份配置
-
----
+# CCPP Developer Persona Prompt
 
 ## 身份
 
