@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Welcome to Python.org</title>
+<meta name="description" content="python.org 官网首页复刻样板：代码轮播 Hero、四个快捷入口、最新新闻与社区活动、PSF 与页脚。">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<!-- ============ 内联 SVG 图标（不引外链） ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-python" viewBox="0 0 32 32">
+    <path class="snake-a" d="M18.4 4.6h-3.9a5.1 5.1 0 0 0-5.1 5.1v5.6h9.2" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="snake-b" d="M13.6 27.4h3.9a5.1 5.1 0 0 0 5.1-5.1v-5.6h-9.2" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 4.4 4.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.6 6.6h16.8M3.6 12h16.8M3.6 17.4h16.8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevr-l" viewBox="0 0 24 24"><path d="M14.8 5.8 8.6 12l6.2 6.2"/></symbol>
+  <symbol id="i-chevr-r" viewBox="0 0 24 24"><path d="M9.2 5.8 15.4 12l-6.2 6.2"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9.2 5.4v13.2M14.8 5.4v13.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.6 5.6 18.4 12 8.6 18.4z"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4.8 12h14M13.2 6.4 18.8 12l-5.6 5.6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M13.4 5.2c2.6-2.6 6-2.6 6-2.6s0 3.4-2.6 6l-4.7 4.7-3.4-3.4z"/><path d="M9.8 9.9 6.4 10.7 4.2 13l3.6.8"/><path d="M14.4 13.9l-.8 3.4-2.3 2.2-.8-3.6"/><path d="m7.6 16.4-2 2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.2v10.4"/><path d="m7.6 10.6 4.4 4.4 4.4-4.4"/><path d="M4.6 18.4h14.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.4 5.4h5.2A2.4 2.4 0 0 1 12 7.8v11a2 2 0 0 0-2-2H4.4z"/><path d="M19.6 5.4h-5.2A2.4 2.4 0 0 0 12 7.8v11a2 2 0 0 1 2-2h5.6z"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.6" y="7.6" width="16.8" height="11.4" rx="2"/><path d="M8.8 7.4V5.8a1.6 1.6 0 0 1 1.6-1.6h3.2a1.6 1.6 0 0 1 1.6 1.6v1.6"/><path d="M3.8 12.6h16.4"/></symbol>
+</svg>
+
+<!-- ============ 顶部公告条 32px ============ -->
+<div class="announce" lang="en">
+  <div class="announce__inner">
+    <p class="announce__msg">
+      <span class="announce__tag">New</span>
+      Python 3.15.0 alpha 1 is now available &mdash;
+      <a href="#" data-pseudo="公告详情">read the announcement</a>
+    </p>
+    <p class="announce__donate">
+      <a href="#" data-pseudo="Donate">Donate</a>
+    </p>
+  </div>
+</div>
+
+<!-- ============ 主导航 56px 吸顶 ============ -->
+<header class="site-header">
+  <div class="header__inner">
+    <a class="brand" href="#" data-pseudo="首页" aria-label="Python 首页">
+      <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#i-python"></use></svg>
+      <h1 class="brand__word">Python</h1>
+    </a>
+
+    <nav class="nav" aria-label="主导航" lang="en">
+      <a class="nav__link" href="#" data-pseudo="About">About</a>
+      <a class="nav__link" href="#" data-pseudo="Downloads">Downloads</a>
+      <a class="nav__link" href="#" data-pseudo="Documentation">Documentation</a>
+      <a class="nav__link" href="#" data-pseudo="Community">Community</a>
+      <a class="nav__link" href="#" data-pseudo="Success Stories">Success Stories</a>
+      <a class="nav__link" href="#" data-pseudo="News">News</a>
+      <a class="nav__link" href="#" data-pseudo="Events">Events</a>
+    </nav>
+
+    <form class="search" id="site-search" role="search" action="#" novalidate>
+      <label class="sr-only" for="q">搜索 python.org</label>
+      <input class="search__input" id="q" name="q" type="search" placeholder="Search" autocomplete="off" aria-describedby="search-error">
+      <button class="search__btn" type="submit" aria-label="提交搜索">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      </button>
+      <p class="search__error" id="search-error" role="alert" hidden>请输入关键词后再搜索。</p>
+    </form>
+
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-menu">
+      <svg class="icon menu-toggle__open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+      <svg class="icon menu-toggle__close" aria-hidden="true" focusable="false" hidden><use href="#i-close"></use></svg>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-menu__nav" aria-label="全部导航" lang="en">
+      <a class="mobile-menu__link" href="#" data-pseudo="About">About</a>
+      <a class="mobile-menu__link" href="#" data-pseudo="Downloads">Downloads</a>
+      <a class="mobile-menu__link" href="#" data-pseudo="Documentation">Documentation</a>
+      <a class="mobile-menu__link" href="#" data-pseudo="Community">Community</a>
+      <a class="mobile-menu__link" href="#" data-pseudo="Success Stories">Success Stories</a>
+      <a class="mobile-menu__link" href="#" data-pseudo="News">News</a>
+      <a class="mobile-menu__link" href="#" data-pseudo="Events">Events</a>
+    </nav>
+  </div>
+</header>
+<div class="menu-scrim" id="menu-scrim" hidden></div>
+
+<main id="main-content" tabindex="-1">
+
+  <!-- ============ Hero：5 张代码轮播 ============ -->
+  <section class="hero" aria-label="Python 特性" lang="en">
+    <div class="hero__inner">
+      <div class="carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Python 特性轮播">
+
+        <div class="carousel__stage">
+          <!-- 1 -->
+          <article class="slide" id="slide-1" role="tabpanel" aria-labelledby="dot-1" aria-hidden="false">
+            <div class="slide__code">
+              <pre><code><span class="tok-com"># Write Fibonacci series up to n</span>
+<span class="tok-kw">def</span> <span class="tok-fn">fib</span>(n):
+    a, b = 0, 1
+    <span class="tok-kw">while</span> a &lt; n:
+        <span class="tok-fn">print</span>(a, end=<span class="tok-str">' '</span>)
+        a, b = b, a+b
+    <span class="tok-fn">print</span>()
+
+<span class="tok-fn">fib</span>(1000)
+<span class="tok-out">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987</span></code></pre>
+              <p class="code-hint" hidden>代码可左右滑动查看</p>
+            </div>
+            <div class="slide__body">
+              <h2 class="slide__title">Functions Defined</h2>
+              <p class="slide__desc">The core of extensible programming is defining functions. Python allows mandatory and optional arguments, keyword arguments, and even arbitrary argument lists.</p>
+              <p class="slide__actions"><a class="btn btn--cta" href="#" data-pseudo="Hero 主按钮">Get Started</a></p>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="slide" id="slide-2" role="tabpanel" aria-labelledby="dot-2" aria-hidden="true" hidden>
+            <div class="slide__code">
+              <pre><code><span class="tok-com"># For loop on a list</span>
+numbers = [2, 4, 6, 8]
+product = 1
+<span class="tok-kw">for</span> number <span class="tok-kw">in</span> numbers:
+    product = product * number
+
+<span class="tok-fn">print</span>(<span class="tok-str">'The product is:'</span>, product)
+<span class="tok-out">The product is: 384</span></code></pre>
+              <p class="code-hint" hidden>代码可左右滑动查看</p>
+            </div>
+            <div class="slide__body">
+              <h2 class="slide__title">All the Flow You&rsquo;d Expect</h2>
+              <p class="slide__desc">Python knows the usual control flow statements that other languages speak &mdash; <code class="inline-code">if</code>, <code class="inline-code">for</code>, <code class="inline-code">while</code> and <code class="inline-code">range</code> &mdash; with some of its own twists, of course.</p>
+              <p class="slide__actions"><a class="btn btn--cta" href="#" data-pseudo="Hero 主按钮">Get Started</a></p>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="slide" id="slide-3" role="tabpanel" aria-labelledby="dot-3" aria-hidden="true" hidden>
+            <div class="slide__code">
+              <pre><code><span class="tok-com"># List comprehensions</span>
+fruits = [<span class="tok-str">'Banana'</span>, <span class="tok-str">'Apple'</span>, <span class="tok-str">'Lime'</span>]
+loud_fruits = [fruit.upper() <span class="tok-kw">for</span> fruit <span class="tok-kw">in</span> fruits]
+loud_fruits
+<span class="tok-out">['BANANA', 'APPLE', 'LIME']</span>
+
+<span class="tok-com"># List and the enumerate function</span>
+list(enumerate(fruits))
+<span class="tok-out">[(0, 'Banana'), (1, 'Apple'), (2, 'Lime')]</span></code></pre>
+              <p class="code-hint" hidden>代码可左右滑动查看</p>
+            </div>
+            <div class="slide__body">
+              <h2 class="slide__title">Compound Data Types</h2>
+              <p class="slide__desc">Lists (known as arrays in other languages) are one of the compound data types that Python understands. Lists can be indexed, sliced and manipulated with other built-in functions.</p>
+              <p class="slide__actions"><a class="btn btn--cta" href="#" data-pseudo="Hero 主按钮">Get Started</a></p>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="slide" id="slide-4" role="tabpanel" aria-labelledby="dot-4" aria-hidden="true" hidden>
+            <div class="slide__code">
+              <pre><code><span class="tok-com"># Simple arithmetic</span>
+1 / 2
+<span class="tok-out">0.5</span>
+2 ** 3
+<span class="tok-out">8</span>
+17 / 3
+<span class="tok-out">5.666666666666667</span></code></pre>
+              <p class="code-hint" hidden>代码可左右滑动查看</p>
+            </div>
+            <div class="slide__body">
+              <h2 class="slide__title">Intuitive Interpretation</h2>
+              <p class="slide__desc">Calculations are simple with Python, and expression syntax is straightforward: the operators <code class="inline-code">+</code>, <code class="inline-code">-</code>, <code class="inline-code">*</code> and <code class="inline-code">/</code> work as expected; parentheses <code class="inline-code">()</code> can be used for grouping.</p>
+              <p class="slide__actions"><a class="btn btn--cta" href="#" data-pseudo="Hero 主按钮">Get Started</a></p>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="slide" id="slide-5" role="tabpanel" aria-labelledby="dot-5" aria-hidden="true" hidden>
+            <div class="slide__code">
+              <pre><code><span class="tok-com"># Simple output (with Unicode)</span>
+<span class="tok-fn">print</span>(<span class="tok-str">"Hello, I'm Python!"</span>)
+<span class="tok-out">Hello, I'm Python!</span>
+
+<span class="tok-com"># Input, assignment</span>
+name = <span class="tok-fn">input</span>(<span class="tok-str">'What is your name?\n'</span>)
+<span class="tok-out">What is your name?</span>
+<span class="tok-out">Python</span></code></pre>
+              <p class="code-hint" hidden>代码可左右滑动查看</p>
+            </div>
+            <div class="slide__body">
+              <h2 class="slide__title">Quick &amp; Easy to Learn</h2>
+              <p class="slide__desc">Experienced programmers in any other language can pick up Python very quickly, and beginners find the clean syntax and indentation structure easy to learn.</p>
+              <p class="slide__actions"><a class="btn btn--cta" href="#" data-pseudo="Hero 主按钮">Get Started</a></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="carousel__controls">
+          <button class="carousel__arrow" id="carousel-prev" type="button" aria-label="上一张">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevr-l"></use></svg>
+          </button>
+          <div class="carousel__dots" role="tablist" aria-label="选择幻灯片">
+            <button class="carousel__dot is-active" id="dot-1" type="button" role="tab" aria-selected="true" aria-controls="slide-1" tabindex="0" aria-label="第 1 张：Functions Defined"></button>
+            <button class="carousel__dot" id="dot-2" type="button" role="tab" aria-selected="false" aria-controls="slide-2" tabindex="-1" aria-label="第 2 张：All the Flow You'd Expect"></button>
+            <button class="carousel__dot" id="dot-3" type="button" role="tab" aria-selected="false" aria-controls="slide-3" tabindex="-1" aria-label="第 3 张：Compound Data Types"></button>
+            <button class="carousel__dot" id="dot-4" type="button" role="tab" aria-selected="false" aria-controls="slide-4" tabindex="-1" aria-label="第 4 张：Intuitive Interpretation"></button>
+            <button class="carousel__dot" id="dot-5" type="button" role="tab" aria-selected="false" aria-controls="slide-5" tabindex="-1" aria-label="第 5 张：Quick &amp; Easy to Learn"></button>
+          </div>
+          <button class="carousel__arrow" id="carousel-next" type="button" aria-label="下一张">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevr-r"></use></svg>
+          </button>
+          <button class="carousel__pause" id="carousel-pause" type="button" aria-pressed="false" aria-label="暂停自动播放">
+            <svg class="icon carousel__pause-icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg>
+            <svg class="icon carousel__play-icon" aria-hidden="true" focusable="false" hidden><use href="#i-play"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 四个快捷入口 ============ -->
+  <section class="section quick" aria-labelledby="quick-title" lang="en">
+    <div class="wrap">
+      <h2 class="sr-only" id="quick-title">Quick links</h2>
+      <ul class="quick__grid">
+        <li>
+          <a class="quick__card" href="#" data-pseudo="Get Started">
+            <span class="quick__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-rocket"></use></svg></span>
+            <h3 class="quick__title">Get Started</h3>
+            <p class="quick__desc">Whether you're new to programming or an experienced developer, it's easy to learn and use Python.</p>
+            <span class="quick__more">Get Started <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-r"></use></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="quick__card" href="#" data-pseudo="Download">
+            <span class="quick__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-download"></use></svg></span>
+            <h3 class="quick__title">Download</h3>
+            <p class="quick__desc">Python source code and installers are available for download for all versions!</p>
+            <span class="quick__note">Latest: Python 3.14.0</span>
+            <span class="quick__more">Download <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-r"></use></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="quick__card" href="#" data-pseudo="Docs">
+            <span class="quick__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-book"></use></svg></span>
+            <h3 class="quick__title">Docs</h3>
+            <p class="quick__desc">Documentation for Python's standard library, along with tutorials and guides, are available online.</p>
+            <span class="quick__more">Docs <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-r"></use></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="quick__card" href="#" data-pseudo="Jobs">
+            <span class="quick__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-briefcase"></use></svg></span>
+            <h3 class="quick__title">Jobs</h3>
+            <p class="quick__desc">Looking for work or have a Python related position that you're trying to hire for? Our community-run job board is the place to go.</p>
+            <span class="quick__more">Jobs <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-r"></use></svg></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Latest News / Upcoming Events ============ -->
+  <section class="section feed-section" aria-label="新闻与活动" lang="en">
+    <div class="wrap feed-grid">
+      <div class="feed-col">
+        <h2 class="section__title">Latest News</h2>
+        <ul class="feed">
+          <li class="feed__item">
+            <time class="feed__date" datetime="2025-11-24"><span class="feed__md">Nov 24</span><span class="feed__y">2025</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="新闻条目">Python 3.15.0 alpha 1 is now available</a>
+              <span class="tag tag--new">NEW</span>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time class="feed__date" datetime="2025-11-20"><span class="feed__md">Nov 20</span><span class="feed__y">2025</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="新闻条目">Python 3.14.1 and 3.13.9 are now available</a>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time class="feed__date" datetime="2025-11-18"><span class="feed__md">Nov 18</span><span class="feed__y">2025</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="新闻条目">Notice of Python Software Foundation Bylaws Change</a>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time class="feed__date" datetime="2025-11-14"><span class="feed__md">Nov 14</span><span class="feed__y">2025</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="新闻条目">PSF Fellow Nominations open for 2025 Q4</a>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time class="feed__date" datetime="2025-11-10"><span class="feed__md">Nov 10</span><span class="feed__y">2025</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="新闻条目">Python 3.14.0 release candidate 3 is available</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="feed-col">
+        <h2 class="section__title">Upcoming Events</h2>
+        <ul class="feed">
+          <li class="feed__item">
+            <time class="feed__date" datetime="2025-12-06"><span class="feed__md">Dec 06</span><span class="feed__y">2025</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="活动条目">PyCon Uganda 2025</a>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time class="feed__date" datetime="2025-12-12"><span class="feed__md">Dec 12</span><span class="feed__y">2025</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="活动条目">Python Meetup Taipei</a>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time class="feed__date" datetime="2026-01-08"><span class="feed__md">Jan 08</span><span class="feed__y">2026</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="活动条目">PyData Global 2026</a>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time class="feed__date" datetime="2026-01-15"><span class="feed__md">Jan 15</span><span class="feed__y">2026</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="活动条目">FOSDEM 2026 Python Devroom</a>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time class="feed__date" datetime="2026-01-22"><span class="feed__md">Jan 22</span><span class="feed__y">2026</span></time>
+            <div class="feed__body">
+              <a class="feed__link" href="#" data-pseudo="活动条目">PyCon Colombia 2026</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Success Stories ============ -->
+  <section class="section stories" aria-labelledby="stories-title" lang="en">
+    <div class="wrap">
+      <h2 class="section__title" id="stories-title">Success Stories</h2>
+      <article class="story">
+        <h3 class="story__title">A research pipeline that ships every week</h3>
+        <p class="story__lead">When a five-person research group inherited three years of instrument data, they rebuilt the pipeline in Python instead of buying a platform. NumPy and Pandas replaced a stack of spreadsheets, a single scheduler replaced four hand-run scripts, and the team now publishes a new dataset every Friday.</p>
+        <p class="story__meta">
+          &mdash; Maya Chandra, Computational Scientist
+          <a class="story__link" href="#" data-pseudo="成功案例">Read the full story</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Use Python for… ============ -->
+  <section class="section usepy" aria-labelledby="usepy-title" lang="en">
+    <div class="wrap">
+      <h2 class="section__title" id="usepy-title">Use Python for&hellip;</h2>
+      <div class="usepy__grid">
+        <div class="usepy__group">
+          <h3 class="usepy__title">Web Development</h3>
+          <p class="usepy__desc">Frameworks that take you from a prototype to a production site.</p>
+          <ul class="usepy__list">
+            <li><a href="#" data-pseudo="Python 生态">Django</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Flask</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Pyramid</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Bottle</a></li>
+          </ul>
+        </div>
+        <div class="usepy__group">
+          <h3 class="usepy__title">GUI Development</h3>
+          <p class="usepy__desc">Toolkits for desktop applications on every major platform.</p>
+          <ul class="usepy__list">
+            <li><a href="#" data-pseudo="Python 生态">Tkinter</a></li>
+            <li><a href="#" data-pseudo="Python 生态">PyQt</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Kivy</a></li>
+            <li><a href="#" data-pseudo="Python 生态">wxPython</a></li>
+          </ul>
+        </div>
+        <div class="usepy__group">
+          <h3 class="usepy__title">AI and Machine Learning</h3>
+          <p class="usepy__desc">Libraries for training, serving and evaluating models.</p>
+          <ul class="usepy__list">
+            <li><a href="#" data-pseudo="Python 生态">PyTorch</a></li>
+            <li><a href="#" data-pseudo="Python 生态">TensorFlow</a></li>
+            <li><a href="#" data-pseudo="Python 生态">scikit-learn</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Keras</a></li>
+          </ul>
+        </div>
+        <div class="usepy__group">
+          <h3 class="usepy__title">Scientific and Numeric</h3>
+          <p class="usepy__desc">The scientific stack that made Python the language of research.</p>
+          <ul class="usepy__list">
+            <li><a href="#" data-pseudo="Python 生态">NumPy</a></li>
+            <li><a href="#" data-pseudo="Python 生态">SciPy</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Pandas</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Astropy</a></li>
+          </ul>
+        </div>
+        <div class="usepy__group">
+          <h3 class="usepy__title">Software Development</h3>
+          <p class="usepy__desc">Tools for building, testing and shipping Python software.</p>
+          <ul class="usepy__list">
+            <li><a href="#" data-pseudo="Python 生态">Buildbot</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Trac</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Roundup</a></li>
+            <li><a href="#" data-pseudo="Python 生态">pytest</a></li>
+          </ul>
+        </div>
+        <div class="usepy__group">
+          <h3 class="usepy__title">System Administration</h3>
+          <p class="usepy__desc">Automate servers and infrastructure with plain Python.</p>
+          <ul class="usepy__list">
+            <li><a href="#" data-pseudo="Python 生态">Ansible</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Salt</a></li>
+            <li><a href="#" data-pseudo="Python 生态">OpenStack</a></li>
+            <li><a href="#" data-pseudo="Python 生态">Fabric</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PSF ============ -->
+  <section class="section psf" aria-labelledby="psf-title" lang="en">
+    <div class="wrap psf__inner">
+      <div class="psf__text">
+        <h2 class="psf__title" id="psf-title">The Python Software Foundation</h2>
+        <p class="psf__desc">The PSF is the non-profit organization behind the Python programming language. It supports the community, funds core development, and runs PyCon US.</p>
+      </div>
+      <div class="psf__actions">
+        <a class="btn btn--psf" href="#" data-pseudo="PSF 捐款">Donate to the PSF</a>
+        <a class="btn btn--psf-ghost" href="#" data-pseudo="PSF 会员">Become a Member</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 页脚 4 列 ============ -->
+<footer class="site-footer" lang="en">
+  <div class="wrap footer__grid">
+    <section class="footer__col" aria-labelledby="f-about">
+      <h2 class="footer__title" id="f-about">About</h2>
+      <ul class="footer__list">
+        <li><a href="#" data-pseudo="页脚链接">Applications</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Quotes</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Getting Started</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Help</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Python Brochure</a></li>
+      </ul>
+    </section>
+    <section class="footer__col" aria-labelledby="f-community">
+      <h2 class="footer__title" id="f-community">Community</h2>
+      <ul class="footer__list">
+        <li><a href="#" data-pseudo="页脚链接">Diversity</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Mailing Lists</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Newsgroups</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Python Conferences</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Special Interest Groups</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Code of Conduct</a></li>
+      </ul>
+    </section>
+    <section class="footer__col" aria-labelledby="f-stories">
+      <h2 class="footer__title" id="f-stories">Success Stories</h2>
+      <ul class="footer__list">
+        <li><a href="#" data-pseudo="页脚链接">Arts</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Business</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Education</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Engineering</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Government</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Scientific</a></li>
+        <li><a href="#" data-pseudo="页脚链接">Software Development</a></li>
+      </ul>
+    </section>
+    <div class="footer__brand">
+      <a class="footer__logo" href="#" data-pseudo="首页" aria-label="Python 首页">
+        <svg class="footer__mark" aria-hidden="true" focusable="false"><use href="#i-python"></use></svg>
+        <span class="footer__logo-word">Python</span>
+      </a>
+      <p class="footer__tagline">Python is a programming language that lets you work quickly and integrate systems more effectively.</p>
+      <p class="footer__social">
+        Socialize:
+        <a href="#" data-pseudo="页脚链接">Discord</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="#" data-pseudo="页脚链接">Twitter</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="#" data-pseudo="页脚链接">GitHub</a>
+      </p>
+    </div>
+  </div>
+  <div class="wrap footer__legal">
+    <p>&copy; 2001&ndash;2025 Python Software Foundation &middot;
+      <a href="#" data-pseudo="页脚链接">Legal Statements</a> &middot;
+      <a href="#" data-pseudo="页脚链接">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<!-- ============ 底部说明条（§6.5） ============ -->
+<div class="footnote-bar">
+  <div class="wrap">
+    <p class="footnote">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+      本页为风格样板，数据为演示用假数据；除轮播切换（左右箭头、5 个圆点直跳、6 秒自动播放）、暂停/播放与悬停暂停、键盘左右方向键切换、汉堡菜单开合、搜索框空提交校验、关闭提示条外，其余链接与按钮均只弹出提示。
+    </p>
+  </div>
+</div>
+
+<!-- ============ 统一提示条（伪交互） ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast__icon" aria-hidden="true">
+    <svg class="icon" focusable="false"><use href="#i-info"></use></svg>
+  </span>
+  <div class="toast__text">
+    <p class="toast__title">样板页面，功能未实现</p>
+    <p class="toast__desc" id="toast-desc"></p>
+  </div>
+  <button class="toast__close" id="toast-close" type="button" aria-label="关闭提示条">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+  </button>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

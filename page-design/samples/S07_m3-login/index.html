@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>登录 · Zhous 账户</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#141218' : '#f7f2fa';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body class="auth">
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6.4 5.8 12 5.8 21.2 12 21.2 12 17.6 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.6 5.9A9.6 9.6 0 0 1 12 5.8c5.6 0 9.2 6.2 9.2 6.2a17 17 0 0 1-2.5 3.3"/><path d="M6.4 7.6A17.4 17.4 0 0 0 2.8 12S6.4 18.2 12 18.2a9.4 9.4 0 0 0 3.6-.7"/><path d="M10 10a2.9 2.9 0 0 0 4 4"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4"/><path d="M19.6 4.8v4.6h-4.6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21 20H3L12 3.8Z"/><path d="M12 10v4.4"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+</svg>
+
+<div class="deco-layer" aria-hidden="true">
+  <div class="deco deco--a"></div>
+  <div class="deco deco--b"></div>
+</div>
+
+<main class="stage" id="main-content" tabindex="-1">
+  <section class="card" aria-labelledby="page-title">
+
+    <div class="card__brand">
+      <span class="logo" aria-hidden="true">Z</span>
+      <span class="brand-name">Zhous</span>
+    </div>
+
+    <h1 class="card__title" id="page-title">登录 Zhous 账户</h1>
+    <p class="card__subtitle" id="page-subtitle">使用手机号或邮箱登录，或创建一个新账户</p>
+
+    <!-- 登录 / 注册 标签 -->
+    <div class="tabs" role="tablist" aria-label="登录或注册">
+      <button type="button" class="tab" id="tab-login" role="tab"
+              aria-selected="true" aria-controls="panel-login" tabindex="0">登录</button>
+      <button type="button" class="tab" id="tab-register" role="tab"
+              aria-selected="false" aria-controls="panel-register" tabindex="-1">注册</button>
+    </div>
+
+    <!-- ===== 登录面板 ===== -->
+    <div class="panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login" tabindex="0">
+      <form class="form" id="login-form" novalidate>
+
+        <div class="error-summary" id="login-summary" role="alert" hidden>
+          <p class="error-summary__title">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+            有 <strong id="login-error-count">0</strong> 处需要修改
+          </p>
+          <ul class="error-summary__list" id="login-error-list"></ul>
+        </div>
+
+        <p class="form__note">本表单所有字段均为必填</p>
+
+        <div class="textfield" data-field="login-account">
+          <input class="textfield__input" id="login-account" data-demo-value="guqinghe@zhous.com" name="account" type="text" required placeholder=" " autocomplete="username">
+          <label class="textfield__label" for="login-account">手机号或邮箱</label>
+          <p class="textfield__error" id="err-login-account" hidden></p>
+        </div>
+
+        <div class="textfield textfield--password" data-field="login-password">
+          <input class="textfield__input" id="login-password" data-demo-value="Zhous@2026" name="password" type="password" required placeholder=" " autocomplete="current-password">
+          <label class="textfield__label" for="login-password">密码</label>
+          <button type="button" class="textfield__toggle"
+                  aria-label="显示密码" aria-pressed="false">
+            <svg class="icon icon--eye" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>
+            <svg class="icon icon--eye-off" aria-hidden="true" focusable="false"><use href="#i-eye-off"></use></svg>
+          </button>
+          <p class="textfield__error" id="err-login-password" hidden></p>
+        </div>
+
+        <div class="field-row">
+          <div class="textfield" data-field="login-captcha">
+            <input class="textfield__input" id="login-captcha" data-demo-value="8421" name="captcha" type="text" inputmode="numeric"
+                   maxlength="4" required placeholder=" " autocomplete="off">
+            <label class="textfield__label" for="login-captcha">验证码</label>
+            <p class="textfield__error" id="err-login-captcha" hidden></p>
+          </div>
+          <button type="button" class="captcha" id="btn-captcha" aria-label="验证码 8421，点击换一张">
+            <span class="captcha__code" id="captcha-code">8421</span>
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-refresh"></use></svg>
+          </button>
+        </div>
+
+        <div class="row-between">
+          <label class="checkbox">
+            <input type="checkbox" name="remember">
+            <span>记住我</span>
+          </label>
+          <button type="button" class="link" data-pseudo="忘记密码">忘记密码？</button>
+        </div>
+
+        <button type="submit" class="btn btn--filled">登录</button>
+
+        <div class="divider"><span>或</span></div>
+
+        <div class="oauth-row">
+          <button type="button" class="btn btn--outlined" data-pseudo="微信登录">微信登录</button>
+          <button type="button" class="btn btn--outlined" data-pseudo="企业微信登录">企业微信登录</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ===== 注册面板 ===== -->
+    <div class="panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden tabindex="0">
+      <form class="form" id="register-form" novalidate>
+
+        <div class="error-summary" id="register-summary" role="alert" hidden>
+          <p class="error-summary__title">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+            有 <strong id="register-error-count">0</strong> 处需要修改
+          </p>
+          <ul class="error-summary__list" id="register-error-list"></ul>
+        </div>
+
+        <p class="form__note">本表单所有字段均为必填</p>
+
+        <div class="textfield" data-field="reg-name">
+          <input class="textfield__input" id="reg-name" data-demo-value="顾清和" name="name" type="text" required placeholder=" " autocomplete="name">
+          <label class="textfield__label" for="reg-name">姓名</label>
+          <p class="textfield__error" id="err-reg-name" hidden></p>
+        </div>
+
+        <div class="textfield" data-field="reg-phone">
+          <input class="textfield__input" id="reg-phone" data-demo-value="13801234567" name="phone" type="tel" required placeholder=" " autocomplete="tel">
+          <label class="textfield__label" for="reg-phone">手机号</label>
+          <p class="textfield__error" id="err-reg-phone" hidden></p>
+        </div>
+
+        <div class="textfield" data-field="reg-email">
+          <input class="textfield__input" id="reg-email" data-demo-value="guqinghe@zhous.com" name="email" type="email" required placeholder=" " autocomplete="email">
+          <label class="textfield__label" for="reg-email">邮箱</label>
+          <p class="textfield__error" id="err-reg-email" hidden></p>
+        </div>
+
+        <div class="textfield textfield--password" data-field="reg-password">
+          <input class="textfield__input" id="reg-password" data-demo-value="Zhous@2026" name="password" type="password" required placeholder=" " autocomplete="new-password"
+                 aria-describedby="hint-reg-password">
+          <label class="textfield__label" for="reg-password">密码</label>
+          <button type="button" class="textfield__toggle"
+                  aria-label="显示密码" aria-pressed="false">
+            <svg class="icon icon--eye" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>
+            <svg class="icon icon--eye-off" aria-hidden="true" focusable="false"><use href="#i-eye-off"></use></svg>
+          </button>
+          <p class="textfield__error" id="err-reg-password" hidden></p>
+        </div>
+
+        <p class="field-hint" id="hint-reg-password">至少 8 位，需同时包含字母和数字</p>
+
+        <div class="textfield textfield--password" data-field="reg-confirm">
+          <input class="textfield__input" id="reg-confirm" data-demo-value="Zhous@2026" name="confirm" type="password" required placeholder=" " autocomplete="new-password">
+          <label class="textfield__label" for="reg-confirm">确认密码</label>
+          <button type="button" class="textfield__toggle" id="toggle-reg-confirm"
+                  aria-label="显示确认密码" aria-pressed="false">
+            <svg class="icon icon--eye" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>
+            <svg class="icon icon--eye-off" aria-hidden="true" focusable="false"><use href="#i-eye-off"></use></svg>
+          </button>
+          <p class="textfield__error" id="err-reg-confirm" hidden></p>
+        </div>
+
+        <div class="field-block" data-field="reg-terms">
+          <label class="checkbox checkbox--terms">
+            <input type="checkbox" id="reg-terms" data-demo-checked="true" name="terms" required>
+            <span>我已阅读并同意 <button type="button" class="link link--inline" data-pseudo="服务条款">服务条款</button> 与 <button type="button" class="link link--inline" data-pseudo="隐私政策">隐私政策</button> </span>
+          </label>
+          <p class="textfield__error" id="err-reg-terms" hidden></p>
+        </div>
+
+        <button type="submit" class="btn btn--filled">创建账户</button>
+      </form>
+    </div>
+
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--footer theme-select--on-light">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--up" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+<p class="card__foot">
+      <a href="#" data-pseudo="服务条款">服务条款</a>
+      <span aria-hidden="true">·</span>
+      <a href="#" data-pseudo="隐私政策">隐私政策</a>
+      <span aria-hidden="true">·</span>
+      <a href="#" data-pseudo="帮助中心">帮助中心</a>
+    </p>
+  </section>
+
+  <p class="footnote">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    本页为风格样板，数据为演示用假数据；除 Tab 切换、密码显示切换、验证码换一张、即时校验、提交前校验、主题选择、关闭弹层外的操作均只弹出提示。
+  </p>
+
+  <footer class="site-foot">
+    <span>© 2026 Zhous</span>
+    <span aria-hidden="true">·</span>
+    <a href="#" data-pseudo="帮助中心">帮助中心</a>
+  </footer>
+</main>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--filled modal__ok" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

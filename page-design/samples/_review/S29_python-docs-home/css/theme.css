@@ -1,0 +1,50 @@
+/* ==========================================================================
+   S29 · python-docs-home —— 主题令牌
+   复刻对象：https://docs.python.org/zh-cn/3.15/（浅色单主题站点）
+
+   本批（S28–S31）一律单浅色：
+   - 只写一套 --color-*，color-scheme: light
+   - 不写 [data-theme] 切换、不留空暗色变量、无 theme.js
+   所以这里是颜色的唯一事实来源；main.css 只允许引用 var()。
+   色值来源：任务书 4.3 的实测与修正值；对比度为「前景 on 背景」。
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 表面（亮色：L2/L3 比 L1 暗，往里凹） ---------- */
+  --color-bg: #ffffff;                 /* 页面底 / 正文区 */
+  --color-surface: #ffffff;            /* 顶栏、页脚 */
+  --color-surface-2: #fafafa;          /* 说明条 */
+  --color-surface-3: #f5f5f5;          /* 控件按下态 */
+  --color-sidebar-bg: #f0f0f0;         /* 350px 侧栏底（原站灰） */
+  --color-topbar-bg: #ffffff;          /* 顶部导航底 */
+
+  /* ---------- 文本四级 ---------- */
+  --color-text: #222222;               /* 正文 15.91 on #fff */
+  --color-text-2: #555555;             /* 条目说明 7.46 on #fff */
+  --color-text-3: #666666;             /* 侧栏元信息 / 页脚 5.74 on #fff */
+  --color-text-disabled: #8a8a8a;      /* 仅禁用态 3.45 */
+  --color-sidebar-text: #333333;       /* 侧栏链接 11.09 on #f0f0f0 */
+
+  /* ---------- 链接（任务书 4.3 修正值） ---------- */
+  --color-link: #0072aa;               /* 5.27 on #fff */
+  --color-link-hover: #00608f;         /* 6.84 on #fff；6.00 on #f0f0f0 */
+  --color-link-visited: #0072aa;       /* 保持未访问色，避免浏览器默认紫 */
+
+  /* ---------- 边框四级 ---------- */
+  --color-divider: #e5e5e5;            /* L1：标题下边框 1.26 on #fff */
+  --color-border-container: #d9d9d9;   /* L2：顶栏、页脚、侧栏分隔 1.41 on #fff */
+  --color-border-ctl: #767676;         /* L3：可交互控件 4.54 on #fff */
+  --color-border-ctl-hover: #4d4d4d;   /* L4：hover / focus 8.45 on #fff */
+  --color-sidebar-line: #d0d0d0;       /* 侧栏导航树的连接线（装饰） */
+
+  /* ---------- 选中 / 焦点 ---------- */
+  --color-selected-bg: #e8e8e8;        /* 主题「明亮」选中底 12.98 */
+  --color-focus: #00608f;              /* 焦点环：白底 6.84 / 灰底 6.00 */
+
+  /* ---------- 提示条三件套（背景 + 边框线 + 前景） ---------- */
+  --color-warn: #8a4b00;
+  --color-warn-bg: #fff7e6;            /* 6.38 on #fff7e6 */
+  --color-warn-line: #ffd591;
+}

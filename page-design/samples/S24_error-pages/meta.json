@@ -1,0 +1,143 @@
+{
+  "id": "S24",
+  "name": "arco-error-pages",
+  "task": "错误页（404 / 500 / 网络失败）",
+  "style_source": "Arco Design",
+  "style_keywords": [
+    "低饱和蓝主色、边框极淡、留白充裕",
+    "单栏居中版心：故障场景切换 + 居中错误卡",
+    "大号错误码只给标题级用状态色，页面底色保持中性",
+    "信息行用「键 / 值」两列弱边框块，克制不抢视觉",
+    "重试走真实时序（正在重试 → 再次失败），不做假成功"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "单栏（居中）",
+  "density": "standard",
+  "color_mode": "auto",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏动作区主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "surface_2": "#fafafa",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "text_muted": "#5f6673",
+    "accent": "#165dff",
+    "accent_bg": "#e8f3ff",
+    "danger": "#b3362b",
+    "danger_bg": "#fdecea",
+    "warn": "#8a4b00",
+    "warn_bg": "#fff7e6",
+    "border_ctl": "#8c8c8c"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.6",
+    "scale": [
+      "64px",
+      "26px",
+      "22px",
+      "20px",
+      "18px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "4–8px（图标底 20px、弹层 12px）",
+  "breakpoints": [
+    1024,
+    768,
+    640,
+    480,
+    400
+  ],
+  "best_for": [
+    "站点 / 后台的 404、500、网络中断三类错误页，需要同一套视觉语言",
+    "错误页要给出「请求编号 + 发生时间 + 已尝试次数」以便对客服说明",
+    "重试无真实后端、但仍要如实展示重试过程与失败结果的样板场景"
+  ],
+  "not_for": [
+    "需要真实错误监控、自动上报与告警联动的生产错误页",
+    "需要按 HTTP 状态码细分到 401 / 403 / 429 / 503 的完整错误体系",
+    "需要展示服务健康度图表与 SLA 的状态中心页面"
+  ],
+  "interactions": [
+    "变体切换（404 页面不存在 / 500 服务异常 / 网络连接失败三个变体，点击或按 ← / → / Home / End 切换，同步 aria-selected、面板 hidden 与地址栏 hash）",
+    "重试（500 与网络失败变体：点击后进入「正在重试…」，约 1.4 秒后如实显示第 N 次尝试仍失败，并同步「已尝试 N 次」计数与时间，不假装成功）",
+    "关闭弹层（点「知道了」、按 Esc 或点遮罩关闭）",
+    "主题选择（跟随系统 / 浅色 / 深色，热切换不刷新页面并持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「工作台」「订单中心」「客户档案」",
+      "expected_result": "进入对应的业务模块",
+      "note": "样板未实现路由，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「帮助中心」",
+      "expected_result": "打开帮助中心",
+      "note": "样板未实现路由，弹提示"
+    },
+    {
+      "trigger": "点击 404 / 500 / 网络失败变体的「返回工作台」",
+      "expected_result": "回到工作台首页",
+      "note": "样板未实现路由，弹提示"
+    },
+    {
+      "trigger": "点击各变体的「联系支持」",
+      "expected_result": "打开在线客服或提交工单",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "14.63:1",
+    "body_contrast_min": "5.15:1",
+    "large_text_contrast": "6.03:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #f0f2f5 上 14.63:1；次要正文 #595959 6.25:1；辅助文字 #5f6673 在页面底色 5.15:1、在白色卡片 5.77:1；主色 #0958d9 在白卡 6.16:1、在 --color-accent-bg 5.40:1。大号错误码：主色 6.16:1、危险色 #b3362b 6.03:1、警告色 #8a4b00 6.81:1（64px 属大文本，仍远高于 3:1）。暗色：正文 #e6e6e6 在 #141414 上 16.6:1；次要 #b0b0b0 8.5:1；辅助 #a3a3a3 在 #141414 6.46:1 上下、在 #262626 5.98:1；主色 #69b1ff 在 #1f1f1f 7.25:1、在 #14304a 6.10:1；危险色 #ff7875 6.32:1。两套主题均按渲染后逐元素实测，覆盖 hover / aria-selected / focus-visible。重试按钮在 1.4 秒进行中是原生 disabled 状态，按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求。 【M1 品牌色】Arco Design 亮 accent #165dff 对白 5.19:1，暗 accent #4096ff 对 #141414 6.16:1，品牌填充白字 5.19:1。",
+    "accent_contrast": "5.19:1",
+    "accent_dark_contrast": "6.16:1",
+    "accent_strong_contrast": "5.19:1"
+  },
+  "assumptions": [
+    "主题入口位于顶栏右侧动作区（本页无侧栏，按 §18.2 允许的顶栏方案），触发器显示「当前主题：<名称>」，菜单向下展开并按视口夹取；≤640 隐藏「当前主题：」前缀、≤480 隐藏箭头，均不改变版心。",
+    "≤1024 收起主导航（错误页不需要横向导航）；≤400 再收起「帮助中心」入口与品牌副标题，375 / 320 下顶栏只留品牌与主题下拉，避免动作区挤压。",
+    "404 变体不提供「重试」——重试一个不存在的地址没有意义，只给「返回工作台」与「联系支持」；重试只出现在 500 与网络失败两个变体。",
+    "首帧画布兜底常量（#141414 / #f0f2f5）由 scripts/apply_theme.py 写入 head，属 L4-8 防白闪必需，单独登记。",
+    "三个变体共用一个 h1「页面无法访问」，各变体标题降为 h2，避免同一文档出现多个 h1；隐藏面板的 h2 不参与大纲。",
+    "变体切换用 role=tab + aria-selected + 面板 hidden，并把地址栏 hash 写成 #404 / #500 / #network；这些 hash 故意不指向任何元素 id，避免切换时浏览器自动滚动。首屏就按 hash 还原变体，切换时用 replaceState 改写（不新增历史记录），手改 hash 或前进后退也会同步回界面。",
+    "重试是按真实时序模拟（1.4 秒）：返回值只有一个「仍失败」，尝试次数与「已尝试 N 次」由同一计数器驱动，不存在第二个口径；页面不提供任何「恢复成功」的假结果。",
+    "网络失败变体的请求地址写成文本 center.zhous.example/api/v2/orders（不含 scheme），页面全文没有任何 http(s) 资源引用。",
+    "交互控件（按钮、变体标签、主题触发器）边框统一取 --color-border-ctl：亮色 #8c8c8c 对白底 3.36:1，暗色 #737373 对 #1f1f1f 3.46:1；容器（错误卡、信息块、状态条）取 --color-border-container（L2，1.13–1.30:1）。",
+    "生成器给主题触发器的是容器级边框（对顶栏底色不足 3:1），在 css/main.css 末尾按配色规范覆盖为控件级令牌；theme.css / theme.js 未手改。",
+    "弹层内只有「知道了」一个可聚焦元素，Tab / Shift+Tab 均停在它身上；Esc、遮罩、按钮三条路径关闭后焦点回到触发元素。",
+    "本页无表单字段，不涉及失焦校验与错误汇总；.is-error 一类样式未引入，避免死代码。"
+  ]
+}

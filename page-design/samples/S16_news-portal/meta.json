@@ -1,0 +1,144 @@
+{
+  "id": "S16",
+  "name": "gov-news-portal",
+  "task": "新闻门户首页（头条+次条+榜单）",
+  "style_source": "政务/门户",
+  "style_keywords": [
+    "高对比深蓝反白报头",
+    "刊头式报头：刊名 / 日期 / 期号 / 频道",
+    "头条大图 + 次条列表 + 右栏 Top5 榜单的杂志式编排",
+    "无装饰阴影，2px 直角边框与 3px 频道下划线",
+    "正文 16px、行高 1.75 的大字号阅读节奏"
+  ],
+  "layout_width_strategy": "fluid",
+  "layout_skeleton": "杂志编辑",
+  "density": "standard",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0b4f9e",
+    "accent_bg": "#e6eef8",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "16px",
+    "line_height": "1.75",
+    "scale": [
+      "40px",
+      "34px",
+      "30px",
+      "26px",
+      "22px",
+      "20px",
+      "19px",
+      "17px",
+      "16px",
+      "15px",
+      "14px",
+      "13px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "2px",
+  "breakpoints": [
+    1180,
+    900,
+    768,
+    560,
+    380
+  ],
+  "best_for": [
+    "政务门户 / 新闻门户首页，需要头条分级与榜单聚合",
+    "以「今日要闻」为核心、强调权威感与阅读密度的内容首页",
+    "需要频道切换、周期榜单与更多要闻聚合的门户型页面"
+  ],
+  "not_for": [
+    "以图片瀑布流为主的娱乐资讯站",
+    "需要无限滚动与个性化推荐的资讯流",
+    "后台数据列表与表格型任务"
+  ],
+  "interactions": [
+    "频道标签切换（要闻 / 政务 / 民生 / 产业：aria-selected 与面板同步，支持 ←/→/Home/End 与 roving tabindex）",
+    "榜单周期切换（本周 / 本月：5 条榜单的标题、来源、时间与阅读量同步更新）",
+    "更多要闻展开收起（aria-expanded 与 aria-controls 同步，展开 4 条）",
+    "回到顶部（滚动 240px 后出现，点击回到页首）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「长者版」「登录」",
+      "expected_result": "切换无障碍大字模式 / 进入统一身份认证登录",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击频道条「站内搜索」",
+      "expected_result": "展开全站搜索面板并检索",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击头条「打开头条报道」或次条「打开报道」",
+      "expected_result": "打开新闻详情页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击热读榜条目「查看榜单条目」",
+      "expected_result": "打开对应新闻详情页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页脚「关于我们」「网站声明」「无障碍说明」",
+      "expected_result": "打开对应说明页面",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "17.40:1",
+    "body_contrast_min": "5.58:1",
+    "large_text_contrast": "5.16:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1a1a1a 在 #ffffff 上 17.40:1；次要正文 #444b54 8.82:1；弱化信息 #5b6570 5.58:1；主色 #0b4f9c 8.04:1；报头反白 #ffffff 在 #0b4f9c 上 8.04:1。暗色：正文 #f0f3f7 在 #12161c 上 16.30:1，主色文字 #8ec5ff 在 #17324d 上 7.24:1，反白文字在 #1f6fbd 上 5.16:1。两套主题均在渲染后逐元素实测，覆盖 hover / aria-selected / focus-visible；禁用态控件按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求。 【M1 品牌色】政务 亮 accent #0b4f9e 对白 8.00:1，暗 accent #7ab0f5 对 #141414 8.21:1，品牌填充白字 8.00:1。",
+    "accent_contrast": "8.00:1",
+    "accent_dark_contrast": "8.21:1",
+    "accent_strong_contrast": "8.00:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏动作区主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于顶栏右侧动作区（末位），触发器显示「当前主题：<名称>」，菜单向下展开并按视口夹取；≤640 隐藏前缀、≤480 隐藏箭头，不改变版心。",
+    "首帧画布兜底常量（#12161c / #ffffff）由 scripts/apply_theme.py 注入 head，属于 L4-8 防白闪必需，单独登记。",
+    "报头使用 --color-accent-strong 实色反白，无渐变无阴影；头条封面是页面唯一渐变（accent-strong → accent-strong-active），用于代替外部图片，符合 §19.8「封面用品牌色/令牌渐变」。",
+    "频道面板与「更多要闻」内容由 js/main.js 从内置数据渲染（28 条 = 4 频道 × 6 + 4），不依赖网络；首屏可见头条 1 条 + 次条 5 条 + 榜单 5 条。",
+    "榜单与列表条目均为按钮 + 伪交互弹层，不跳转到未实现的详情页；榜单数字为演示数据，按「本周 / 本月」两组各自成立。",
+    "榜单周期 radio 触控命中区由 label 包裹（视觉控件 14px），按 §19.7 记为已知 P3 触屏取舍。"
+  ]
+}

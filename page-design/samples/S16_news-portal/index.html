@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Zhous 政务门户 · 要闻</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#12161c' : '#ffffff';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<!-- 图标符号库：内联 SVG，同一文档内 use 引用，断网可用 -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.5 20.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5.8 11.2 6.2-6.2 6.2 6.2"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="42"/><path d="M60 28v64M28 60h64"/><path d="M36 36l48 48M84 36 36 84"/></symbol>
+</svg>
+
+<!-- ============ 粘性顶栏：品牌 / 标题 / 动作区 ============ -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__text">
+        <strong class="brand__name">Zhous</strong>
+        <span class="brand__sub">政务门户</span>
+      </span>
+    </div>
+    <div class="topbar__actions">
+      <button type="button" class="linkbtn topbar__senior" data-pseudo="长者版">长者版</button>
+      <button type="button" class="linkbtn" data-pseudo="登录">登录</button>
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+    </div>
+  </div>
+</header>
+
+<!-- ============ 报头：刊名 / 日期 / 期号 ============ -->
+<div class="masthead">
+  <div class="masthead__inner">
+    <div class="masthead__brand">
+      <p class="masthead__kicker">Zhous 政务服务中心 · 政策发布与政务服务</p>
+      <h1 class="masthead__title">Zhous 政务门户</h1>
+      <p class="masthead__sub">政策发布 · 政务服务 · 数据公开 · 互动交流</p>
+    </div>
+    <div class="masthead__meta">
+      <p class="masthead__date">
+        <time datetime="2026-11-30">2026 年 11 月 30 日</time>
+        <span class="masthead__week">星期一</span>
+      </p>
+      <p class="masthead__edition">第 1,284 期 · 今日更新 28 条 · 总访问 2,846,193</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 频道导航 + 搜索入口 ============ -->
+<nav class="channelbar" aria-label="新闻频道">
+  <div class="channelbar__inner">
+    <div class="tabs" role="tablist" aria-label="新闻频道">
+      <button type="button" class="tab is-active" id="tab-top" role="tab" aria-selected="true" aria-controls="panel-top" tabindex="0">要闻</button>
+      <button type="button" class="tab" id="tab-gov" role="tab" aria-selected="false" aria-controls="panel-gov" tabindex="-1">政务</button>
+      <button type="button" class="tab" id="tab-life" role="tab" aria-selected="false" aria-controls="panel-life" tabindex="-1">民生</button>
+      <button type="button" class="tab" id="tab-biz" role="tab" aria-selected="false" aria-controls="panel-biz" tabindex="-1">产业</button>
+    </div>
+    <button type="button" class="search-entry" data-pseudo="站内搜索">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      站内搜索
+    </button>
+  </div>
+</nav>
+
+<!-- ============ 正文：头条 + 次条 + 榜单 ============ -->
+<main class="page" id="main-content" tabindex="-1">
+  <h2 class="sr-only">今日新闻</h2>
+
+  <div class="news-layout">
+
+    <div class="news-main">
+      <div class="channel" role="tabpanel" id="panel-top" aria-labelledby="tab-top"></div>
+      <div class="channel" role="tabpanel" id="panel-gov" aria-labelledby="tab-gov" hidden></div>
+      <div class="channel" role="tabpanel" id="panel-life" aria-labelledby="tab-life" hidden></div>
+      <div class="channel" role="tabpanel" id="panel-biz" aria-labelledby="tab-biz" hidden></div>
+
+      <section class="more" aria-labelledby="more-title">
+        <div class="rule-head">
+          <h2 class="rule-head__title" id="more-title">更多要闻</h2>
+          <button type="button" class="linkbtn" id="btn-more" aria-expanded="false" aria-controls="more-panel">展开全部 4 条</button>
+        </div>
+        <div class="more__panel" id="more-panel" hidden></div>
+      </section>
+    </div>
+
+    <aside class="rail" aria-label="热读榜与本月数据">
+      <section class="rank" aria-labelledby="rank-title">
+        <div class="rank__head">
+          <h2 class="rank__title" id="rank-title">热读榜</h2>
+          <form class="seg" aria-label="榜单周期">
+            <label class="seg__opt">
+              <input type="radio" name="rank-period" value="week" checked>
+              <span>本周</span>
+            </label>
+            <label class="seg__opt">
+              <input type="radio" name="rank-period" value="month">
+              <span>本月</span>
+            </label>
+          </form>
+        </div>
+        <ol class="rank__list" id="rank-list"></ol>
+        <p class="rank__note">按站内阅读量统计，每日 08:00 更新。</p>
+      </section>
+
+      <section class="stats" aria-labelledby="stats-title">
+        <h2 class="rank__title" id="stats-title">本月数据</h2>
+        <dl class="stats__list">
+          <div class="stats__item">
+            <dt>主动公开信息</dt>
+            <dd>4,286 <span>条</span></dd>
+          </div>
+          <div class="stats__item">
+            <dt>政务服务办件</dt>
+            <dd>18.7 <span>万件</span></dd>
+          </div>
+          <div class="stats__item">
+            <dt>12345 办结率</dt>
+            <dd>96.3 <span>%</span></dd>
+          </div>
+        </dl>
+        <p class="rank__note">数据来源：Zhous 政务服务中心月度公开报表。</p>
+      </section>
+    </aside>
+
+  </div>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">
+      <p class="site-foot__name">Zhous 政务门户</p>
+      <p class="site-foot__desc">主办：Zhous 政务服务中心 · 地址：Zhous 政务大道 18 号 · 邮编 200120</p>
+    </div>
+    <div class="site-foot__links">
+      <button type="button" class="linkbtn" data-pseudo="关于我们">关于我们</button>
+      <button type="button" class="linkbtn" data-pseudo="网站声明">网站声明</button>
+      <button type="button" class="linkbtn" data-pseudo="无障碍说明">无障碍说明</button>
+    </div>
+  </div>
+</footer>
+
+<p class="footnote">
+  <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+  本页为风格样板，数据为演示用假数据；除频道标签切换、榜单周期切换、更多要闻展开收起、回到顶部、关闭弹层、主题选择外的操作均只弹出提示。
+</p>
+
+<button type="button" class="backtop" id="btn-top" aria-label="回到顶部" hidden>
+  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-up"></use></svg>
+</button>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--primary" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

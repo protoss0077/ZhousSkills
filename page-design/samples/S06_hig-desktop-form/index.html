@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>编辑客户 · Zhous · Zhous CRM</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#000000' : '#ffffff';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3.6a5.6 5.6 0 0 0-5.6 5.6v3.3L4.8 16h14.4l-1.6-3.5V9.2A5.6 5.6 0 0 0 12 3.6Z"/><path d="M10 19a2.1 2.1 0 0 0 4 0"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.8" y="6.4" width="18.4" height="11.2" rx="2"/><path d="M6.4 10h.01M9.6 10h.01M12.8 10h.01M16 10h.01M8 13.8h8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21 20H3L12 3.8Z"/><path d="M12 10v4.4"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.4" r="3.2"/><path d="M3.4 19.2c0-3.1 2.6-5.2 5.8-5.2s5.8 2.1 5.8 5.2"/><path d="M15.6 5.6a3 3 0 0 1 0 5.7M17.4 14.4c1.9.6 3.2 2.2 3.2 4.4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.6h7.2L18.6 9v11.4H6V3.6Z"/><path d="M13 3.8V9h5.2"/><path d="M9 13h6M9 16.4h4"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4v-2Z"/><path d="M13.6 5.4v13.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.6 20.2h16.8"/><path d="M7.2 17V10.4M12 17V6.2M16.8 17v-4.6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3.6 7.4h16.8M3.6 16.6h16.8"/><circle cx="9" cy="7.4" r="2.1"/><circle cx="15.4" cy="16.6" r="2.1"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.6h11L20.4 8v12.4H5V3.6Z"/><path d="M8.4 3.8v5.4h6.4V3.8"/><path d="M8.4 20.2v-5.6h7.2v5.6"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ============ 左栏：模块导航（固定 240px） ============ -->
+  <aside class="nav" aria-label="主导航">
+    <div class="nav__brand">
+      <span class="nav__logo" aria-hidden="true">云</span>
+      <span class="nav__brand-text">
+        <strong>Zhous CRM</strong>
+        <span>企业版 · 生产</span>
+      </span>
+    </div>
+
+    <nav class="nav__list" aria-label="业务模块">
+      <p class="nav__group">客户</p>
+      <ul>
+        <li>
+          <a class="nav__link is-active" href="#" data-pseudo="客户档案">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg>
+            客户档案
+          </a>
+        </li>
+        <li>
+          <a class="nav__link" href="#" data-pseudo="合同管理">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"></use></svg>
+            合同管理
+          </a>
+        </li>
+        <li>
+          <a class="nav__link" href="#" data-pseudo="工单中心">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ticket"></use></svg>
+            工单中心
+          </a>
+        </li>
+      </ul>
+      <p class="nav__group">数据</p>
+      <ul>
+        <li>
+          <a class="nav__link" href="#" data-pseudo="经营报表">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chart"></use></svg>
+            经营报表
+          </a>
+        </li>
+        <li>
+          <a class="nav__link" href="#" data-pseudo="系统设置">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"></use></svg>
+            系统设置
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <p class="nav__foot">Ctrl / ⌘ + S 保存</p>
+  </aside>
+
+  <!-- ============ 右栏：单栏正文 ============ -->
+  <div class="main">
+    <header class="topbar">
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+
+  <nav class="breadcrumb" aria-label="面包屑">
+        <ol>
+          <li><a href="#" data-pseudo="客户档案">客户</a></li>
+          <li><a href="#" data-pseudo="Zhous 档案">Zhous</a></li>
+          <li aria-current="page">编辑</li>
+        </ol>
+      </nav>
+
+      <div class="topbar__actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-shortcuts"
+                aria-expanded="false" aria-controls="shortcut-panel">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-keyboard"></use></svg>
+          快捷键
+          <kbd>?</kbd>
+        </button>
+        <button type="button" class="icon-btn" aria-label="帮助中心" data-pseudo="帮助中心">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-help"></use></svg>
+        </button>
+        <button type="button" class="icon-btn icon-btn--badge" aria-label="通知中心，1 条未读" data-pseudo="通知中心">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"></use></svg>
+          <span class="badge" aria-hidden="true">1</span>
+        </button>
+        <button type="button" class="user-chip" data-pseudo="账号菜单" aria-label="账号菜单，当前登录 沈知微">
+          <span class="avatar" aria-hidden="true">沈</span>
+          <span class="user-chip__name">沈知微</span>
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="main-content" tabindex="-1">
+
+      <form class="record" id="customer-form" novalidate>
+
+        <!-- 记录头 -->
+        <div class="record__head">
+          <div class="record__title-block">
+            <p class="eyebrow">客户档案 · CUS-2026-0142</p>
+            <h1 class="record__title">编辑客户 · Zhous</h1>
+            <p class="record__meta">最后更新 2026-11-25 09:12 · 客户成功 沈知微</p>
+          </div>
+          <div class="record__actions">
+            <button type="button" class="btn btn--default" data-pseudo="保存草稿">保存草稿</button>
+            <button type="button" class="btn btn--default" data-pseudo="取消编辑">取消</button>
+            <button type="submit" class="btn btn--primary" id="btn-save">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-save"></use></svg>
+              保存
+              <kbd>⌘S</kbd>
+            </button>
+          </div>
+        </div>
+
+        <!-- 状态条 -->
+        <div class="statusbar">
+          <p class="statusbar__state" id="dirty-state" aria-live="polite">未修改</p>
+          <p class="statusbar__hint">
+            <kbd>Enter</kbd> 下一个字段 · <kbd>Alt</kbd>+<kbd>1–4</kbd> 跳分组 · <kbd>?</kbd> 快捷键
+          </p>
+        </div>
+
+        <!-- 错误汇总 -->
+        <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+          <p class="error-summary__title">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+            有 <strong id="error-count">0</strong> 处需要修改，保存前请先处理
+          </p>
+          <ul class="error-summary__list" id="error-list"></ul>
+        </div>
+
+        <!-- ===== 分组 1：基本信息 ===== -->
+        <section class="group" data-group="1" aria-labelledby="h-basic">
+          <div class="group__head">
+            <h2 class="group__title" id="h-basic">基本信息</h2>
+            <span class="group__hint">Alt + 1</span>
+          </div>
+
+          <div class="row" data-field="customer-name">
+            <label class="row__label" for="customer-name">客户名称 <span class="req" aria-hidden="true">*</span></label>
+            <div class="row__control">
+              <input class="input" id="customer-name" name="customerName" type="text" required
+                     data-demo-value="Zhous" autocomplete="organization" aria-describedby="hint-customer-name">
+              <p class="row__hint" id="hint-customer-name">与营业执照保持一致</p>
+              <p class="row__error" id="err-customer-name" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="short-name">
+            <label class="row__label" for="short-name">客户简称</label>
+            <div class="row__control">
+              <input class="input" id="short-name" name="shortName" type="text" placeholder="列表与报表中显示的名称">
+            </div>
+          </div>
+
+          <div class="row" data-field="industry">
+            <label class="row__label" for="industry">所属行业 <span class="req" aria-hidden="true">*</span></label>
+            <div class="row__control">
+              <span class="select-wrap">
+                <select class="select" id="industry" name="industry" required data-demo-value="数据服务">
+                  <option value="">请选择</option>
+                  <option value="数据服务">数据服务</option>
+                  <option value="智能制造">智能制造</option>
+                  <option value="零售消费">零售消费</option>
+                  <option value="金融服务">金融服务</option>
+                  <option value="医疗健康">医疗健康</option>
+                </select>
+              </span>
+              <p class="row__error" id="err-industry" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="level">
+            <span class="row__label" id="label-level">客户等级 <span class="req" aria-hidden="true">*</span></span>
+            <div class="row__control">
+              <div class="choice-row" role="radiogroup" aria-labelledby="label-level">
+                <label class="choice">
+                  <input type="radio" name="level" value="标准" required id="level-standard">
+                  <span>标准</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="level" value="重点">
+                  <span>重点</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="level" value="战略">
+                  <span>战略</span>
+                </label>
+              </div>
+              <p class="row__error" id="err-level" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="source">
+            <label class="row__label" for="source">客户来源</label>
+            <div class="row__control">
+              <span class="select-wrap select-wrap--short">
+                <select class="select" id="source" name="source">
+                  <option value="">请选择</option>
+                  <option value="转介绍">转介绍</option>
+                  <option value="官网咨询">官网咨询</option>
+                  <option value="行业展会">行业展会</option>
+                  <option value="其他">其他</option>
+                </select>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 分组 2：联系与地址 ===== -->
+        <section class="group" data-group="2" aria-labelledby="h-contact">
+          <div class="group__head">
+            <h2 class="group__title" id="h-contact">联系与地址</h2>
+            <span class="group__hint">Alt + 2</span>
+          </div>
+
+          <div class="row" data-field="contact-name">
+            <label class="row__label" for="contact-name">联系人 <span class="req" aria-hidden="true">*</span></label>
+            <div class="row__control">
+              <input class="input" id="contact-name" name="contactName" type="text" required
+                     data-demo-value="顾清和" autocomplete="name" placeholder="姓名">
+              <p class="row__error" id="err-contact-name" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="contact-phone">
+            <label class="row__label" for="contact-phone">手机号 <span class="req" aria-hidden="true">*</span></label>
+            <div class="row__control">
+              <input class="input input--num" id="contact-phone" name="contactPhone" type="tel" required
+                     data-demo-value="13801234567" autocomplete="tel" placeholder="11 位手机号">
+              <p class="row__error" id="err-contact-phone" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="contact-email">
+            <label class="row__label" for="contact-email">邮箱 <span class="req" aria-hidden="true">*</span></label>
+            <div class="row__control">
+              <input class="input" id="contact-email" name="contactEmail" type="email" required
+                     data-demo-value="guqinghe@zhous.com" autocomplete="email" placeholder="name@company.com">
+              <p class="row__error" id="err-contact-email" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="province">
+            <label class="row__label" for="province">省市 <span class="req" aria-hidden="true">*</span></label>
+            <div class="row__control">
+              <span class="select-wrap select-wrap--short">
+                <select class="select" id="province" name="province" required data-demo-value="上海">
+                  <option value="">请选择</option>
+                  <option value="上海">上海</option>
+                  <option value="北京">北京</option>
+                  <option value="广东">广东</option>
+                  <option value="浙江">浙江</option>
+                  <option value="四川">四川</option>
+                </select>
+              </span>
+              <p class="row__error" id="err-province" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="address">
+            <label class="row__label" for="address">详细地址</label>
+            <div class="row__control">
+              <input class="input" id="address" name="address" type="text" placeholder="街道、门牌号、楼层">
+            </div>
+          </div>
+
+          <div class="row" data-field="postcode">
+            <label class="row__label" for="postcode">邮编</label>
+            <div class="row__control">
+              <input class="input input--num" id="postcode" name="postcode" type="text" inputmode="numeric"
+                     maxlength="6" placeholder="6 位数字" aria-describedby="err-postcode">
+              <p class="row__error" id="err-postcode" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 分组 3：计费与合同 ===== -->
+        <section class="group" data-group="3" aria-labelledby="h-billing">
+          <div class="group__head">
+            <h2 class="group__title" id="h-billing">计费与合同</h2>
+            <span class="group__hint">Alt + 3</span>
+          </div>
+
+          <div class="row" data-field="contract-no">
+            <label class="row__label" for="contract-no">合同编号 <span class="req" aria-hidden="true">*</span></label>
+            <div class="row__control">
+              <input class="input input--num" id="contract-no" name="contractNo" type="text" required
+                     data-demo-value="HT-2026-0518" placeholder="HT-年份-4 位序号">
+              <p class="row__error" id="err-contract-no" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="amount">
+            <label class="row__label" for="amount">合同金额（元） <span class="req" aria-hidden="true">*</span></label>
+            <div class="row__control">
+              <input class="input input--num" id="amount" name="amount" type="number" required min="1" step="1"
+                     data-demo-value="128000" placeholder="请输入合同金额">
+              <p class="row__error" id="err-amount" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="billing">
+            <span class="row__label" id="label-billing">计费方式 <span class="req" aria-hidden="true">*</span></span>
+            <div class="row__control">
+              <div class="choice-row" role="radiogroup" aria-labelledby="label-billing">
+                <label class="choice">
+                  <input type="radio" name="billing" value="年付" required id="billing-yearly" checked>
+                  <span>年付</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="billing" value="月付">
+                  <span>月付</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" data-field="credit-limit">
+            <label class="row__label" for="credit-limit">信用额度（元）</label>
+            <div class="row__control">
+              <input class="input input--num" id="credit-limit" name="creditLimit" type="number" min="0" step="1"
+                     placeholder="可不填，默认 0" aria-describedby="hint-credit-limit err-credit-limit">
+              <p class="row__hint" id="hint-credit-limit">用于账期客户的风控校验</p>
+              <p class="row__error" id="err-credit-limit" hidden></p>
+            </div>
+          </div>
+
+          <div class="row" data-field="effective-date">
+            <label class="row__label" for="effective-date">生效日期 <span class="req" aria-hidden="true">*</span></label>
+            <div class="row__control">
+              <input class="input input--num" id="effective-date" name="effectiveDate" type="text"
+                     inputmode="numeric" placeholder="YYYY-MM-DD" required
+                     data-demo-value="2026-12-01" aria-describedby="hint-effective-date err-effective-date">
+              <p class="row__hint" id="hint-effective-date">格式：2026-12-01</p>
+              <p class="row__error" id="err-effective-date" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 分组 4：偏好与备注 ===== -->
+        <section class="group" data-group="4" aria-labelledby="h-prefs">
+          <div class="group__head">
+            <h2 class="group__title" id="h-prefs">偏好与备注</h2>
+            <span class="group__hint">Alt + 4</span>
+          </div>
+
+          <div class="row" data-field="language">
+            <label class="row__label" for="language">首选语言</label>
+            <div class="row__control">
+              <span class="select-wrap select-wrap--short">
+                <select class="select" id="language" name="language">
+                  <option value="简体中文">简体中文</option>
+                  <option value="繁体中文">繁体中文</option>
+                  <option value="English">English</option>
+                </select>
+              </span>
+            </div>
+          </div>
+
+          <div class="row" data-field="notify">
+            <span class="row__label" id="label-notify">通知方式</span>
+            <div class="row__control">
+              <div class="choice-row choice-row--wrap" role="group" aria-labelledby="label-notify">
+                <label class="choice">
+                  <input type="checkbox" name="notify" value="邮件" checked>
+                  <span>邮件</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="notify" value="短信">
+                  <span>短信</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="notify" value="站内信">
+                  <span>站内信</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" data-field="remark">
+            <label class="row__label" for="remark">备注</label>
+            <div class="row__control">
+              <textarea class="input textarea" id="remark" name="remark" rows="3" maxlength="200"
+                        placeholder="客户偏好、交付约束等，仅内部可见"></textarea>
+              <p class="row__hint"><span id="remark-counter">0</span> / 200 字</p>
+            </div>
+          </div>
+
+          <div class="row row--advanced-toggle">
+            <span class="row__label"></span>
+            <div class="row__control">
+              <button type="button" class="btn btn--text btn--sm" id="btn-advanced"
+                      aria-expanded="false" aria-controls="advanced-fields">
+                <span data-label>展开高级字段</span>
+                <svg class="icon icon--sm caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="advanced" id="advanced-fields" hidden>
+            <div class="row" data-field="invoice-title">
+              <label class="row__label" for="invoice-title">发票抬头</label>
+              <div class="row__control">
+                <input class="input" id="invoice-title" name="invoiceTitle" type="text" placeholder="默认与客户名称一致">
+              </div>
+            </div>
+            <div class="row" data-field="tax-no">
+              <label class="row__label" for="tax-no">税务登记号</label>
+              <div class="row__control">
+                <input class="input input--num" id="tax-no" name="taxNo" type="text" maxlength="20" placeholder="纳税人识别号">
+              </div>
+            </div>
+            <div class="row" data-field="consultant">
+              <label class="row__label" for="consultant">专属顾问</label>
+              <div class="row__control">
+                <input class="input" id="consultant" name="consultant" type="text" placeholder="工号或姓名">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 底部保存条 -->
+        <div class="savebar">
+          <button type="button" class="btn btn--text btn--sm" id="btn-reset">重置</button>
+          <p class="savebar__hint">
+            <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>S</kbd> 保存并校验
+          </p>
+        </div>
+
+      </form>
+
+      <p class="footnote">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+        本页为风格样板，数据为演示用假数据；除即时校验、提交前校验、Ctrl+S 保存校验、Enter 字段间前进、Alt 跳分组、快捷键面板、未保存修改提示、展开高级字段、重置表单、主题选择、关闭弹层外的操作均只弹出提示。
+      </p>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ 快捷键面板 ============ -->
+<section class="shortcut-panel" id="shortcut-panel" aria-label="快捷键" hidden>
+  <h2 class="shortcut-panel__title">键盘快捷键</h2>
+  <dl class="shortcut-panel__list">
+    <div class="shortcut"><dt><kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>S</kbd></dt><dd>保存并校验</dd></div>
+    <div class="shortcut"><dt><kbd>Enter</kbd></dt><dd>移动到下一个字段</dd></div>
+    <div class="shortcut"><dt><kbd>Alt</kbd> + <kbd>1–4</kbd></dt><dd>跳到对应分组</dd></div>
+    <div class="shortcut"><dt><kbd>?</kbd></dt><dd>打开 / 关闭快捷键面板</dd></div>
+    <div class="shortcut"><dt><kbd>Esc</kbd></dt><dd>关闭面板或弹层</dd></div>
+    <div class="shortcut"><dt><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>前后移动焦点</dd></div>
+  </dl>
+</section>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--primary modal__ok" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

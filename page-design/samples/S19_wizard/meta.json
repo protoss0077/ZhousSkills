@@ -1,0 +1,135 @@
+{
+  "id": "S19",
+  "name": "wizard",
+  "task": "多步向导（步骤条+表单）",
+  "style_source": "Ant Design",
+  "style_keywords": [
+    "蓝主色、边框清晰",
+    "单栏 960px 版心",
+    "顶部四步步骤条",
+    "信息密度中等、8px 节奏",
+    "校验与进度同一口径"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "单栏 + 步骤条",
+  "density": "standard",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0958d9",
+    "accent_bg": "#e8f1ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5715",
+    "scale": [
+      "28px",
+      "24px",
+      "20px",
+      "19px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "6px",
+  "breakpoints": [
+    768,
+    1024,
+    1440
+  ],
+  "best_for": [
+    "项目立项、开户、报销等需要分步收集信息的流程",
+    "字段较多、需要先完成前一步再进入下一步的表单",
+    "桌面与移动端都要可用的申请向导"
+  ],
+  "not_for": [
+    "字段很少、一屏即可完成的一次性表单",
+    "需要强引导插画或教学式分步的产品",
+    "必须离线提交并保证数据持久化的业务系统"
+  ],
+  "interactions": [
+    "上一步/下一步切换（保留已填数据，切换后聚焦新步骤第一个字段）",
+    "表单字段校验（失焦即时提示，改对即时清除，aria-invalid 与错误文案同步）",
+    "确认页汇总同步（返回修改后再次进入确认页，汇总按当前输入重算）",
+    "必填进度计数（8 项必填，进度条与校验共用同一套规则）",
+    "保存草稿（真实写入本机浏览器 localStorage，提示未提交服务器）",
+    "关闭弹层（Esc / 知道了 / 点遮罩）",
+    "主题切换（跟随系统 / 浅色 / 深色，热切换并持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击「项目服务台首页」",
+      "expected_result": "返回 Zhous 项目服务台首页",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击「帮助」",
+      "expected_result": "打开填写帮助",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「提交申请」",
+      "expected_result": "前端整表校验通过后弹「样板页面，功能未实现」提示，不创建申请、不进入第 4 步；步骤条保持第 3 步。",
+      "note": "伪交互只演示校验与反馈，不调用真实接口。"
+    },
+    {
+      "trigger": "点击页脚「隐私政策」「服务协议」",
+      "expected_result": "打开政策文本",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.48:1",
+    "body_contrast_min": "4.77:1",
+    "large_text_contrast": "14.70:1（亮）/ 14.76:1（暗）",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #ffffff 上 16.48:1；次要文字 #595959 7.00:1；最低正文级为 #666a72 在 #e8f1ff 上 4.77:1（当前步骤说明），在 #fafafa 上 5.20:1。暗色：正文 #e6e6e6 在 #141414 上 14.76:1；最低为 #a3a3a3 在 #14304a 上 5.37:1。完成态标签 #0d6b3f on #e6f7ee（5.92:1），暗色 #7ddba0 on #12281b（9.30:1）。非文本边界：输入 / 选择 / 默认按钮 / 图标按钮 / 主题触发器描边亮色 #666a72 on #ffffff 5.43:1，暗色 #a3a3a3 on #1f1f1f 6.53:1；焦点 #0958d9 on #ffffff 6.16:1（暗色 #69b1ff on #1f1f1f 7.33:1），错误 #b3362b on #ffffff 6.04:1（暗色 #ff7875 on #1f1f1f 6.43:1）。两套主题均按渲染后逐元素实测；禁用态控件按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求。 【M1 品牌色】Ant Design 亮 accent #0958d9 对白 6.16:1，暗 accent #69b1ff 对 #141414 8.19:1，品牌填充白字 6.16:1。",
+    "accent_contrast": "6.16:1",
+    "accent_dark_contrast": "8.19:1",
+    "accent_strong_contrast": "6.16:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "responsive 策略：960px 单栏版心，≤768 表单改单列、步骤条 2×2；≤640 收起品牌文字、≤480 收起保存草稿文字、≤420 收起顶栏标题，375 / 320 下无横向溢出，主题入口仍完整可达。",
+    "第 4 步「完成」只在真实提交被受理后才会进入；本样板提交走统一伪交互，因此步骤条保留第 4 步「未开始」，并在表单底部明确说明不会产生受理编号。",
+    "「保存草稿」真实写入本机 localStorage（仅本设备、不提交服务器），提示文案如实说明，不冒充服务端写入结果。",
+    "data-demo-checked=\"true\" 是自动校验器的填充钩子，用于把确认复选框置为勾选以测试合法提交；页面初始仍未勾选，避免替用户默认确认。",
+    "320 紧凑方案：≤640 隐藏品牌文字、≤480 隐藏保存草稿文字、≤420 隐藏顶栏标题；320 下顶栏保留 logo、草稿图标、帮助图标与主题触发器，页面无横向溢出（verify 320 档已验）。",
+    "主题入口放在顶栏动作区（无侧栏页面），触发器显示「当前主题：<名称>」，菜单向下展开；主题只改颜色，不改宽度、间距、字号与断点。",
+    "首帧画布兜底常量由 scripts/apply_theme.py 注入，属 L4-8 必需项。"
+  ]
+}

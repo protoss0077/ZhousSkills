@@ -1,0 +1,138 @@
+{
+  "id": "S09",
+  "name": "antd-docs",
+  "task": "文档站（侧导航+正文+右目录）",
+  "style_source": "Ant Design",
+  "style_keywords": [
+    "三栏：文档树 + 正文 + 本页目录",
+    "紧凑字号与 8px 栅格",
+    "左侧导航搜索 + 分组折叠",
+    "代码块与 Tab 示例",
+    "窄屏侧导航变抽屉"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "三栏",
+  "density": "compact",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0958d9",
+    "accent_bg": "#e8f1ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5714",
+    "scale": [
+      "30px",
+      "22px",
+      "19px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 8,
+  "radius": "6px",
+  "breakpoints": [
+    640,
+    1024,
+    1200
+  ],
+  "best_for": [
+    "API 参考、开发者文档、产品手册",
+    "需要长目录树 + 页内目录双导航的内容站",
+    "以代码示例为主、需要复制与多语言示例的技术文档"
+  ],
+  "not_for": [
+    "营销落地页与展示型页面",
+    "信息密度低、只有一两段内容的轻量说明",
+    "需要强视觉冲击的品牌页面"
+  ],
+  "interactions": [
+    "文档搜索（输入关键词过滤左侧导航，匹配分组自动展开；无结果时显示空状态，可一键清除）",
+    "分组折叠（左侧导航分组展开 / 收起，aria-expanded 与列表显隐同步）",
+    "页内目录跳转（点击右侧目录跳到对应章节，滚动时目录项高亮 scrollspy 并同步 aria-current）",
+    "请求示例 Tab 切换（cURL / Node.js / Python，ARIA tabs 面板与 tabindex 同步）",
+    "代码复制（复制成功后按钮显示「已复制」，失败显示「复制失败」，1.6 秒后复位）",
+    "版本切换（v2.4 / v2.3 / v1.9，切换后头部版本标签、变更提示与 page_size 参数说明同步更新）",
+    "抽屉开合（≤1024 侧导航变抽屉，按钮 aria-expanded 同步，Esc / 遮罩 / 点导航项关闭）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「搜索文档」「更新日志」「下载 SDK」「通知中心」「账号菜单」",
+      "expected_result": "打开全局搜索 / 更新日志 / SDK 下载页 / 通知面板 / 账号菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击左侧导航中的其他文档链接（统一提示「打开其他文档」）",
+      "expected_result": "跳转到对应的文档页",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击面包屑「文档首页」「API 参考」",
+      "expected_result": "返回文档首页 / API 参考列表",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击正文底部「反馈问题」「编辑此页」",
+      "expected_result": "打开反馈表单 / 文档编辑页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击品牌与页脚「开放平台首页」「内容规范」",
+      "expected_result": "回到开放平台首页 / 打开内容规范",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.48:1",
+    "body_contrast_min": "4.83:1",
+    "large_text_contrast": "16.48:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #ffffff 上 16.48:1，弱提示最低约 4.8:1；链接 #0958d9 6.16:1。暗色：正文 #e6e6e6 在 #1f1f1f 上约 13.2:1，次要 #b0b0b0 约 7.9:1，链接 #69b1ff 约 6.9:1，行内代码 #ff7875 约 5.5:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / aria-checked / focus-visible 等交互态；禁用态按 WCAG 1.4.3 不计入。 【M1 品牌色】Ant Design 亮 accent #0958d9 对白 6.16:1，暗 accent #69b1ff 对 #141414 8.19:1，品牌填充白字 6.16:1。",
+    "accent_contrast": "6.16:1",
+    "accent_dark_contrast": "8.19:1",
+    "accent_strong_contrast": "6.16:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；左侧文档导航顶部主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于左侧文档导航顶部（搜索框下方），触发器显示「当前主题：<名称>」，菜单向下展开；375 下打开抽屉即可操作。",
+    "主题只改颜色，不改文档三栏宽、正文排版、代码高亮层级与断点。",
+    "代码块/行内代码的语义色由令牌映射（danger/primary 等），深色下保持对比度。",
+    "Ant 1px 细边框登记为 WCAG 1.4.11 已知豁免；首帧画布兜底常量为 L4-8 必需。"
+  ]
+}

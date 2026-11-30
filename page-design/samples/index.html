@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>样板库 · Page Design Samples</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- 图标符号库：内联 SVG，断网可用 -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.7 4.7"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="7" height="7" rx="1.2"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.2"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.2"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.6" y="8.6" width="11.8" height="11.8" rx="1.8"/><path d="M15.4 8.6V5.4a1.8 1.8 0 0 0-1.8-1.8H5.4a1.8 1.8 0 0 0-1.8 1.8v8.2a1.8 1.8 0 0 0 1.8 1.8h3.2"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.6 4.5h5.9v5.9M19.5 4.5 11 13"/><path d="M18.6 14.2v4.4a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2V7.4a2 2 0 0 1 2-2h4.4"/></symbol>
+  <symbol id="i-empty" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="36" rx="4"/><path d="M18 25h28M18 33h20M18 41h12"/><circle cx="45" cy="40" r="7"/><path d="m50 45 5 5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <button type="button" class="icon-btn topbar__menu" id="btn-menu"
+          aria-label="打开风格族导航" aria-expanded="false" aria-controls="sider">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+  </button>
+
+  <div class="brand">
+    <span class="brand__logo" aria-hidden="true">样</span>
+    <h1 class="brand__title">样板库<span class="brand__tail"> · Page Design Samples</span></h1>
+    <span class="brand__count" id="total-badge" aria-label="共 31 个样板">31</span>
+  </div>
+
+  <div class="searchbox">
+    <label class="sr-only" for="q">搜索样板（编号、名称或任务）</label>
+    <svg class="searchbox__icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+    <input class="searchbox__input" id="q" type="search" name="q"
+           placeholder="搜索编号 / 名称 / 任务" autocomplete="off" spellcheck="false">
+    <button type="button" class="searchbox__clear" id="btn-search-clear"
+            aria-label="清空搜索" hidden>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+
+  <div class="segmented" role="group" aria-label="视图切换">
+    <button type="button" class="segmented__item" data-view="grid"
+            aria-pressed="true" aria-label="网格视图" title="网格视图">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-grid"></use></svg>
+      <span class="segmented__text">网格</span>
+    </button>
+    <button type="button" class="segmented__item" data-view="list"
+            aria-pressed="false" aria-label="列表视图" title="列表视图">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg>
+      <span class="segmented__text">列表</span>
+    </button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sider" id="sider" aria-label="风格族导航">
+    <div class="sider__head">
+      <p class="sider__title">风格族</p>
+      <button type="button" class="icon-btn sider__close" id="btn-sider-close"
+              aria-label="关闭风格族导航">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <nav class="sider__nav" id="sider-nav" aria-label="按风格族筛选"></nav>
+    <div class="sider__foot">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="sider-status">31 / 31 已交付</span>
+    </div>
+  </aside>
+  <div class="sider-scrim" id="sider-scrim" data-sider-close hidden></div>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="page-head">
+      <div>
+        <h2 class="page-head__title">全部样板</h2>
+        <p class="page-head__desc">7 个风格族 · 31 个页面样板。搜索、按风格族与任务类型叠加筛选，点击卡片在抽屉内实时预览页面本身（可交互），并查看规格。</p>
+      </div>
+      <span class="page-head__status">
+        <span class="status-dot" aria-hidden="true"></span>
+        31 个已交付
+      </span>
+    </div>
+
+    <section class="workspace" aria-label="样板列表">
+      <div class="filterbar">
+        <div class="chips" id="chips" role="group" aria-label="任务类型筛选"></div>
+        <div class="filterbar__meta">
+          <span class="result" id="result-count" role="status" aria-live="polite">共 31 个样板</span>
+          <button type="button" class="btn btn--text btn--sm" id="btn-reset" hidden>重置筛选</button>
+        </div>
+      </div>
+
+      <div class="view" id="view-grid">
+        <div class="cards" id="cards"></div>
+      </div>
+
+      <div class="view view-list" id="view-list" hidden>
+        <div class="listhead" aria-hidden="true">
+          <span>缩略图</span>
+          <span>编号</span>
+          <span>名称 / 风格</span>
+          <span>任务</span>
+          <span>骨架</span>
+          <span>状态</span>
+        </div>
+        <div class="rows" id="rows"></div>
+      </div>
+
+      <div class="empty" id="empty" hidden>
+        <svg class="icon empty__art" aria-hidden="true" focusable="false"><use href="#i-empty"></use></svg>
+        <h3 class="empty__title" id="empty-title">没有匹配的样板</h3>
+        <p class="empty__desc" id="empty-desc">当前条件下没有结果，试着换个编号、名称或任务关键词。</p>
+        <div class="empty__actions">
+          <button type="button" class="btn btn--default" id="btn-empty-search" hidden>清空搜索</button>
+          <button type="button" class="btn btn--primary" id="btn-empty-reset">清除全部筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footnote">
+      本页为样板库索引，31 个样板全部已交付。搜索、风格族筛选、任务类型筛选、视图切换、截图抽屉、Esc / 遮罩 / × 关闭、打开页面与复制路径均为真实交互；缩略图与抽屉大图均截自各样板 1440px 整页。
+    </p>
+  </main>
+</div>
+
+<!-- 截图抽屉 -->
+<div class="drawer-layer" id="drawer" hidden>
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" id="drawer-panel" role="dialog" aria-modal="true"
+       aria-labelledby="drawer-title" aria-describedby="drawer-task" tabindex="-1">
+    <header class="drawer__head">
+      <div class="drawer__heading">
+        <p class="drawer__eyebrow">
+          <span class="drawer__id" id="drawer-id">S01</span>
+          <span class="drawer__sep" aria-hidden="true">·</span>
+          <span id="drawer-style">Ant Design</span>
+          <span class="tag tag--ok">已交付</span>
+        </p>
+        <h2 class="drawer__title" id="drawer-title">antd-table</h2>
+        <p class="drawer__task" id="drawer-task">数据列表/表格</p>
+      </div>
+      <button type="button" class="icon-btn drawer__close" id="drawer-close"
+              aria-label="关闭截图详情">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+
+    <div class="drawer__body" id="drawer-body">
+      <figure class="drawer__figure">
+        <span class="drawer__shot drawer__shot--live">
+          <iframe id="drawer-frame" title="" loading="lazy"></iframe>
+        </span>
+        <figcaption class="drawer__caption">实时渲染 · 1440px 宽 · 可在抽屉内滚动查看（页面内交互同样可用）</figcaption>
+      </figure>
+
+      <dl class="specs">
+        <div class="specs__row">
+          <dt class="specs__key">骨架</dt>
+          <dd class="specs__value" id="spec-skeleton">—</dd>
+        </div>
+        <div class="specs__row">
+          <dt class="specs__key">密度</dt>
+          <dd class="specs__value" id="spec-density">—</dd>
+        </div>
+        <div class="specs__row">
+          <dt class="specs__key">宽度</dt>
+          <dd class="specs__value" id="spec-width">—</dd>
+        </div>
+        <div class="specs__row">
+          <dt class="specs__key">配色</dt>
+          <dd class="specs__value" id="spec-color">—</dd>
+        </div>
+        <div class="specs__row specs__row--last">
+          <dt class="specs__key">字体</dt>
+          <dd class="specs__value" id="spec-font">—</dd>
+        </div>
+        <div class="specs__row specs__row--last">
+          <dt class="specs__key">WCAG</dt>
+          <dd class="specs__value" id="spec-wcag">—</dd>
+        </div>
+      </dl>
+    </div>
+
+    <footer class="drawer__foot">
+      <a class="btn btn--primary" id="drawer-open" href="#" target="_blank" rel="noopener">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg>
+        打开页面
+      </a>
+      <button type="button" class="btn btn--default" id="drawer-copy">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>
+        复制路径
+      </button>
+      <span class="drawer__path" id="drawer-path">—</span>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{
+  "id": "S02",
+  "name": "arco-cardlist",
+  "task": "数据列表/表格（卡片视图切换）",
+  "style_source": "Arco Design",
+  "style_keywords": [
+    "低饱和灰阶",
+    "留白充裕",
+    "边框极淡 #e5e6eb",
+    "4px 圆角",
+    "主色只用在关键动作"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "双栏 + 卡片",
+  "density": "standard",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#165dff",
+    "accent_bg": "#e8f3ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5715",
+    "scale": [
+      "24px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 8,
+  "radius": "4px",
+  "breakpoints": [
+    640,
+    820,
+    960,
+    1024,
+    1200,
+    1440
+  ],
+  "best_for": [
+    "项目、资源、商品等需要封面或摘要预览的列表",
+    "同一份数据要在卡片与表格之间切换浏览",
+    "视觉噪音要低、留白要足的内容型后台"
+  ],
+  "not_for": [
+    "字段极多、需要横向逐列比对的密集表格（S01 更合适）",
+    "移动端优先的极致紧凑布局",
+    "强营销视觉的品牌展示页"
+  ],
+  "interactions": [
+    "关键词搜索（项目名 / 编号 / 负责人），输入停 200ms 自动生效",
+    "状态下拉筛选",
+    "部门下拉筛选",
+    "排序方式切换（最近更新 / 进度 / 名称）",
+    "切换视图（卡片 / 列表），两个视图共用同一份筛选与分页状态",
+    "点「重置」清空筛选条件",
+    "空状态下点「清除筛选条件」",
+    "分页翻页",
+    "点「刷新」重新加载（骨架屏 700ms）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "≤1024 时打开、关闭侧边抽屉（含 Esc 与点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击侧边栏「素材库」「模板中心」「数据概览」「报表中心」「团队成员」「审批流程」「系统设置」",
+      "expected_result": "跳转到对应模块页面",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击面包屑「首页」「内容中心」",
+      "expected_result": "返回对应的上级页面",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「帮助中心」",
+      "expected_result": "打开帮助文档面板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「通知中心」",
+      "expected_result": "打开项目通知面板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「账号菜单」",
+      "expected_result": "打开账号、设置、退出登录下拉菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「新建项目」",
+      "expected_result": "打开新建项目表单（名称、部门、负责人、起止日期）",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「批量导入」",
+      "expected_result": "打开项目表格文件上传对话框并解析",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击卡片标题或行内「查看详情」",
+      "expected_result": "进入项目详情页，查看里程碑与文档",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击卡片右上「更多操作」",
+      "expected_result": "展开归档、复制、转移负责人等操作菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击行内「删除」",
+      "expected_result": "二次确认后删除该项目",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.13:1",
+    "body_contrast_min": "4.62:1",
+    "large_text_contrast": "16.13:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1d2129 在 #ffffff 上 16.13:1；全量文本最低 4.62:1（选中导航标签），正文段落最低 5.43:1（#666a72）。暗色：正文 #e5e6eb 在 #232324 上约 12.2:1，次要 #c9cdd4 约 8.9:1，链接 #6aa1ff 约 5.6:1；全量文本最低 5.19:1（主按钮白字）。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / aria-checked / focus-visible 等交互态；禁用态按 WCAG 1.4.3 不活动组件不计入。 【M1 品牌色】Arco Design 亮 accent #165dff 对白 5.19:1，暗 accent #4096ff 对 #141414 6.16:1，品牌填充白字 5.19:1。",
+    "accent_contrast": "5.19:1",
+    "accent_dark_contrast": "6.16:1",
+    "accent_strong_contrast": "5.19:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；左下角侧栏页脚主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "本页侧栏背景跟随 --color-bg（浅色主题为 #ffffff、深色主题为 #232324），不是恒深区域；主题选择器位于侧栏页脚并使用浅色页脚变体（theme-select--on-light）。",
+    "主题入口位于左下角侧栏页脚，触发器显示「当前主题：<名称>」，菜单向上展开；宽度策略仍为 responsive，主题只改颜色不改布局。",
+    "Arco 默认 1px 细边框对白底对比度低于 3:1：作为密集列表的视觉分隔，交互控件在焦点/选中态另有 2px 主色描边与 aria 状态，按 WCAG 1.4.11 登记为已知豁免。",
+    "卡片封面使用品牌色渐变（深色下同样保持品牌色相），不随主题反转为浅色；头像描边环使用卡片表面色，随主题变化。"
+  ]
+}

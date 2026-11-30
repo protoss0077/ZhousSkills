@@ -1,0 +1,139 @@
+{
+  "id": "S06",
+  "name": "hig-desktop-form",
+  "task": "数据录入/表单（桌面感，键盘优先）",
+  "style_source": "Apple HIG",
+  "style_keywords": [
+    "固定 1240 布局",
+    "细发丝边框",
+    "左标签右控件",
+    "快捷键可发现",
+    "字号层级清晰"
+  ],
+  "layout_width_strategy": "fixed",
+  "layout_skeleton": "双栏 + 单栏",
+  "density": "comfortable",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0058c7",
+    "accent_bg": "#e5f0ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5715",
+    "scale": [
+      "26px",
+      "16px",
+      "14px",
+      "13px",
+      "12px",
+      "11px"
+    ]
+  },
+  "spacing_base": 8,
+  "radius": "12px",
+  "breakpoints": [
+    1240,
+    1440
+  ],
+  "best_for": [
+    "桌面端客户 / 合同资料的编辑表单",
+    "面向熟练用户、需要键盘操作与快捷键的录入场景",
+    "字段较多但希望一屏内高密度呈现的桌面后台"
+  ],
+  "not_for": [
+    "手机等窄屏设备（fixed 策略会出横向滚动，属预期）",
+    "触屏为主的场景",
+    "只有两三个字段的轻量表单"
+  ],
+  "interactions": [
+    "失焦即时校验（必填 / 格式 / 数值范围），错误显示在对应行下方",
+    "输入时自动重新校验，修正后错误即时消失",
+    "点「保存」做提交前校验：有错时顶部汇总错误并把焦点移到错误汇总容器，全部通过才弹提示",
+    "Ctrl+S 保存校验（⌘+S 同效）：与点「保存」走同一套提交前校验",
+    "Enter 字段间前进（文本类字段范围内），到最后一个字段后聚焦保存按钮",
+    "Alt 跳分组（1–4 跳到对应分组并聚焦第一个字段，分组短暂高亮）",
+    "「?」打开 / 关闭快捷键面板，Esc 或点面板外也可关闭",
+    "未保存修改提示：输入后状态条显示「有未保存的修改」",
+    "展开高级字段 / 收起（发票抬头、税务登记号、专属顾问）",
+    "重置表单：清空全部输入、清除错误并恢复「未修改」状态",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击侧边栏「客户档案」「合同管理」「工单中心」「经营报表」「系统设置」",
+      "expected_result": "跳转到对应业务模块",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击面包屑「客户」「Zhous 档案」",
+      "expected_result": "返回客户列表 / 打开客户档案，并保留未保存提示",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「帮助中心」「通知中心」「账号菜单」",
+      "expected_result": "打开帮助文档 / 通知面板 / 账号菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「保存草稿」",
+      "expected_result": "暂存当前修改，稍后继续编辑",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「取消编辑」",
+      "expected_result": "放弃修改并返回客户档案",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.83:1",
+    "body_contrast_min": "4.66:1",
+    "large_text_contrast": "16.83:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1d1d1f 在 #ffffff 上 16.83:1；次要文本 #6e6e73 在 #f5f5f7 上 4.66:1（全页最低）。暗色：正文 #f5f5f7 在 #1c1c1e 上约 15.6:1，次要 #a1a1a6 约 6.6:1，链接 #6cb2ff 约 7.7:1，错误 #ff7b72 约 6.7:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / 错误 / focus-visible 等交互态；表单控件默认边框已提升到 #8e8e93（≥3:1），禁用态按 WCAG 1.4.3 不活动组件不计入。 【M1 品牌色】Apple HIG 亮 accent #0058c7 对白 6.52:1，暗 accent #6cb2ff 对 #141414 8.29:1，品牌填充白字 6.52:1。",
+    "accent_contrast": "6.52:1",
+    "accent_dark_contrast": "8.29:1",
+    "accent_strong_contrast": "6.52:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "本页为 fixed 桌面版心（1240px），不做响应式断点；主题入口放在顶栏品牌与面包屑之间，375 视口下也在首屏可见。",
+    "主题入口触发器显示「当前主题：<名称>」，菜单向下展开；主题只改颜色，不改版心、栅格、间距与任何尺寸。",
+    "表单错误态（边框/汇总条）使用令牌 --danger-*，深色下 ≥4.5:1；禁用态按 WCAG 1.4.3 不计入。",
+    "HIG 发丝线（rgba 黑）映射为 --color-border 实色 1px，宽度不变；首帧画布兜底常量为 L4-8 必需，单独登记。"
+  ]
+}

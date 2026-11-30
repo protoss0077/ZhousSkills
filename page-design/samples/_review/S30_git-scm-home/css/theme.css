@@ -1,0 +1,89 @@
+/* ==========================================================================
+   S30 · git-scm-home —— 主题令牌（单浅色）
+   复刻对象：git-scm.com 首页（暖米底 + 衬线字体的浅色站点）
+
+   本批（S28–S31）一律单浅色，因此：
+   - 只写一套 --color-*，:root 里声明 color-scheme: light
+   - 没有 [data-theme] 切换、没有 theme.js、没有 apply_theme.py、没有暗色变量
+   - 本文件是颜色的唯一事实来源；css/main.css 只许引用 var()，不写裸色值
+
+   色值来源：《S28-S31与汇总页任务书》第 5 章（git-scm 实测值 + 必修对比度）。
+   注释里的「a on b」是 WCAG 对比度实测值（前景 on 背景）。
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 表面四级（暖米系：L2/L3 比 L1 略暗，往里凹） ---------- */
+  --color-bg: #f0efe7;                 /* L0 页面底：暖米，不是冷白 */
+  --color-surface: #ffffff;            /* L1 搜索面板、移动菜单、提示条（顶栏已改用 --color-bg） */
+  --color-surface-2: #faf9f3;          /* L2 入口卡、Pro Git 与版本面板 */
+  --color-surface-3: #e9e6d9;          /* L3 hover 底、控件按下底 */
+
+  /* ---------- 文本四级 ---------- */
+  --color-text: #33302a;               /* 正文 11.40 on #f0efe7 / 12.47 on #faf9f3 */
+  --color-text-2: #55524a;             /* 次文本 6.76 on #f0efe7 / 6.24 on #e9e6d9 */
+  --color-text-3: #6e6a61;             /* 辅助文本 4.67 on #f0efe7 / 5.11 on #faf9f3 */
+  --color-text-disabled: #9e9a8d;      /* 仅禁用态 2.81 on #fff，不计入正文对比度 */
+  --color-text-on-accent: #ffffff;     /* 白 on #b83a20 = 5.73 */
+
+  /* ---------- 边框四级（亮色：边框比背景暗） ---------- */
+  --color-divider: #bdbbb0;            /* L1 装饰分隔线 1.67，只做线不做文字 */
+  --color-border-container: #d6d3c6;   /* L2 容器 / 区块外框 1.30 on #f0efe7 */
+  --color-border-ctl: #847f70;         /* L3 可交互控件 / 可点卡片 3.47 on #f0efe7、3.79 on #faf9f3 */
+  --color-border-ctl-hover: #55524a;   /* L4 hover 7.40 on #faf9f3 */
+
+  /* ---------- Git 橙（标志色） ---------- */
+  --color-git-orange: #f14e32;         /* 3.10 on #f0efe7：只用于图标、装饰、24px+ 粗体大字 */
+  --color-git-orange-text: #b83a20;    /* 正文级橙字 4.97 on #f0efe7、5.43 on #faf9f3 */
+  --color-git-orange-text-hover: #9c2f19; /* 6.42 on #f0efe7 */
+  --color-accent: #b83a20;             /* 橙底按钮：白字 5.73 */
+  --color-accent-hover: #9c2f19;       /* hover 底：白字 7.41 */
+
+  /* ---------- 链接青（不是橙） ---------- */
+  --color-link: #02708a;               /* 4.94 on #f0efe7、5.40 on #faf9f3、5.70 on #fff */
+  --color-link-hover: #01566b;         /* 7.15 on #f0efe7 */
+  --color-link-on-footer: #02647b;     /* 5.05 on #e2dfd1（页脚深米底专用） */
+  --color-link-on-footer-hover: #01566b; /* 6.17 on #e2dfd1 */
+
+  /* ---------- 页脚（深米底） ---------- */
+  --color-footer-bg: #e2dfd1;
+  --color-footer-text: #33302a;        /* 9.84 on #e2dfd1 */
+  --color-footer-text-2: #57534a;      /* 5.73 on #e2dfd1 */
+  --color-footer-rule: #c9c5b5;        /* 页脚内分隔线 */
+
+  /* ---------- 焦点环 ---------- */
+  --color-focus: #b83a20;              /* 4.97 on 页底 / 5.73 on #fff / 4.29 on 页脚 */
+
+  /* ---------- Pro Git 书封（纯 CSS 画的装饰物） ---------- */
+  --color-book-cover: #b83a20;
+  --color-book-spine: #8f2c17;         /* 书脊：白字 8.27 */
+  --color-book-band: #f14e32;          /* 装饰横带 */
+  --color-book-edge: #f6f2e6;          /* 书页断面 */
+
+  /* ---------- 分支插画 ---------- */
+  --color-illus-main: #b83a20;         /* 主干线 4.97 on 页底 */
+  --color-illus-branch: #02708a;       /* 特性分支 4.94 */
+  --color-illus-muted: #bdbbb0;        /* 待合并虚线（装饰，不承载信息） */
+  --color-illus-node: #faf9f3;         /* 提交点填充 */
+
+  /* ---------- 状态三件套（背景 + 边框线 + 前景） ---------- */
+  --color-success: #0d6b3f;
+  --color-success-bg: #e6f7ee;
+  --color-success-line: #b6e6cb;
+  --color-warn: #8a4b00;               /* 提示条文字 6.38 on #fff7e6 */
+  --color-warn-bg: #fff7e6;
+  --color-warn-line: #ffd591;
+  --color-danger: #a52c1c;             /* 搜索错误 6.69 on #faf9f3 */
+  --color-danger-bg: #fdecea;
+  --color-danger-line: #f5c2be;
+  --color-info: #01566b;
+  --color-info-bg: #e6f2f4;
+  --color-info-line: #b6dbe1;
+
+  /* ---------- 阴影 / 遮罩（rgba 只允许出现在本文件） ---------- */
+  --shadow-card: 0 1px 2px rgba(51, 48, 42, 0.05), 0 4px 12px rgba(51, 48, 42, 0.06);
+  --shadow-inset: inset 0 1px 2px rgba(51, 48, 42, 0.07);
+  --shadow-pop: 0 8px 24px rgba(51, 48, 42, 0.18);
+  --color-scrim: rgba(43, 42, 36, 0.45);
+}

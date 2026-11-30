@@ -1,0 +1,153 @@
+{
+  "id": "S23",
+  "name": "m3-empty-states",
+  "task": "空状态（首次使用/无数据/无权限）",
+  "style_source": "Material 3",
+  "style_keywords": [
+    "大圆角单卡片居中空态",
+    "中性灰线稿插画（无彩色）",
+    "分段控件切换三种空态",
+    "胶囊主按钮与描边次按钮",
+    "演示列表证明空态可真实恢复"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "单栏（居中）",
+  "density": "comfortable",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "surface_2": "#fafafa",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "text_tertiary": "#5f6673",
+    "accent": "#6750a4",
+    "accent_bg": "#f2ecf9",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "info": "#0958d9",
+    "border_ctl": "#8c8c8c",
+    "border_container": "#e5e5e5",
+    "empty_art": "#c3c9d2"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.6",
+    "scale": [
+      "34px",
+      "26px",
+      "24px",
+      "22px",
+      "20px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "28px",
+  "breakpoints": [
+    1024,
+    720,
+    640,
+    480,
+    360
+  ],
+  "best_for": [
+    "新用户第一次进入工作区、还没有任何项目时的引导",
+    "筛选条件过窄导致列表为空的恢复路径",
+    "成员访问受限时说明原因、申请权限并返回的边界状态"
+  ],
+  "not_for": [
+    "需要展示大量数据行与批量操作的后台列表页",
+    "以错误码、请求失败与重试为主的错误页",
+    "需要彩色插画或品牌插画体系的营销页"
+  ],
+  "interactions": [
+    "空态变体切换（顶部分段控件：首次使用 / 无数据 / 无权限；点击与 ←/→/Home/End 切换，aria-selected、hidden 与焦点同步）",
+    "载入示例项目（首次使用空态的「查看示例项目」，显示 6 个演示项目）",
+    "清除筛选（无数据空态的「清除筛选」，显示全部 6 个演示项目）",
+    "返回空状态（演示项目列表的「返回空状态」，回到当前变体的空态）",
+    "返回项目空间（无权限空态的「返回项目空间」，切回首次使用空态）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "interactions_note": "interactions 与底部说明条「除……外」清单逐项同序对应；pseudo_interactions 为其余需要后端或路由的动作。",
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「帮助中心」",
+      "expected_result": "打开帮助中心文档",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页头「新建项目」",
+      "expected_result": "打开创建项目表单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击首次使用空态「创建第一个项目」",
+      "expected_result": "打开创建项目表单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击无数据空态「创建项目」",
+      "expected_result": "打开创建项目表单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击无权限空态「申请访问权限」",
+      "expected_result": "提交项目访问权限申请",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "14.70:1",
+    "body_contrast_min": "5.02:1",
+    "large_text_contrast": "14.70:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #f0f2f5 上 14.70:1，在 #ffffff 上 16.48:1；次要文本 #595959 在 #f0f2f5 上 6.25:1；辅助文本 #5f6673 在 #ffffff 上 5.78:1；主色文字最低为选中态勾选 #0958d9 在 #dbe9ff 上 5.02:1。暗色：正文 #e6e6e6 在 #141414 上 14.76:1，在 #1f1f1f 上 13.21:1；次要文本 #b0b0b0 在 #262626 上 6.98:1、在 #141414 上 8.49:1；辅助文本 #a3a3a3 在 #1f1f1f 上 6.53:1；主色文字最低 #69b1ff 在 #173a58 上 5.24:1。两套主题按渲染后逐元素核对，覆盖 hover / aria-selected / focus-visible / 主题菜单 / 弹层等状态；本页无禁用态控件，未使用 WCAG 1.4.3 非活动组件豁免。 【M1 品牌色】Material 3 亮 accent #6750a4 对白 6.44:1，暗 accent #cfbcff 对 #141414 10.78:1，品牌填充白字 6.44:1。",
+    "accent_contrast": "6.44:1",
+    "accent_dark_contrast": "10.78:1",
+    "accent_strong_contrast": "6.44:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏动作区主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于顶栏右侧动作区（本页无应用级侧栏页脚），触发器显示「当前主题：<名称>」，菜单向下展开并按视口夹取；≤640 隐藏「当前主题：」前缀，≤480 隐藏箭头，≤360 隐藏工作区名称，只压缩顶栏，不改版心与断点。",
+    "首帧画布兜底常量（#141414 / #f0f2f5）由 scripts/apply_theme.py 注入 head，属于防白闪必需，单独登记。",
+    "三种空态在同一个 index.html 内用分段控件与 role=tabpanel 切换，不改变 URL hash；本页没有页内锚点导航，skip-link 指向 #main-content，其 scroll-margin-top 由 js/main.js 按顶栏实际高度动态写入 --sticky-offset。",
+    "空态真实可达：无数据空态点「清除筛选」显示全部 6 个演示项目，首次使用空态点「查看示例项目」显示同一份演示数据；演示列表为内存状态，刷新后回到首次使用空态，不写 localStorage，避免截图与演示状态漂移。",
+    "空状态插画全部为中性灰线稿 SVG，颜色来自 --color-empty-art（亮 #c3c9d2 / 暗 #4d4d4d），不使用彩色插画、渐变封面或位图。",
+    "控件边框统一使用 --color-border-ctl，容器边框统一使用 --color-border-container；生成器给主题触发器默认的容器级边框已按配色规范用 html body 提高优先级覆盖为控件级，并给主题菜单补容器级边框。",
+    "本页无表单控件、无图表、无 Canvas，因此未注册 themechange 重绘监听；主题切换只改变颜色，不改变宽度、间距、字号、圆角与断点。",
+    "无数据空态的筛选条件为「状态：进行中 · 负责人：林雨桐（我）」。演示数据中林雨桐的项目为「已完成」，因此命中 0 / 6；清除筛选后为 6 / 6，计数与渲染条数一致。",
+    "触屏 ≤640 将按钮、分段控件、主题触发器与主题菜单项的最小高度提升到 44px；桌面主题触发器维持生成器的 28–36px，属桌面密集控件可放行的 P3 项。",
+    "本页无禁用态控件；css/main.css 仍保留 .btn:disabled 样式以覆盖完整状态定义，不参与对比度判定。",
+    "辅助文本 --color-text-3 只落在表面色（顶栏、卡片、菜单）上，页面底色上的说明文字一律使用 --color-text-2，避免 text-3 在浅色页底接近 4.5:1 边缘。",
+    "生成器给主题触发器在 ≤480 / ≤360 的内联 padding 为 2px / 6px，静态校验 V06 会报 1 条非 4 倍数建议；该段由 scripts/apply_theme.py 生成、未手改，属已知 P3。"
+  ]
+}

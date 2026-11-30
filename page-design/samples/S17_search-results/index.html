@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>检索结果 · Zhous 公开信息检索</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#17171a' : '#f7f8fa';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<!-- 图标符号库：内联 SVG，同一文档内 use 引用，断网可用 -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.5 20.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.4 6.4 11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+  <symbol id="i-empty" viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="40" rx="4"/><path d="M18 24h28M18 32h28M18 40h16"/><circle cx="45" cy="43" r="8"/><path d="m51 49 5 5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6.4h16M7.2 12h9.6M10.4 17.6h3.2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.8 5.8 8.6 12l6.2 6.2"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.2 5.8 15.4 12l-6.2 6.2"/></symbol>
+</svg>
+
+<!-- ============ 粘性顶栏：品牌 / 标题 / 动作区 ============ -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__text">
+        <strong class="brand__name">Zhous</strong>
+        <span class="brand__sub">公开信息检索</span>
+      </span>
+    </div>
+
+    <nav class="topnav" aria-label="主导航">
+      <button type="button" class="topnav__item" data-pseudo="政策库">政策库</button>
+      <button type="button" class="topnav__item" data-pseudo="数据集市">数据集市</button>
+      <button type="button" class="topnav__item" data-pseudo="帮助中心">帮助中心</button>
+    </nav>
+
+    <div class="topbar__actions">
+      <button type="button" class="btn btn--ghost topbar__login" data-pseudo="登录">登录</button>
+      <button type="button" class="btn btn--primary btn--sm" data-pseudo="高级检索">高级检索</button>
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+    </div>
+  </div>
+</header>
+
+<main class="page" id="main-content" tabindex="-1">
+
+  <!-- ============ 搜索区 ============ -->
+  <section class="searchband" aria-labelledby="page-title">
+    <h1 class="page-title" id="page-title">检索结果</h1>
+    <form class="searchbar" id="search-form" role="search">
+      <svg class="icon searchbar__icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      <label class="sr-only" for="q">检索关键词</label>
+      <input class="searchbar__input" id="q" name="q" type="search" autocomplete="off"
+             placeholder="输入关键词、文号或事项名称，例如「数据开放」">
+      <button type="button" class="searchbar__clear" id="btn-clear-q" aria-label="清空关键词">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+      </button>
+      <button type="submit" class="btn btn--primary searchbar__submit">搜索</button>
+    </form>
+    <p class="searchband__hint">检索范围：全部公开信息 · 当前演示数据 18 条 · 支持按分类、时间与状态组合筛选</p>
+  </section>
+
+  <!-- ============ 双栏：筛选 + 结果列表 ============ -->
+  <div class="search-layout">
+
+    <aside class="filters" aria-labelledby="filters-title">
+      <div class="filters__head">
+        <h2 class="filters__title" id="filters-title">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-filter"></use></svg>
+          筛选
+        </h2>
+        <button type="button" class="filters__toggle" id="btn-filter-toggle"
+                aria-expanded="true" aria-controls="filters-body">
+          <span class="filters__toggle-text">收起</span>
+          <svg class="icon icon--sm filters__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+        </button>
+      </div>
+
+      <div class="filters__body" id="filters-body">
+        <form class="filters__form" id="filters">
+          <fieldset class="fgroup">
+            <legend class="fgroup__title">分类</legend>
+            <label class="opt">
+              <input class="opt__input" type="checkbox" name="cat" value="policy">
+              <span class="opt__label">政策文件</span>
+              <span class="opt__count" data-cat-count="policy">6</span>
+            </label>
+            <label class="opt">
+              <input class="opt__input" type="checkbox" name="cat" value="guide">
+              <span class="opt__label">办事指南</span>
+              <span class="opt__count" data-cat-count="guide">5</span>
+            </label>
+            <label class="opt">
+              <input class="opt__input" type="checkbox" name="cat" value="catalog">
+              <span class="opt__label">数据目录</span>
+              <span class="opt__count" data-cat-count="catalog">4</span>
+            </label>
+            <label class="opt">
+              <input class="opt__input" type="checkbox" name="cat" value="news">
+              <span class="opt__label">新闻动态</span>
+              <span class="opt__count" data-cat-count="news">3</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend class="fgroup__title">时间</legend>
+            <label class="opt">
+              <input class="opt__input" type="radio" name="time" value="any" checked>
+              <span class="opt__label">全部时间</span>
+            </label>
+            <label class="opt">
+              <input class="opt__input" type="radio" name="time" value="7">
+              <span class="opt__label">近 7 天</span>
+            </label>
+            <label class="opt">
+              <input class="opt__input" type="radio" name="time" value="30">
+              <span class="opt__label">近 30 天</span>
+            </label>
+            <label class="opt">
+              <input class="opt__input" type="radio" name="time" value="365">
+              <span class="opt__label">近一年</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="fgroup">
+            <legend class="fgroup__title">状态</legend>
+            <label class="sr-only" for="status">内容状态</label>
+            <select class="select" id="status" name="status">
+              <option value="">全部状态</option>
+              <option value="active">现行有效</option>
+              <option value="deprecated">已废止</option>
+              <option value="draft">征求意见</option>
+            </select>
+          </fieldset>
+
+          <button type="button" class="btn btn--default filters__clear" id="btn-clear-filters">清除全部条件</button>
+        </form>
+      </div>
+    </aside>
+
+    <section class="results-wrap" aria-labelledby="results-title">
+      <h2 class="sr-only" id="results-title">结果列表</h2>
+
+      <div class="results-head">
+        <p class="results-count" id="result-count" aria-live="polite">共 18 条结果</p>
+        <p class="results-page" id="page-info">第 1–6 条 · 共 3 页</p>
+        <button type="button" class="btn btn--text results-sub" data-pseudo="订阅此检索">订阅此检索</button>
+      </div>
+
+      <ol class="results" id="cards"></ol>
+
+      <div class="empty" id="empty" hidden>
+        <svg class="empty__art" aria-hidden="true" focusable="false"><use href="#i-empty"></use></svg>
+        <h2 class="empty__title" id="empty-title">没有找到匹配的结果</h2>
+        <p class="empty__desc" id="empty-desc">换一个关键词，或清除全部条件后重新检索。</p>
+        <button type="button" class="btn btn--primary" id="btn-clear-empty">清除全部条件</button>
+      </div>
+
+      <nav class="pager" id="pager" aria-label="分页导航"></nav>
+    </section>
+
+  </div>
+
+  <p class="footnote">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    本页为风格样板，数据为演示用假数据；除关键词搜索、分类筛选、时间筛选、状态筛选、清除筛选、折叠筛选、分页翻页、关闭弹层、主题选择外的操作均只弹出提示。
+  </p>
+
+</main>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--primary" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

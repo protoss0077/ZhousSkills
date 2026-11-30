@@ -1,0 +1,221 @@
+{
+  "id": "S30",
+  "name": "git-scm-home",
+  "task": "官网首页（复刻）",
+  "style_source": "Site Fidelity",
+  "style_keywords": [
+    "暖米底 #f0efe7 + 衬线字体，开发者站点里极少见的组合",
+    "Git 橙 #f14e32 只做图标、装饰与大字，正文级橙字压到 #b83a20",
+    "链接是青色 #02708a，不是橙色",
+    "版心只有 940px，留白克制",
+    "Hero 右侧手绘风格的分支合并插画（内联 SVG）"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "通栏 Hero + 2×3 参考卡与右列版本卡",
+  "density": "comfortable",
+  "color_mode": "light",
+  "task_type": "content",
+  "font_tone": "serif",
+  "interaction_policy": "partial",
+  "site_fidelity": {
+    "source_url": "https://git-scm.com/",
+    "reference_screenshot": "../_newsites/screens/git-scm_1440.png",
+    "reference_note": "本工作区没有 samples/_review/_newsites/ 素材目录，也没有 references/site-fidelity.md（原站截图、整页图、手机图、visual_tokens.json 全部缺失）。页面按《S28-S31与汇总页任务书》第 5 章的文字规格、色值与逐字文案还原：暖米底 #f0efe7、衬线字体、940px 版心、橙 #f14e32 与青链接 #02708a；概览结构按修复任务书 M3 的文字规格改为 2×3 参考卡 + 右侧 Latest source release 卡片。未联网取材，未使用任何外部图片或字体文件。",
+    "deviations": [
+      "链接青：原站 #0388a6（3.59:1）→ #02708a（4.94:1），保住青色相，全站链接统一用这一个值",
+      "次要文字：原站 #9a9994（2.47:1）→ #6e6a61（4.67:1）；更浅的 #bdbbb0（1.67:1）只留给分隔线，不再做文字",
+      "正文级橙字：原站 #f14e32（3.10:1）→ #b83a20（4.97:1）；#f14e32 只用于图标、装饰和 24px 以上粗体大字（h1「Git」88px 3.10:1、页头字标 26px 700 3.57:1，均达大字 3:1 阈值）",
+      "橙底按钮：按任务书定为 #b83a20 底 + 白字（5.73:1），原站橙底白字不达标",
+      "正文排版：原站 14px / 22px → 15px / 1.75（中文说明条与混排内容需要更松的行距）",
+      "字体：原站自托管字体不引外链 → 衬线降级栈 Georgia / Roboto Slab / 宋体，断网可开，观感接近而非逐像素相同",
+      "导航行为：原站 About / Documentation / Downloads / Community 是跨页跳转，单页样板改成页内锚点 + scrollspy（跨页在单文件样板里不可达）；「中文」语言切换与页脚链接仍走伪交互提示",
+      "为支撑页内锚点，Documentation 区块保留与导航同名的 h2 小标题；Downloads 为 Documentation 之后、Community 之前的独立区块；右侧 Latest source release 卡片（#release-preview）作概览预览；About 区不设可见分组标题与「6 entries」计数（只保留一个 sr-only 的 h2「About」作为区域无障碍名称，避免 h1→h3 跳级）",
+      "概览结构：原站是 2 列 × 3 行参考卡 + 右侧 Latest source release 卡片；本页按 2026 结构改成 About / Documentation / Downloads / Community / Getting Started / Book 六卡，右侧独立一列 316px 放版本卡（2.51.2 / 2025-11-25 / git-2.51.2.tar.gz / 11.4 MB），标题仍为 h3 18px/700 橙色，边框按 §20.4 的可点卡片取 L3 #847f70 以保证 3:1 边界可见",
+      "顶栏：底色改为与正文相同的暖米 --color-bg #f0efe7，底部 1px --color-border-container 分隔线；原站顶栏不是纯白，本页同样不再用白底，文字与链接颜色保持原值",
+      "Hero 按钮：原站按钮随平台变化（Download for Windows 等），本页统一为 Download Git / Read Pro Git 两个页内跳转；版本卡按钮保留 Release Notes / Download Source Code",
+      "截图是 1440 宽整页图（高 2837px，≥ document.scrollHeight），底部说明条完整入图；按 v2 第 2 条不再用 900 视口裁切。"
+    ]
+  },
+  "palette": {
+    "bg": "#f0efe7",
+    "surface": "#ffffff",
+    "surface_2": "#faf9f3",
+    "surface_3": "#e9e6d9",
+    "text": "#33302a",
+    "text_secondary": "#55524a",
+    "text_tertiary": "#6e6a61",
+    "link": "#02708a",
+    "link_hover": "#01566b",
+    "link_on_footer": "#02647b",
+    "orange": "#f14e32",
+    "orange_text": "#b83a20",
+    "accent_hover": "#9c2f19",
+    "footer_bg": "#e2dfd1",
+    "divider": "#bdbbb0",
+    "border_container": "#d6d3c6",
+    "border_ctl": "#847f70",
+    "border_ctl_hover": "#55524a",
+    "book_spine": "#8f2c17",
+    "warn": "#8a4b00",
+    "warn_bg": "#fff7e6",
+    "danger": "#a52c1c"
+  },
+  "typography": {
+    "font_family": "Georgia, 'Roboto Slab', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif",
+    "mono_family": "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
+    "base_size": "15px",
+    "line_height": "1.75",
+    "mono_usage": "标语 --distributed-is-the-new-centralized、版本号 2.51.2、区块小注、书脊与插画标签",
+    "scale": [
+      "88px",
+      "36px",
+      "32px",
+      "26px",
+      "24px",
+      "22px",
+      "18px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px",
+      "11px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "3px",
+  "breakpoints": [
+    380,
+    640,
+    900
+  ],
+  "best_for": [
+    "开源项目 / 开发者工具的官网首页，想用暖色与衬线字体做出「不像后台系统」的记忆点",
+    "需要一屏讲清定位、再用入口卡分流到文档、工具、下载、社区的站点",
+    "以「一本可免费在线阅读的书」作为内容钩子的产品首页"
+  ],
+  "not_for": [
+    "后台管理、表格与仪表板类界面（暖米底 + 衬线会拖慢扫描速度）",
+    "需要暗色主题或高对比政务风格的页面（本页是单浅色，没有暗色令牌）",
+    "信息密度要求高的控制台、监控页",
+    "追求「标准料」中性观感的企业中台"
+  ],
+  "interactions": [
+    "主导航锚点跳转（About / Documentation / Downloads / Community，scrollspy 高亮 + aria-current）",
+    "页头 git 字标回到顶部（#top 锚点）",
+    "搜索面板展开与收起（点搜索图标，Esc 或点面板外收起，焦点回到搜索按钮）",
+    "搜索空提交校验（错误文案 + aria-invalid，输入即清除）",
+    "搜索框清除按钮（空值禁用，点击清空并回到输入框）",
+    "移动端导航折叠（汉堡开合、Esc 与点遮罩关闭、焦点回填）",
+    "Hero 主按钮跳到 Downloads 区块（页内锚点 #downloads）",
+    "Hero 次按钮跳到 Pro Git 区块（页内锚点 #documentation）",
+    "关闭提示条（点 × 关闭，6 秒自动消失）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击主导航的「中文」（语言切换），切到中文站",
+      "expected_result": "跳转到 git-scm.com 的中文版首页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击入口卡 About（进入 About 页面）",
+      "expected_result": "进入 Git 的介绍页：历史、设计理念与社区",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击入口卡 Documentation（进入 Documentation 页面）",
+      "expected_result": "进入官方文档页：参考手册、视频与 Pro Git",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击入口卡 Downloads（进入 Downloads 页面）",
+      "expected_result": "进入下载页：Windows / macOS / Linux 安装包与源码",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击入口卡 Community（进入 Community 页面）",
+      "expected_result": "进入社区参与方式页面",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击入口卡 Getting Started（打开 Pro Git 的起步章节）",
+      "expected_result": "打开 Pro Git 的「Getting Started」章节",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击入口卡 Book（打开 Pro Git 在线阅读）",
+      "expected_result": "打开 Pro Git 的在线阅读页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击 Pro Git 的 Read online（Pro Git 阅读）",
+      "expected_result": "打开 Pro Git 在线阅读",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击 Pro Git 的 Buy in print（Pro Git 购买）",
+      "expected_result": "打开 Apress 的纸书购买页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击版本卡的 Download Source Code（版本源码下载）",
+      "expected_result": "下载 git-2.51.2.tar.gz 源码包",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击版本卡的 Release Notes（版本发行说明）",
+      "expected_result": "打开该版本的发行说明",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页脚三列的任意链接（页脚链接）",
+      "expected_result": "跳转到页脚所列的社区、文档与下载页面",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "在搜索面板输入关键词后点 Search 提交（需要真实搜索结果页）",
+      "expected_result": "跳转到搜索结果列表",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/theme.css",
+      "css/main.css"
+    ],
+    "js": [
+      "js/main.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "11.40:1",
+    "body_contrast_min": "4.67:1",
+    "large_text_contrast": "3.10:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "正文 #33302a 在暖米底 #f0efe7 上 11.40:1（在卡片底 #faf9f3 上 12.47:1）；正文级最低是辅助文本 #6e6a61 = 4.67:1（在 #faf9f3 上 5.11:1），链接青 #02708a = 4.94:1（在 #fff 上 5.70:1、页脚深米底上改用 #02647b = 5.05:1），正文级橙字 #b83a20 = 4.97:1（在卡片底 5.43:1），页脚正文 #33302a on #e2dfd1 = 9.84:1，橙底按钮白字 5.73:1（hover 7.41:1），提示条 #8a4b00 on #fff7e6 = 6.38:1，搜索错误 #a52c1c = 6.69:1。大字豁免：#f14e32 只出现在 h1「Git」88px/700（3.10:1 ≥ 大字 3:1）与页头字标 26px/700（3.57:1）以及纯装饰图标上，18px 的入口卡标题一律用 #b83a20。豁免与口径：分隔线 #bdbbb0（1.67:1）只做线不做文字；占位符 #6e6a61（4.67:1）在 3.0–5.5 区间内且有可见 label；禁用态的清除按钮文字 #9e9a8d（2.81:1）按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求；分支插画整体 aria-hidden 属装饰，其线条对页底 4.94–4.97:1 仅供参考。本页是单浅色，无暗色令牌，主题专项只跑一遍 B/C/D/E/F 组，跳过 A1/A3/G 组。"
+  },
+  "assumptions": [
+    "单浅色：css/theme.css 只写一套 --color-* 并声明 color-scheme: light，没有 data-theme、没有 theme.js、没有暗色变量（任务书第 2 章「配色套数一律单浅色」）。",
+    "版心 940px：.wrap 的 max-width 为 940px（含左右各 24px 内边距，实际文字列 892px），1440 视口下不放大。",
+    "概览区结构：1440 下为左 2 列 × 3 行参考卡（About / Documentation / Downloads / Community / Getting Started / Book）+ 右 316px 独立 release 卡；≤768 整体退化为单列，版本卡排在 6 卡之后；≤640 卡片单列。",
+    "顶栏与正文同底色：.site-header 用 --color-bg #f0efe7，底部 1px --color-border-container，不再出现纯白顶栏与暖米正文之间的断层。",
+    "衬线字体的降级栈以 Georgia 打头、中文落到宋体；不引任何外部字体文件，断网双击 index.html 观感一致。",
+    "提示条固定在页面底部居中，role=status + aria-live=polite，标题固定为「样板页面，功能未实现」，不使用 alert()/confirm()。",
+    "截图是 1440 宽整页图（高 2837px，≥ document.scrollHeight），底部说明条完整入图；按 v2 第 2 条不再用 900 视口裁切。",
+    "版本号 2.51.2 / 发布日期 2025-11-25 按「近期且读起来合理」取值（任务书第 5 章未指定具体版本），页脚与版本卡两处口径一致。",
+    "skip-link 是无障碍跳转链接（跳到 #main-content），不计入 interactions / pseudo_interactions 两个清单。",
+    "搜索面板是页内展开的真实控件：空提交被拦下并给出错误文案，有关键词时明确提示「需要真实搜索后端」，不假装出结果。",
+    "整页高度实测：1440 / 1024 为 2161px，768 为 3286px，375 为 4466px，320 为 4675px；375 / 320 下均无横向溢出（scrollWidth = clientWidth）。",
+    "点击区域：按钮与入口卡 44px 高、图标按钮 40×40、页脚链接给到 24px 最小高度（WCAG 2.2 2.5.8 Target Size Minimum）；触屏 44×44（任务书 §10.2 建议 / WCAG 2.5.5 AAA）没有全域满足，页脚链接仍是 24px，作为已知 P3 记录，不为它拉长窄屏页高。",
+    "移动端菜单是模态式面板：打开后 Tab / Shift+Tab 只在面板内的 5 个链接之间循环（焦点在面板外时 Tab 拉回首项、Shift+Tab 拉回末项），↑/↓ 与 Home/End 可在菜单内移动；Esc、点遮罩、点锚点或点伪交互项都会关闭菜单并把焦点还给汉堡按钮。",
+    "scrollspy 按可视区中线判定：mid = innerHeight × 0.5，取 rect.top ≤ mid ≤ rect.bottom 的区块；无命中取最后一个 top ≤ mid 的区块；滚到底固定最后一块（页脚 Community）；末块完整进入视口时按末块收尾。任何时刻只写一个 aria-current、只亮一个导航项。不再使用点击持久 pin（focusId / focusSeen / focusTravelUntil 已删除）。"
+  ]
+}

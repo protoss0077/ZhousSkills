@@ -1,0 +1,160 @@
+{
+  "id": "S27",
+  "name": "gov-form",
+  "task": "办事表单（长表单分段）",
+  "style_source": "政务 + WCAG AA",
+  "style_keywords": [
+    "深蓝办事页头 + 白色单栏表单",
+    "顶部分段锚点 + scrollspy 当前位置",
+    "16px 正文、48px 输入框、2–4px 小圆角",
+    "错误汇总 + 三件套校验、本地草稿保存",
+    "无渐变、无装饰阴影、政务高对比"
+  ],
+  "layout_width_strategy": "fixed",
+  "layout_skeleton": "单栏 + 锚点导航",
+  "density": "standard",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0b4f9e",
+    "accent_bg": "#e6eef8",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#8c8c8c"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+    "base_size": "16px",
+    "line_height": "1.6",
+    "scale": [
+      "36px",
+      "24px",
+      "20px",
+      "17px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "4px",
+  "breakpoints": [
+    1320,
+    1440
+  ],
+  "best_for": [
+    "省市级政务服务的单事项在线申报、备案与材料提交",
+    "字段多、分段明显、需要边填边存草稿的长表单",
+    "以桌面端为主、要求高对比与完整键盘流程的办事场景"
+  ],
+  "not_for": [
+    "字段少于 8 个的轻量登记表单（单栏 + 锚点会显得过重）",
+    "手机端优先的移动填报（fixed 1320 版心在窄屏会横向滚动）",
+    "需要多步向导与流程节点的审批页（应使用 S20）"
+  ],
+  "interactions": [
+    "分段导航与滚动高亮（6 个分段锚点，点击平滑跳转，滚动时当前段高亮并同步 aria-current）",
+    "保存草稿（把当前表单写入 localStorage，显示本机保存时间）",
+    "恢复草稿（读取 localStorage 草稿并回填全部字段）",
+    "丢弃草稿（删除 localStorage 草稿，隐藏草稿提示条）",
+    "字段校验（失焦即时校验 + 提交全量校验，含必填、格式、跨字段规则）",
+    "错误汇总跳转（点击汇总条目滚动并聚焦到对应字段）",
+    "送达方式切换（选择邮寄送达时显示并必填邮寄收件地址）",
+    "关闭弹层（Esc / 知道了 / 点击遮罩）",
+    "主题切换（跟随系统 / 浅色 / 深色，热切换并持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「返回办事大厅」",
+      "expected_result": "返回 Zhous 政务服务办事大厅首页",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击页头「查看办事指南」",
+      "expected_result": "打开企业投资项目备案办事指南",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击材料清单中的「下载材料模板」",
+      "expected_result": "下载申请表等材料的空白模板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击材料清单中的「替换材料」",
+      "expected_result": "重新选择文件并替换对应材料",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「提交申请」",
+      "expected_result": "提交备案申请并生成受理编号",
+      "note": "仅在全部字段校验通过后弹提示；样板不执行真实提交"
+    },
+    {
+      "trigger": "点击「打印草稿」",
+      "expected_result": "打印当前填写内容",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页脚「办事指南」「隐私政策」「无障碍说明」",
+      "expected_result": "打开对应站点页面",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "14.70:1",
+    "body_contrast_min": "5.02:1（亮，主题菜单选中项勾号 #0958d9 on #dbe9ff）/ 5.24:1（暗，主题菜单选中项勾号 #69b1ff on #173a58）",
+    "large_text_contrast": "6.16:1（亮/暗，页头白字压深蓝 #0958d9；正文大字分别为 16.48:1 / 13.21:1）",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #f0f2f5 上 14.70:1、在 #ffffff 上 16.48:1；次要文字 #595959 on #ffffff 7.00:1；辅助文字 #5f6673 on #ffffff 5.78:1、on #f0f2f5 5.15:1；分段导航选中 #0958d9 on #e8f1ff 5.41:1，选中悬停 #0847b3 on #dbe9ff 6.68:1；最低为主题菜单选中项勾号 #0958d9 on #dbe9ff 5.02:1；错误文字 #b3362b on #fdecea 5.28:1；页头白字压深蓝 6.16:1。暗色：正文 #e6e6e6 on #141414 14.76:1、on #1f1f1f 13.21:1；次要 #b0b0b0 on #1f1f1f 7.60:1；辅助 #a3a3a3 on #1f1f1f 6.53:1；选中 #69b1ff on #14304a 6.02:1；主题菜单选中项勾号 #69b1ff on #173a58 5.24:1。两套主题的全部文本（含小字）按 ≥4.5:1 控制，不使用大字豁免。非文本边界：控件描边亮色 #8c8c8c on #ffffff 3.36:1、on #f0f2f5 3.00:1（hover #7a7a7a 4.29:1）；暗色 #737373 on #1f1f1f 3.48:1、on #262626 3.19:1（hover #8c8c8c 4.50:1）；容器边框保持 L2（亮 #e5e5e5、暗 rgba(255,255,255,0.10)）。焦点环亮色 #0958d9 on #ffffff 6.16:1、暗色 #69b1ff on #1f1f1f 7.33:1。禁用态控件按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求。 【M1 品牌色】政务 亮 accent #0b4f9e 对白 8.00:1，暗 accent #7ab0f5 对 #141414 8.21:1，品牌填充白字 8.00:1。",
+    "accent_contrast": "8.00:1",
+    "accent_dark_contrast": "8.21:1",
+    "accent_strong_contrast": "8.00:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "fixed 策略：1320px 版心居中，窄屏出横向滚动属预期；顶栏固定在视口宽度上（不随 1320 版心横滚），保证 375 下保存草稿与主题入口仍在首屏且不被裁切；1320 版心、锚点条、表单栏宽与输入尺寸在 1440/1024/768/375 四档保持一致。",
+    "顶栏窄屏紧凑（仅顶栏，不动版心）：≤768 隐藏顶栏标题，≤640 顶栏高度 72→64、保存草稿按钮图标化（保留 aria-label），≤480 隐藏品牌文字并收紧内边距；锚点条、分段、输入框不新增布局断点。",
+    "200% 缩放策略：缩放后 CSS 视口约 720px，1320 版心保持原宽并横向滚动，不压缩、不重排；顶栏按上述规则紧凑，保存草稿与主题入口仍可见可达；锚点跳转与错误汇总依靠 --sticky-offset 动态净空，不被吸顶栈遮挡。",
+    "吸顶净空动态计算：syncStickyOffset() 在首屏、resize、字体加载完成后读取顶栏与锚点条实际高度并写入 --sticky-offset（含 8px 间隙）；section[id] 与错误汇总使用 var(--sticky-offset, 160px) 兜底，无写死的 scroll-margin-top 数字；直接打开 #sec-* 深链时 adjustHashTarget() 在首屏、load、字体完成与 resize 后按同一偏移校准。",
+    "scrollspy 在页头（第一分段之上）无匹配项时清空全部高亮，避免误亮首项（§16.2）；滚入任一分段后点亮当前项并同步 aria-current，滚到底强制点亮最后一项。",
+    "主题入口放在顶栏动作区（本页无侧栏），菜单向下展开并按视口夹取；375 下触发器与菜单均在视口内，符合 §19 对无侧栏页的例外说明。",
+    "草稿只写本机 localStorage（键 s27-form-draft），不上传服务器；保存后只显示本机保存时间，存储不可用时显示「草稿保存失败」，不冒充真实业务结果；恢复/丢弃草稿均为真实本地操作。",
+    "错误汇总：空提交或跨字段校验失败时焦点给 #error-summary 容器（tabindex=-1），再用 scrollIntoView({block:'start'}) 滚到汇总；汇总随 fixed 版心在窄屏横向滚动（顶部与纵向不被吸顶栏遮挡），汇总条目链接聚焦到对应字段。",
+    "日期字段使用 type=text + YYYY-MM-DD 提示与格式校验，避免原生日期控件内部子域在 Chromium 下不匹配 :focus-visible、导致键盘焦点环丢失；校验使用真实日历（2026-02-30 一类会被拒绝），日期先后关系比较使用同一字符串口径（均为 trim 后的 YYYY-MM-DD）。",
+    "暗色输入框 placeholder 使用 --color-text-disabled（#8c8c8c on #141414 = 5.48:1），落在 3.0–5.5 的弱提示区间；亮色维持 --color-text-3 on #f0f2f5 = 5.15:1。输入框同时以 --color-bg 压面板形成内凹填充，未额外叠加装饰性 inset 阴影（政务无装饰阴影）。",
+    "政务风格约束：页面区块不使用渐变与装饰性阴影，区块靠 1px 边框与底色区分；仅主题下拉浮层沿用生成器的 --shadow-pop 作功能分层。正文 16px、输入框高 48px、圆角 2–4px；主题切换只改颜色，不改宽度、间距、字号、行高、圆角、边框宽度与断点。",
+    "数据口径：材料 4 项合计 1.20+0.86+1.40+0.64=4.10 MB，已上传 4/4、已核验 2 份；项目总投资 4800 万元、设备投资 2160 万元（占比 45.0%）；计划工期 2026-12-15 至 2027-06-30；默认可见必填项 19 个，另有 3 个条件必填项（代理人姓名、代理人手机号、邮寄收件地址），均带 required 与星号，仅在对应办理方式 / 送达方式下参与校验。",
+    "data-demo-value / data-demo-checked 属性是校验脚本的填充钩子（空提交与合法提交测试用），保留不删；它们不参与页面业务逻辑，也不改变校验口径。",
+    "skip-link 指向 #main-content：main 保留 tabindex=-1 以便激活后承接焦点、键盘可跳过顶栏；main 的焦点环使用透明 outline（skip-link 自身保持可见焦点环），不改变布局尺寸。",
+    "首帧画布兜底常量与主题下拉均由 scripts/apply_theme.py 生成；命令行生成报告 remaining_hex / remaining_rgba 为空；main.css 不含裸色值。"
+  ]
+}

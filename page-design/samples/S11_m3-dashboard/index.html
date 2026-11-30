@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>运营概览 · Zhous</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#141218' : '#f7f2fa';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.4 17.6a7.6 7.6 0 1 1 15.2 0"/><path d="m12 17.6 3.4-5"/><circle cx="12" cy="17.6" r="1.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.4V5.2M4 19.4h15.6"/><path d="m7.4 14.6 3.2-3.8 3 2.4 4-5"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="3"/><path d="m8.4 12.2 2.4 2.4 4.8-5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7.4h16M4 16.6h16"/><circle cx="9" cy="7.4" r="2.1"/><circle cx="15.4" cy="16.6" r="2.1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4"/><path d="M19.6 4.8v4.6h-4.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3.6a5.6 5.6 0 0 0-5.6 5.6v3.3L4.8 16h14.4l-1.6-3.5V9.2A5.6 5.6 0 0 0 12 3.6Z"/><path d="M10 19a2.1 2.1 0 0 0 4 0"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ============ M3 导航栏（宽屏） ============ -->
+  <aside class="rail" aria-label="主导航">
+    <span class="rail__logo" aria-hidden="true">Z</span>
+    <nav class="rail__nav">
+      <span class="rail__item is-active" aria-current="page">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg>
+        概览
+      </span>
+      <a class="rail__item" href="#" data-pseudo="分析">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chart"></use></svg>
+        分析
+      </a>
+      <a class="rail__item" href="#" data-pseudo="待办">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tasks"></use></svg>
+        待办
+      </a>
+      <a class="rail__item" href="#" data-pseudo="设置">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"></use></svg>
+        设置
+      </a>
+    </nav>
+    <button type="button" class="rail__avatar" data-pseudo="账号菜单" aria-label="账号菜单，当前登录 沈知微">
+      <span aria-hidden="true">沈</span>
+    </button>
+  </aside>
+
+  <div class="main">
+
+    <!-- ============ 顶部应用栏 ============ -->
+    <header class="appbar">
+      <div class="appbar__title-block">
+        <h1 class="appbar__title">运营概览</h1>
+        <p class="appbar__sub">2026-11-25 · 数据每 5 分钟更新</p>
+      </div>
+      <div class="appbar__actions">
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+        <button type="button" class="btn btn--tonal btn--sm" id="btn-refresh">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-refresh"></use></svg>
+          <span class="btn__label">刷新</span>
+        </button>
+        <button type="button" class="icon-btn" aria-label="通知中心，2 条未读" data-pseudo="通知中心">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"></use></svg>
+          <span class="badge" aria-hidden="true">2</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="main-content" tabindex="-1">
+
+      <!-- ===== KPI ===== -->
+      <h2 class="sr-only">核心指标</h2>
+      <section class="kpis">
+        <div class="kpi">
+          <p class="kpi__label">今日活跃</p>
+          <p class="kpi__value"><strong id="kpi-active" data-kpi="active">—</strong><span class="kpi__unit">人</span></p>
+          <p class="kpi__delta" id="kpi-active-delta">—</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi__label">近 30 天收入</p>
+          <p class="kpi__value"><strong id="kpi-revenue" data-kpi="revenue">—</strong><span class="kpi__unit">万元</span></p>
+          <p class="kpi__delta" id="kpi-revenue-delta">—</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi__label">本周任务完成率</p>
+          <p class="kpi__value"><strong id="kpi-rate" data-kpi="rate">—</strong><span class="kpi__unit">%</span></p>
+          <p class="kpi__delta" id="kpi-rate-delta">—</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi__label">平均响应</p>
+          <p class="kpi__value"><strong id="kpi-resp">—</strong><span class="kpi__unit">ms</span></p>
+          <p class="kpi__delta" id="kpi-resp-delta">—</p>
+        </div>
+      </section>
+
+      <!-- ===== 趋势 + 完成率仪表 ===== -->
+      <div class="grid-row grid-row--top">
+        <section class="card" aria-labelledby="h-trend">
+          <div class="card__head">
+            <div class="card__title-block">
+              <h2 class="card__title" id="h-trend">指标趋势</h2>
+              <p class="card__hint" id="trend-hint">近 30 天 · 单位：人</p>
+            </div>
+            <div class="card__tools">
+              <div class="chips" role="group" aria-label="切换趋势指标">
+                <button type="button" class="chip" data-metric="active" aria-pressed="true">活跃用户</button>
+                <button type="button" class="chip" data-metric="revenue" aria-pressed="false">收入</button>
+                <button type="button" class="chip" data-metric="tasks" aria-pressed="false">任务量</button>
+              </div>
+              <div class="legend" role="group" aria-label="切换趋势序列">
+                <button type="button" class="legend-btn" data-legend="cur" aria-pressed="true">
+                  <span class="legend__dot legend__dot--primary" aria-hidden="true"></span>本期
+                </button>
+                <button type="button" class="legend-btn" data-legend="prev" aria-pressed="true">
+                  <span class="legend__dot legend__dot--muted" aria-hidden="true"></span>上期
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart-wrap">
+            <svg class="chart" id="trend-chart" width="640" height="220" role="img" aria-label="指标趋势图"></svg>
+            <div class="chart-tip" id="chart-tip" role="status" hidden></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-gauges">
+          <div class="card__head">
+            <h2 class="card__title" id="h-gauges">任务完成率</h2>
+          </div>
+          <div class="gauges">
+            <figure class="gauge">
+              <svg class="gauge__svg" id="gauge-week" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="本周任务完成率"></svg>
+              <figcaption class="gauge__label">本周</figcaption>
+            </figure>
+            <figure class="gauge">
+              <svg class="gauge__svg" id="gauge-month" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="本月任务完成率"></svg>
+              <figcaption class="gauge__label">本月</figcaption>
+            </figure>
+            <figure class="gauge">
+              <svg class="gauge__svg" id="gauge-quarter" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="近 90 天任务完成率"></svg>
+              <figcaption class="gauge__label">近 90 天</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 日志 + 任务表 ===== -->
+      <div class="grid-row grid-row--bottom">
+        <section class="card" aria-labelledby="h-logs">
+          <div class="card__head">
+            <h2 class="card__title" id="h-logs">操作日志</h2>
+            <div class="card__tools">
+              <span class="count" id="result-count" role="status" aria-live="polite">共 10 条</span>
+              <label class="select-wrap">
+                <span class="sr-only">按日志级别筛选</span>
+                <select class="select" id="status">
+                  <option value="">全部级别</option>
+                  <option value="info">信息</option>
+                  <option value="warn">警告</option>
+                  <option value="error">错误</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <ul class="logs" id="log-list"></ul>
+          <p class="empty" id="log-empty" hidden>当前级别下没有日志</p>
+          <div class="card__foot">
+            <button type="button" class="btn btn--text btn--sm" data-pseudo="查看全部日志">查看全部日志</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-tasks">
+          <div class="card__head">
+            <h2 class="card__title" id="h-tasks">今日任务</h2>
+            <p class="card__hint">5 项待跟进</p>
+          </div>
+          <div class="table-frame">
+            <div class="table-scroll" id="table-wrap">
+              <table class="table" aria-busy="false">
+                <caption class="sr-only">今日任务清单</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">任务</th>
+                    <th scope="col">负责人</th>
+                    <th scope="col">截止时间</th>
+                    <th scope="col">状态</th>
+                  </tr>
+                </thead>
+                <tbody id="task-body">
+                  <tr>
+                    <td>核对 11 月收入确认口径</td>
+                    <td>顾清和</td>
+                    <td class="num">11-25 18:00</td>
+                    <td><span class="tag tag--warning">进行中</span></td>
+                  </tr>
+                  <tr>
+                    <td>发布 v2.4 灰度结果周报</td>
+                    <td>沈知微</td>
+                    <td class="num">11-25 20:00</td>
+                    <td><span class="tag tag--warning">进行中</span></td>
+                  </tr>
+                  <tr>
+                    <td>处理指标口径冲突工单 #4821</td>
+                    <td>林一舟</td>
+                    <td class="num">11-26 12:00</td>
+                    <td><span class="tag tag--info">待开始</span></td>
+                  </tr>
+                  <tr>
+                    <td>复核数据源延迟告警</td>
+                    <td>顾清和</td>
+                    <td class="num">11-26 18:00</td>
+                    <td><span class="tag tag--info">待开始</span></td>
+                  </tr>
+                  <tr>
+                    <td>整理 Q4 指标评审材料</td>
+                    <td>沈知微</td>
+                    <td class="num">11-27 10:00</td>
+                    <td><span class="tag tag--info">待开始</span></td>
+                  </tr>
+                  <tr>
+                    <td>清理历史看板失效链接</td>
+                    <td>林一舟</td>
+                    <td class="num">11-24 18:00</td>
+                    <td><span class="tag tag--success">已完成</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <span class="table-scroll__fade" aria-hidden="true"></span>
+          </div>
+          <p class="table-hint" id="table-hint" hidden>左右滑动查看完整任务</p>
+          <div class="card__foot">
+            <button type="button" class="btn btn--text btn--sm" data-pseudo="处理任务">处理任务</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="footnote">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+        本页为风格样板，数据为演示用假数据；除指标切换、图例切换、图表数据点提示、日志级别筛选、刷新、主题选择、关闭弹层外的操作均只弹出提示。
+      </p>
+
+      <footer class="site-foot">
+        <span>© 2026 Zhous</span>
+        <span aria-hidden="true">·</span>
+        <a href="#" data-pseudo="关于我们">关于我们</a>
+        <span aria-hidden="true">·</span>
+        <a href="#" data-pseudo="帮助中心">帮助中心</a>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- ============ M3 底部导航（窄屏） ============ -->
+<nav class="bottom-nav" aria-label="主导航（窄屏）">
+  <span class="bottom-nav__item is-active" aria-current="page">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg>
+    概览
+  </span>
+  <a class="bottom-nav__item" href="#" data-pseudo="分析">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chart"></use></svg>
+    分析
+  </a>
+  <a class="bottom-nav__item" href="#" data-pseudo="待办">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tasks"></use></svg>
+    待办
+  </a>
+  <a class="bottom-nav__item" href="#" data-pseudo="设置">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"></use></svg>
+    设置
+  </a>
+</nav>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--filled modal__ok" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

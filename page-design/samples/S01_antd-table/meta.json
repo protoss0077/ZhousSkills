@@ -1,0 +1,186 @@
+{
+  "id": "S01",
+  "name": "antd-table",
+  "task": "数据列表/表格（筛选+工具条+分页）",
+  "style_source": "Ant Design",
+  "style_keywords": [
+    "蓝主色 #0958d9",
+    "边框清晰分隔",
+    "紧凑信息密度",
+    "8px 栅格节奏",
+    "层级靠间距与留白"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "双栏 + 表格",
+  "density": "compact",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0958d9",
+    "accent_bg": "#e8f1ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5714",
+    "scale": [
+      "24px",
+      "16px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 8,
+  "radius": "6px",
+  "breakpoints": [
+    640,
+    820,
+    1024,
+    1200,
+    1440
+  ],
+  "best_for": [
+    "后台用户、权限、订单等存在多字段的列表",
+    "需要多条件筛选 + 批量勾选操作的运营场景",
+    "列表项要逐条核对后再处理的工作流"
+  ],
+  "not_for": [
+    "移动端优先的产品",
+    "营销落地页与品牌展示",
+    "以图表趋势为主的监控看板",
+    "需要大图卡片浏览的资源库"
+  ],
+  "interactions": [
+    "关键词搜索（姓名 / 邮箱 / 手机号）",
+    "部门、角色、状态下拉筛选，点「查询」提交",
+    "点「重置」清空筛选条件",
+    "空状态下点「清除筛选条件」",
+    "按最近登录时间升 / 降序排序",
+    "单行勾选、整页全选（含半选态）、清空选择",
+    "分页翻页、切换每页条数（10 / 20 / 50）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）",
+    "点「刷新」重新加载（骨架屏 750ms）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "≤1024 时打开、关闭侧边抽屉（含 Esc 与点遮罩）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击侧边栏「概览仪表盘」「角色权限」「组织架构」「订单管理」「商品目录」「数据报表」「系统设置」「操作审计」",
+      "expected_result": "跳转到对应模块页面",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击面包屑「首页」「用户与权限」",
+      "expected_result": "返回对应的上级页面",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「全局搜索」",
+      "expected_result": "打开全站搜索面板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「通知中心」",
+      "expected_result": "打开消息通知面板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「账号菜单」",
+      "expected_result": "打开账号、设置、退出登录下拉菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「批量导入」",
+      "expected_result": "打开表格文件上传对话框并解析",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「新增用户」",
+      "expected_result": "打开新建用户表单（姓名、邮箱、部门、角色）",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「批量启用」",
+      "expected_result": "把勾选的用户状态改为启用并刷新列表",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「批量停用」",
+      "expected_result": "把勾选的用户状态改为停用并刷新列表",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「导出」",
+      "expected_result": "下载当前筛选结果的表格文件",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击行内「编辑」",
+      "expected_result": "打开该用户的编辑表单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击行内「删除」",
+      "expected_result": "二次确认后删除该用户",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击行内「审核」",
+      "expected_result": "打开审核面板，通过或驳回申请",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「列设置」",
+      "expected_result": "打开列显隐与列顺序设置面板",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/theme.css",
+      "css/main.css"
+    ],
+    "js": [
+      "js/theme.js",
+      "js/main.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏下拉选择主题（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "wcag": {
+    "body_contrast": "16.48:1",
+    "body_contrast_min": "5.43:1",
+    "large_text_contrast": "16.48:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #ffffff 上 16.48:1，正文级最低为占位符 #666a72 的 5.43:1；暗色：正文 #e6e6e6 在 #1f1f1f 上 13.21:1，次要 #b0b0b0 7.60:1，链接 #69b1ff 7.33:1。两套主题均按渲染后逐元素实测，并覆盖 hover / 选中+悬停 / aria-checked / focus-visible 等交互态。禁用态按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求。Ant 默认 1px 细边框 #d9d9d9 对白底 1.41:1 作为视觉分隔登记为已知豁免（焦点/选中另有 2px 主色描边）。 【M1 品牌色】Ant Design 亮 accent #0958d9 对白 6.16:1，暗 accent #69b1ff 对 #141414 8.19:1，品牌填充白字 6.16:1。",
+    "accent_contrast": "6.16:1",
+    "accent_dark_contrast": "8.19:1",
+    "accent_strong_contrast": "6.16:1"
+  },
+  "assumptions": [
+    "深色侧栏（#001529 系）是恒深区域，两种主题下都保持深色；其上的 3 处 rgba(255,255,255,0.08/0.14) 半透明白用于悬停/激活层，不跟随主题，属 L4-2 允许的固定值例外。",
+    "主题入口位于左下角侧栏页脚，触发器显示「当前主题：<名称>」，菜单向上展开；宽度策略仍为 responsive，主题只改颜色不改布局。",
+    "Ant 默认 1px 细边框 #d9d9d9 对白底 1.41:1：作为密集表格的视觉分隔，输入框/下拉在焦点与选中态另有 2px 主色描边与 aria 状态，按 WCAG 1.4.11 登记为已知豁免。",
+    "桌面密集表格的行内操作按钮（42×25）与复选框（16×16）小于 32×32：属 Ant 表格默认密度，键盘可 Tab 访问，375 下表格内部横滚且操作列可达，登记为设计取舍。"
+  ]
+}

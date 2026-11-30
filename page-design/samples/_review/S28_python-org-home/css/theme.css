@@ -1,0 +1,92 @@
+/* ==========================================================================
+   S28 · python-org-home —— 主题令牌
+   复刻对象：https://www.python.org/（浅色单主题站点）
+
+   本批（S28–S31）一律单浅色：
+   - 只写一套 --color-*，color-scheme: light
+   - 不写 [data-theme] 切换、不留空暗色变量、无 theme.js
+   因此这里就是颜色唯一事实来源；main.css 只允许引用 var()，不得出现裸色值。
+
+   色值来源：任务书 3.2 / 3.3 的实测值；对比度标注为「前景 on 背景」。
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 表面（亮色：L2/L3 比 L1 暗，往里凹） ---------- */
+  --color-bg: #ffffff;                 /* 页面底 */
+  --color-surface: #ffffff;            /* 卡片、导航、Hero 文字区 */
+  --color-surface-2: #f9f9f9;         /* Success Stories 浅灰区 */
+  --color-surface-3: #f2f4f6;         /* 次级灰区（原站灰底 #f2f4f6） */
+
+  /* ---------- 文本四级 ---------- */
+  --color-text: #222222;               /* 正文 15.91 on #fff */
+  --color-text-2: #595959;             /* 次文本 7.00 on #fff */
+  --color-text-3: #666666;             /* 辅助文本（日期）5.74 on #fff */
+  --color-text-disabled: #8a8a8a;      /* 仅禁用态 3.45 */
+  --color-text-on-brand: #ffffff;      /* 白 on #2b5b84 = 7.16 */
+  --color-text-on-brand-soft: #e6e8ea; /* Hero 说明文字 5.83 on #2b5b84 */
+  --color-nav-link: #444444;           /* 主导航链接 9.74 on #fff */
+
+  /* ---------- 边框四级 ---------- */
+  --color-divider: #eeeeee;            /* L1 分隔线 */
+  --color-border-container: #e5e5e5;   /* L2 容器（1.26 on #fff） */
+  --color-border-card: #d9d9d9;        /* L2 卡片外框（1.41 on #fff） */
+  --color-border-ctl: #767676;        /* L3 可交互控件（4.54 on #fff） */
+  --color-border-ctl-hover: #4d4d4d;   /* L4 交互态（8.59 on #fff） */
+
+  /* ---------- 品牌 / 强调 ---------- */
+  --color-brand: #2b5b84;              /* 深蓝：公告条、Hero、页脚、标题 */
+  --color-brand-hover: #234c70;
+  --color-accent: #3776ab;             /* 链接蓝 4.84 on #fff */
+  --color-accent-hover: #2b5b84;       /* hover 加深 7.16 */
+  --color-accent-on-tint: #2b5b84;     /* 灰底 / 浅黄底上的链接 6.50 */
+  --color-highlight: #ffd343;          /* 黄：CTA、Donate、强调线 */
+  --color-on-highlight: #222222;       /* 黄底文字 11.10 */
+  --color-highlight-hover: #f5c62c;
+
+  /* ---------- 焦点环 ---------- */
+  --color-focus: #2b5b84;              /* 白底 / 黄底上 7.16；黄底 5.00 */
+  --color-focus-inverse: #ffd343;      /* 深蓝底上 5.00 */
+
+  /* ---------- Hero 轮播与代码块 ---------- */
+  --color-hero-bg: #2b5b84;
+  --color-hero-rule: #4c7ba3;
+  --color-hero-ctl-border: #9ec1d8;    /* 控件边框 3.53 on #2b5b84 */
+  --color-hero-ctl-border-hover: #e6e8ea;
+  --color-hero-ctl-fill: #376a94;
+  --color-hero-dot-idle: #9ec1d8;
+  --color-code-bg: #1e2933;
+  --color-code-text: #e6e8ea;          /* 11.84 on #1e2933 */
+  --color-code-keyword: #ffd343;       /* 10.32 on #1e2933 */
+  --color-code-string: #75a8d3;        /* 5.84 on #1e2933 */
+  --color-code-comment: #9db4c0;       /* 5.94 on #1e2933 */
+  --color-code-output: #c6d2da;        /* 8.62 on #1e2933 */
+  --color-code-edge: #ffd343;          /* 代码块左侧 3px 黄边 */
+  --color-code-mask: rgba(0, 0, 0, 0.58); /* 可横滑时右缘压暗遮罩 */
+
+  /* ---------- PSF 浅黄区 ---------- */
+  --color-psf-bg: #ffeba9;
+  --color-psf-text: #222222;           /* 13.42 on #ffeba9 */
+  --color-psf-line: #e0c46a;
+
+  /* ---------- 状态三件套（背景 + 边框线 + 前景） ---------- */
+  --color-success: #0d6b3f;
+  --color-success-bg: #e6f7ee;
+  --color-success-line: #b6e6cb;
+  --color-warn: #8a4b00;
+  --color-warn-bg: #fff7e6;
+  --color-warn-line: #ffd591;
+  --color-danger: #b3362b;
+  --color-danger-bg: #fdecea;
+  --color-danger-line: #f5c2be;
+  --color-info: #2b5b84;
+  --color-info-bg: #e8f1ff;
+  --color-info-line: #bcd7ff;
+
+  /* ---------- 阴影 / 遮罩（rgba 只允许出现在本文件） ---------- */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+  --color-scrim: rgba(0, 0, 0, 0.45);
+}

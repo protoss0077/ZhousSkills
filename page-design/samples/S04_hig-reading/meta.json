@@ -1,0 +1,149 @@
+{
+  "id": "S04",
+  "name": "hig-reading",
+  "task": "数据详情（阅读型，图文混排）",
+  "style_source": "Apple HIG",
+  "style_keywords": [
+    "低饱和灰阶",
+    "发丝细边框",
+    "字号层级清晰",
+    "留白充裕",
+    "主色只用于关键动作"
+  ],
+  "layout_width_strategy": "fluid",
+  "layout_skeleton": "双栏 + 单栏正文",
+  "density": "comfortable",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0058c7",
+    "accent_bg": "#e5f0ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif",
+    "base_size": "16px",
+    "line_height": "1.75",
+    "scale": [
+      "40px",
+      "24px",
+      "19px",
+      "17px",
+      "16px",
+      "15px",
+      "13px"
+    ]
+  },
+  "spacing_base": 8,
+  "radius": "16px",
+  "breakpoints": [
+    640,
+    900,
+    1440
+  ],
+  "best_for": [
+    "客户健康度、项目复盘这类阅读型详情",
+    "需要图文混排、有叙事节奏的报告",
+    "留白优先、单屏信息密度可以低的场景"
+  ],
+  "not_for": [
+    "字段密集、需要横向比对的后台列表",
+    "需要在一屏内看到全部 KPI 的监控台",
+    "移动端优先的高强度数据录入"
+  ],
+  "interactions": [
+    "切换趋势周期（近 6 / 12 个月），SVG 图表按新周期重绘，坐标标签在窄屏自动稀疏",
+    "展开全部服务记录（12 条），再点收起",
+    "页内锚点跳转（概览 / 使用情况 / 风险与机会 / 服务记录 / 建议动作），跳转后焦点交给目标区块",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击面包屑「客户列表」「客户档案」",
+      "expected_result": "返回客户列表 / 打开该客户档案",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击左上「返回客户列表」",
+      "expected_result": "回到客户列表页并保留筛选",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「导出报告」",
+      "expected_result": "生成报告 PDF 并下载",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「打印报告」",
+      "expected_result": "打开打印预览",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「分享链接」",
+      "expected_result": "复制带访问权限的报告链接",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「帮助中心」「通知中心」「账号菜单」",
+      "expected_result": "打开帮助文档 / 通知面板 / 账号菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「联系客户」",
+      "expected_result": "打开邮件或站内消息编辑器",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「新建工单」",
+      "expected_result": "打开新建工单表单",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.83:1",
+    "body_contrast_min": "4.66:1",
+    "large_text_contrast": "16.83:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1d1d1f 在 #ffffff 上 16.83:1；次要文本 #6e6e73 在 #f5f5f7 上 4.66:1。暗色：正文 #f5f5f7 在 #1c1c1e 上 15.63:1，次要 #a1a1a6 6.62:1，链接 #6cb2ff 7.66:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / aria-checked / focus-visible 等交互态；图表颜色由令牌驱动，禁用态按 WCAG 1.4.3 不活动组件不计入。 【M1 品牌色】Apple HIG 亮 accent #0058c7 对白 6.52:1，暗 accent #6cb2ff 对 #141414 8.29:1，品牌填充白字 6.52:1。",
+    "accent_contrast": "6.52:1",
+    "accent_dark_contrast": "8.29:1",
+    "accent_strong_contrast": "6.52:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "本页为 HIG 报告阅读页，无侧栏；主题入口放在顶栏动作区，375 下隐藏「当前主题：」前缀只保留主题名。",
+    "顶部导航半透明白毛玻璃在主题化后改为 --bg 纯色底（dark 为深色），保持可读性与边框层次。",
+    "HIG 发丝线（rgba 黑）映射为 --color-border 实色边框，宽度仍为 1px，不改变布局。",
+    "趋势图颜色全部读主题令牌（网格/文字/折线/面积/标注），监听 themechange 重绘，无硬编码色值。"
+  ]
+}

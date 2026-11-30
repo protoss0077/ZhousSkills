@@ -1,0 +1,160 @@
+{
+  "id": "S22",
+  "name": "arco-notifications",
+  "task": "通知/消息中心",
+  "style_source": "Arco Design",
+  "style_keywords": [
+    "低饱和蓝主色、留白充裕、边框克制",
+    "左侧分类筛选 + 右侧消息列表的双栏骨架",
+    "头像 / 标题 / 摘要 / 时间 / 未读圆点 / 分类标签的紧凑消息行",
+    "顶栏未读徽标、页头未读数与筛选计数三处同步",
+    "右侧详情抽屉：键盘可达、Esc 关闭并回焦"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "双栏 + 列表",
+  "density": "standard",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#165dff",
+    "accent_bg": "#e8f3ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#8c8c8c",
+    "border_container": "#e5e5e5"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.6",
+    "scale": [
+      "28px",
+      "24px",
+      "20px",
+      "18px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "4–12px",
+  "breakpoints": [
+    1024,
+    900,
+    640,
+    400
+  ],
+  "best_for": [
+    "运营后台的消息 / 通知中心，需要按类型与阅读状态分流处理",
+    "站内信、审批提醒、评论回复混合的消息流，需要未读计数与批量已读",
+    "条目型消息（头像 + 标题 + 摘要 + 时间 + 分类标签）的列表展示"
+  ],
+  "not_for": [
+    "即时聊天 / IM 会话流（需要气泡、输入区与实时在线状态）",
+    "需要跨端推送模板编排与渠道配置的消息平台",
+    "以图片或卡片流为主的内容消费场景"
+  ],
+  "interactions": [
+    "关键词搜索（输入 240ms 防抖 + 回车 / 按钮提交，命中标题与摘要高亮）",
+    "清空关键词（点击搜索框右侧清空按钮，恢复全部关键词结果并回到第 1 页）",
+    "消息类型筛选（全部消息 / 系统通知 / 审批提醒 / 评论回复，单选，分类计数由数据统计）",
+    "阅读状态筛选（全部 / 未读 / 已读，与消息类型可叠加）",
+    "顶栏铃铛（查看未读消息快捷入口，切到未读视图）",
+    "清除筛选（一次重置关键词、消息类型与阅读状态，回到第 1 页）",
+    "折叠筛选（≤900 默认收起，aria-expanded 与 aria-controls 同步）",
+    "单条已读切换（每条消息可标为已读 / 未读，未读圆点、徽标与计数同步）",
+    "全部标为已读（把全部未读消息置为已读，计数与徽标同步）",
+    "分页翻页（桌面每页 6 条，≤480 每页 5 条；上一页 / 下一页 / 页码，aria-current 同步）",
+    "打开消息详情抽屉（右侧抽屉，焦点进入抽屉）",
+    "关闭消息详情抽屉（Esc / 关闭链接 / 点遮罩退出，焦点回到触发项）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「工作台」「审批中心」",
+      "expected_result": "进入工作台 / 审批中心模块",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击工具栏「通知设置」",
+      "expected_result": "打开通知偏好设置页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击工具栏「导出消息记录」",
+      "expected_result": "导出当前筛选条件下的消息记录",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击消息详情抽屉「回复消息」",
+      "expected_result": "打开回复编辑器并带入该消息上下文",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击消息详情抽屉「归档」",
+      "expected_result": "把当前消息归档并从列表移除",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击消息详情抽屉「查看关联记录」",
+      "expected_result": "跳转到关联的审批单 / 数据集详情",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "14.70:1",
+    "body_contrast_min": "4.67:1",
+    "large_text_contrast": "14.70:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #f0f2f5 上 14.70:1，次要正文 #595959 6.25:1，辅助文本 #5f6673 在 #fafafa 上 5.54:1，分类标签主色 #0958d9 在 #e8f1ff 上 5.41:1。暗色：正文 #e6e6e6 在 #141414 上 14.76:1，次要正文 #b0b0b0 7.60:1，辅助文本 #a3a3a3 在 #1f1f1f 上 6.53:1，主色文字 #69b1ff 在 #14304a 上 6.02:1；选中 + hover 组合最低为 4.67:1（#a3a3a3 在 #173a58 上）。两套主题按渲染后逐元素核对，并复算 hover / aria-pressed / 选中行 / focus-visible 组合下的前景与背景；分页「上一页」在首页为禁用态，按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求。 【M1 品牌色】Arco Design 亮 accent #165dff 对白 5.19:1，暗 accent #4096ff 对 #141414 6.16:1，品牌填充白字 5.19:1。",
+    "accent_contrast": "5.19:1",
+    "accent_dark_contrast": "6.16:1",
+    "accent_strong_contrast": "5.19:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏动作区主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于顶栏右侧动作区（本页无应用级侧栏页脚），触发器显示「当前主题：<名称>」，菜单向下展开并按视口夹取；≤640 隐藏前缀、≤480 隐藏箭头，不改变版心。",
+    "首帧画布兜底常量（#141414 / #f0f2f5）由 scripts/apply_theme.py 注入 head，属于防白闪必需，单独登记。",
+    "消息类型与阅读状态的计数为全部消息总量，不随关键词变化；结果计数、分页页码与「第 x–y 条」均由同一份筛选结果计算，避免多口径。",
+    "消息「已读」为演示内存态，刷新后回到初始 6 条未读；不写入 localStorage，避免演示状态在截图间漂移。",
+    "消息详情抽屉关闭时为 hidden + inert + aria-hidden；打开后焦点进入抽屉，Esc / 关闭链接退出并回到触发项；主题菜单位于顶栏，抽屉打开时被遮罩覆盖，两者不会同时获得焦点。",
+    "控件边框统一使用 --color-border-ctl，容器边框统一使用 --color-border-container；生成器给主题触发器默认的容器级边框已按配色规范覆盖为控件级，并用 html body 提高优先级以免重跑生成器后失效。",
+    "阅读状态使用原生 radio（accent-color 使用 --color-accent-strong，color-scheme 跟随主题）；其边框由浏览器按主题绘制，属原生控件例外，未用自绘图形替代。",
+    "顶栏铃铛是「查看未读」快捷链接（href 指向 #main-content，JS 拦截并切到未读视图），保留链接语义；工具栏的搜索与「全部标为已读」同处一个表单，用 e.submitter 区分，输入框回车默认触发搜索。",
+    "light / dark 各 61 个 --color-* 令牌，名称差集 0；css/theme.css 与 js/theme.js 由 scripts/apply_theme.py 生成，未手改；兼容别名层沿用生成器的 UNIVERSAL_ALIASES，未额外增加。",
+    "本页无必填表单字段，搜索框不做校验；空状态真实可达：搜索不存在关键词，或在「未读」筛选下把全部消息标为已读。",
+    "≤480 每页收敛到 5 条、桌面每页 6 条，仅影响分页切分，不改变筛选结果与总条数；视口跨过 480px 时重算页数并夹取当前页。",
+    "触屏 ≤640 将按钮 / 筛选项 / 分页 / 折叠开关的最小高度提升到 44px；桌面密集列表的次要文字按钮维持 32–36px，属桌面密集样板可放行的 P3 项。"
+  ]
+}

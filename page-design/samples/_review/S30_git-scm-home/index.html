@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Git</title>
+<meta name="description" content="git-scm.com 首页复刻样板：暖米底 #f0efe7 + 衬线字体、940px 版心、Git 分支插画、2×3 参考卡 + 右侧 Latest source release 卡片、Pro Git 电子书与页脚。">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<!-- ============ 内联 SVG 图标（不引外链，不用图标库） ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.4"/><path d="m15.4 15.4 4.4 4.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+  <symbol id="i-learn" viewBox="0 0 24 24"><path d="M4.4 5.4h5.2A2.4 2.4 0 0 1 12 7.8v11a2 2 0 0 0-2-2H4.4z"/><path d="M19.6 5.4h-5.2A2.4 2.4 0 0 0 12 7.8v11a2 2 0 0 1 2-2h5.6z"/></symbol>
+  <symbol id="i-reference" viewBox="0 0 24 24"><path d="M8 6.8h12M8 12h12M8 17.2h12"/><path d="M4.4 6.8h.01M4.4 12h.01M4.4 17.2h.01"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4.4v10.2"/><path d="m7.6 10.6 4.4 4.4 4.4-4.4"/><path d="M4.8 18.6h14.4"/></symbol>
+  <symbol id="i-community" viewBox="0 0 24 24"><circle cx="9.2" cy="8.4" r="3.4"/><path d="M3.8 19.4c0-3.1 2.4-5.2 5.4-5.2s5.4 2.1 5.4 5.2"/><path d="M16.2 5.4a3.2 3.2 0 0 1 0 6.2"/><path d="M17.4 14.6c1.8.6 3 2.3 3 4.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.8h12.2a2.2 2.2 0 0 1 2.2 2.2v12.2H7.2A2.2 2.2 0 0 1 5 17z"/><path d="M5 17a2.2 2.2 0 0 1 2.2-2.2h12.2"/><path d="M9 8.4h6.4"/></symbol>
+</svg>
+
+<!-- ============ 顶部导航 64px（暖米底，与正文同色） ============ -->
+<header class="site-header" id="site-header">
+  <div class="header__inner">
+    <a class="brand" href="#top" aria-label="Git 首页，回到顶部">git</a>
+
+    <nav class="nav" aria-label="主导航" lang="en">
+      <a class="nav__link" href="#about" data-spy="about">About</a>
+      <a class="nav__link" href="#documentation" data-spy="documentation">Documentation</a>
+      <a class="nav__link" href="#downloads" data-spy="downloads">Downloads</a>
+      <a class="nav__link" href="#community" data-spy="community">Community</a>
+      <a class="nav__link nav__link--lang" href="#" data-pseudo="语言切换" lang="zh-CN">中文</a>
+      <button class="nav__icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-panel" aria-label="展开搜索">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+      </button>
+    </nav>
+
+    <button class="nav__icon-btn menu-toggle" id="btn-menu" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开导航菜单">
+      <svg class="icon menu-toggle__open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+      <svg class="icon menu-toggle__close" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+
+  <!-- 搜索面板：默认收起，点搜索图标展开 -->
+  <div class="search-panel" id="search-panel" hidden>
+    <div class="search-panel__inner">
+      <form class="search-form" id="search-form" role="search" action="#" novalidate lang="en">
+        <label class="sr-only" for="search-input">Search git-scm.com</label>
+        <div class="search-field">
+          <input class="search-input" id="search-input" name="q" type="search" placeholder="Search git-scm.com" autocomplete="off" aria-describedby="search-error">
+          <button class="search-clear" id="btn-clear-search" type="button" aria-label="Clear search keyword" disabled>
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <button class="btn btn--primary search-submit" type="submit">Search</button>
+        <p class="search-error" id="search-error" role="alert" hidden>
+          <span class="search-error__mark" aria-hidden="true">!</span>
+          <span>Enter a keyword to search.</span>
+        </p>
+        <p class="search-hint">Searches the documentation, the command reference and the Pro Git chapters.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- 移动端导航折叠面板 -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__inner">
+      <nav class="mobile-menu__nav" aria-label="全部导航" lang="en">
+        <a class="mobile-menu__link" href="#about" data-spy="about">About</a>
+        <a class="mobile-menu__link" href="#documentation" data-spy="documentation">Documentation</a>
+        <a class="mobile-menu__link" href="#downloads" data-spy="downloads">Downloads</a>
+        <a class="mobile-menu__link" href="#community" data-spy="community">Community</a>
+        <a class="mobile-menu__link" href="#" data-pseudo="语言切换" lang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<div class="menu-scrim" id="menu-scrim" hidden></div>
+
+<main id="main-content">
+
+  <!-- ============ Hero：左文案 + 右分支插画 ============ -->
+  <section class="hero" aria-labelledby="hero-title" lang="en">
+    <div class="wrap hero__inner">
+      <div class="hero__text">
+        <h1 class="hero__title" id="hero-title">Git</h1>
+        <p class="hero__tagline">--distributed-is-the-new-centralized</p>
+        <p class="hero__lead">Git is a free and open source distributed version control system designed to handle everything from small to very large projects with speed and efficiency.</p>
+        <p class="hero__lead">Git is easy to learn and has a tiny footprint with lightning fast performance. It outclasses SCM tools like Subversion, CVS, Perforce, and ClearCase with features like cheap local branching, convenient staging areas, and multiple workflows.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#downloads">Download Git</a>
+          <a class="btn btn--ghost" href="#documentation">Read Pro Git</a>
+        </div>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <svg viewBox="16 72 296 196" role="presentation" focusable="false">
+          <path class="branch-merge" d="M282 166c7 13 10 29 10 46"/>
+          <path class="branch-main" d="M28 212h264"/>
+          <path class="branch-side" d="M104 212c0-36 16-56 36-74 20-18 42-26 66-26h26c26 0 42 22 50 54"/>
+          <circle class="node-main" cx="56" cy="212" r="7"/>
+          <circle class="node-main" cx="104" cy="212" r="7"/>
+          <circle class="node-main" cx="152" cy="212" r="7"/>
+          <circle class="node-main" cx="200" cy="212" r="7"/>
+          <circle class="node-main" cx="248" cy="212" r="7"/>
+          <circle class="node-side" cx="146" cy="134" r="6"/>
+          <circle class="node-side" cx="190" cy="116" r="6"/>
+          <circle class="node-side" cx="232" cy="112" r="6"/>
+          <circle class="node-side" cx="272" cy="150" r="6"/>
+          <circle class="node-merge" cx="292" cy="212" r="9"/>
+          <text class="svg-label" x="28" y="248">main</text>
+          <text class="svg-label" x="146" y="96">feature/docs</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 参考卡 2 列 × 3 行 + 右侧 Latest source release ============ -->
+  <section class="section" id="about" aria-labelledby="about-title" lang="en">
+    <h2 class="sr-only" id="about-title">About</h2>
+    <div class="wrap">
+      <div class="overview-grid">
+        <div class="cards">
+          <a class="card" href="#" data-pseudo="入口卡 About">
+            <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-info"></use></svg></span>
+            <h3 class="card__title">About</h3>
+            <p class="card__desc">Learn about Git, its history, and the community</p>
+          </a>
+          <a class="card" href="#" data-pseudo="入口卡 Documentation">
+            <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-reference"></use></svg></span>
+            <h3 class="card__title">Documentation</h3>
+            <p class="card__desc">The official reference manual, videos, and the Pro Git book</p>
+          </a>
+          <a class="card" href="#" data-pseudo="入口卡 Downloads">
+            <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-install"></use></svg></span>
+            <h3 class="card__title">Downloads</h3>
+            <p class="card__desc">Installers for Windows, macOS, and Linux, plus the latest source release</p>
+          </a>
+          <a class="card" href="#" data-pseudo="入口卡 Community">
+            <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-community"></use></svg></span>
+            <h3 class="card__title">Community</h3>
+            <p class="card__desc">Get involved with the Git community</p>
+          </a>
+          <a class="card" href="#" data-pseudo="入口卡 Getting Started">
+            <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-learn"></use></svg></span>
+            <h3 class="card__title">Getting Started</h3>
+            <p class="card__desc">First steps: install Git, set up your identity, and create a repository</p>
+          </a>
+          <a class="card" href="#" data-pseudo="入口卡 Book">
+            <span class="card__icon" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+            <h3 class="card__title">Book</h3>
+            <p class="card__desc">Pro Git, the official book, free to read online</p>
+          </a>
+        </div>
+
+        <aside class="release release--card" id="release-preview" aria-labelledby="release-preview-title" lang="en">
+          <h2 class="release__label" id="release-preview-title">Latest source release</h2>
+          <p class="release__version">2.51.2</p>
+          <p class="release__meta">
+            <span>Released 2025-11-25</span>
+            <span>git-2.51.2.tar.gz</span>
+            <span>11.4 MB</span>
+          </p>
+          <div class="release__actions">
+            <a class="btn btn--primary" href="#" data-pseudo="版本源码下载">Download Source Code</a>
+            <a class="btn btn--ghost" href="#" data-pseudo="版本发行说明">Release Notes</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Documentation：Pro Git 左书封 + 右介绍 ============ -->
+  <section class="section" id="documentation" aria-labelledby="documentation-title" lang="en">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" id="documentation-title">Documentation</h2>
+        <p class="section__meta">Pro Git · 2nd edition</p>
+      </div>
+
+      <div class="book-panel">
+        <div class="book" aria-hidden="true">
+          <span class="book__spine"><span class="book__spine-text">Pro Git</span></span>
+          <span class="book__cover">
+            <span class="book__kicker">Second Edition</span>
+            <span class="book__title">Pro<br>Git</span>
+            <span class="book__band"></span>
+            <span class="book__authors">Scott Chacon<br>Ben Straub</span>
+          </span>
+        </div>
+
+        <div class="book-panel__body">
+          <h3 class="book__heading">Pro Git</h3>
+          <p class="book__byline">by Scott Chacon and Ben Straub &middot; Apress, 2014 &middot; ISBN 978-1-4842-0077-3</p>
+          <p class="book__text">Pro Git is the official book about Git. It starts with the very basics of version control, then walks through branching, rebasing, distributed workflows, hosting a server and the internals of the object database. Every chapter ends with real commands you can run on your own repository.</p>
+          <p class="book__text">The full text is <a href="#" data-pseudo="Pro Git 阅读">free to read online</a> under the Creative Commons BY-NC-SA 3.0 license, and the Chinese translation is available on the same site.</p>
+          <div class="book__actions">
+            <a class="btn btn--primary" href="#" data-pseudo="Pro Git 阅读">Read online</a>
+            <a class="btn btn--ghost" href="#" data-pseudo="Pro Git 购买">Buy in print</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ Downloads：最新源码版本（锚点区块） ============ -->
+  <section class="section" id="downloads" aria-labelledby="downloads-title" lang="en">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" id="downloads-title">Downloads</h2>
+        <p class="section__meta">GPL-2.0</p>
+      </div>
+      <div class="release">
+        <div class="release__text">
+          <h3 class="release__label">Latest source release</h3>
+          <p class="release__version">2.51.2</p>
+          <p class="release__meta">
+            <span>Released 2025-11-25</span>
+            <span>git-2.51.2.tar.gz</span>
+            <span>11.4 MB</span>
+          </p>
+        </div>
+        <div class="release__actions">
+          <a class="btn btn--primary" href="#" data-pseudo="版本源码下载">Download Source Code</a>
+          <a class="btn btn--ghost" href="#" data-pseudo="版本发行说明">Release Notes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 页脚 3 列（深米底） ============ -->
+<footer class="site-footer" lang="en">
+  <div class="wrap">
+    <div class="footer__grid">
+      <section class="footer__col" id="community" aria-labelledby="footer-community-title">
+        <h2 class="footer__title" id="footer-community-title">Community</h2>
+        <ul class="footer__list">
+          <li><a href="#" data-pseudo="页脚链接">Mailing list (git@vger.kernel.org)</a></li>
+          <li><a href="#" data-pseudo="页脚链接">IRC: #git on Libera.Chat</a></li>
+          <li><a href="#" data-pseudo="页脚链接">Stack Overflow</a></li>
+          <li><a href="#" data-pseudo="页脚链接">Git Rev News</a></li>
+          <li><a href="#" data-pseudo="页脚链接">Git Merge conference</a></li>
+        </ul>
+      </section>
+
+      <section class="footer__col" aria-labelledby="footer-docs-title">
+        <h2 class="footer__title" id="footer-docs-title">Documentation</h2>
+        <ul class="footer__list">
+          <li><a href="#" data-pseudo="页脚链接">Pro Git (English)</a></li>
+          <li><a href="#" data-pseudo="页脚链接">Pro Git 中文版</a></li>
+          <li><a href="#" data-pseudo="页脚链接">Reference manual</a></li>
+          <li><a href="#" data-pseudo="页脚链接">Git glossary</a></li>
+          <li><a href="#" data-pseudo="页脚链接">Videos and courses</a></li>
+        </ul>
+      </section>
+
+      <section class="footer__col" aria-labelledby="footer-dl-title">
+        <h2 class="footer__title" id="footer-dl-title">Downloads</h2>
+        <ul class="footer__list">
+          <li><a href="#" data-pseudo="页脚链接">Latest source (2.51.2)</a></li>
+          <li><a href="#" data-pseudo="页脚链接">Release notes</a></li>
+          <li><a href="#" data-pseudo="页脚链接">GUI clients</a></li>
+          <li><a href="#" data-pseudo="页脚链接">Windows installers</a></li>
+          <li><a href="#" data-pseudo="页脚链接">License: GPL-2.0</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="footer__legal">
+      <p>Copyright 2005&ndash;2025 the Git community. Git is free software distributed under the <a href="#" data-pseudo="页脚链接">GNU General Public License version 2</a>.</p>
+      <p>本页为 git-scm.com 首页的风格复刻样板，非官方页面。</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 底部说明条（§6.5） ============ -->
+<div class="footnote-bar">
+  <div class="wrap">
+    <p class="footnote">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+      <span>本页为风格样板，数据为演示用假数据；除主导航锚点跳转、页头 git 字标回到顶部、搜索面板展开与收起、搜索空提交校验、搜索框清除按钮、移动端导航折叠、Hero 主按钮跳到 Downloads 区块、Hero 次按钮跳到 Pro Git 区块、关闭提示条外，其余链接与按钮均只弹出提示。</span>
+    </p>
+  </div>
+</div>
+
+<!-- ============ 统一提示条（所有伪交互共用） ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-labelledby="toast-title" hidden>
+  <span class="toast__icon" aria-hidden="true">
+    <svg class="icon" focusable="false"><use href="#i-info"></use></svg>
+  </span>
+  <div class="toast__text">
+    <p class="toast__title" id="toast-title">样板页面，功能未实现</p>
+    <p class="toast__desc" id="toast-desc"></p>
+  </div>
+  <button class="toast__close" id="toast-close" type="button" aria-label="关闭提示条">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+  </button>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

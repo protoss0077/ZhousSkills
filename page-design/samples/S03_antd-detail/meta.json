@@ -1,0 +1,168 @@
+{
+  "id": "S03",
+  "name": "antd-detail",
+  "task": "数据详情（字段+关联+操作）",
+  "style_source": "Ant Design",
+  "style_keywords": [
+    "蓝主色 #0958d9",
+    "信息靠边框分层",
+    "紧凑字段网格",
+    "8px 栅格",
+    "主次靠字号与留白"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "双栏 + 单栏正文",
+  "density": "compact",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0958d9",
+    "accent_bg": "#e8f1ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5714",
+    "scale": [
+      "24px",
+      "20px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 8,
+  "radius": "6px",
+  "breakpoints": [
+    480,
+    640,
+    820,
+    1024,
+    1440
+  ],
+  "best_for": [
+    "订单、工单、客户等单条记录的完整查看页",
+    "字段多、需要分组并用「展开更多」收纳的详情",
+    "同一屏里要同时看到字段、商品明细、关联单据和操作留痕"
+  ],
+  "not_for": [
+    "批量编辑大量记录（列表页更合适）",
+    "以图表趋势为主的监控看板",
+    "营销落地页与品牌展示"
+  ],
+  "interactions": [
+    "页面锚点跳转（基本信息 / 商品明细 / 关联单据 / 操作记录），",
+    "展开更多字段（合同编号、收货地址），再点收起",
+    "展开全部操作记录（8 条），再点收起",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "≤1024 时打开、关闭侧边抽屉（含 Esc 与点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击侧边栏「订单列表」「售后工单」「退款管理」「客户档案」「联系人」「发票管理」「对账单」「系统设置」",
+      "expected_result": "跳转到对应模块页面",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击面包屑「首页」「交易中心」「订单列表」",
+      "expected_result": "返回对应上级页面",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击「返回订单列表」",
+      "expected_result": "回到订单列表页并保留原来的筛选",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「帮助中心」",
+      "expected_result": "打开帮助文档面板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「通知中心」",
+      "expected_result": "打开订单通知面板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「账号菜单」",
+      "expected_result": "打开账号、设置、退出登录下拉菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「打印订单」",
+      "expected_result": "打开打印预览并按销货单模板排版",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「导出 PDF」",
+      "expected_result": "生成订单 PDF 并下载",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「更多操作」",
+      "expected_result": "展开修改收货地址、取消订单、申请退款等菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「发货」",
+      "expected_result": "打开发货表单，填写物流单号并出库",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「查看合同」「查看发票」「查看物流单」",
+      "expected_result": "打开对应单据的详情或预览",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.48:1",
+    "body_contrast_min": "4.83:1",
+    "large_text_contrast": "16.48:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #ffffff 上 16.48:1，正文级最低约 4.8:1（弱提示 #666a72）；暗色：正文 #e6e6e6 在 #1f1f1f 上约 13.2:1，次要 #b0b0b0 约 7.9:1，链接 #69b1ff 约 6.9:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / aria-checked / focus-visible 等交互态；禁用态按 WCAG 1.4.3 不活动组件不计入。 【M1 品牌色】Ant Design 亮 accent #0958d9 对白 6.16:1，暗 accent #69b1ff 对 #141414 8.19:1，品牌填充白字 6.16:1。",
+    "accent_contrast": "6.16:1",
+    "accent_dark_contrast": "8.19:1",
+    "accent_strong_contrast": "6.16:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；左下角侧栏页脚主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "本页侧栏背景跟随 --bg（--color-surface），不是恒深区域；主题选择器位于侧栏页脚并使用浅色页脚变体（theme-select--on-light）。",
+    "主题入口位于左下角侧栏页脚，触发器显示「当前主题：<名称>」，菜单向上展开；宽度策略仍为 responsive，主题只改颜色不改布局。",
+    "Ant 默认 1px 细边框对白底对比度低于 3:1：作为密集详情页的视觉分隔，交互控件在焦点/选中态另有 2px 主色描边与 aria 状态，按 WCAG 1.4.11 登记为已知豁免。",
+    "订单状态/流程节点的品牌色（主色填充、时间线圆点）在深色下保持品牌色相不做反转。",
+    "订单详情商品 5 行、关联单据 3 条低于「表格 ≥8 行 / 列表 ≥6 条」建议值：为保证与「共 5 个商品 · 11 件」「共 8 条操作记录」等现有口径严格自洽，不注水补行，登记为已知取舍。"
+  ]
+}

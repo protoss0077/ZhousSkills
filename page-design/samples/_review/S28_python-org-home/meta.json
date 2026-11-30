@@ -1,0 +1,209 @@
+{
+  "id": "S28",
+  "name": "python-org-home",
+  "task": "官网首页（复刻）",
+  "style_source": "Site Fidelity",
+  "style_keywords": [
+    "深蓝 #2b5b84 + 黄 #ffd343 双色体系",
+    "Hero 是 5 张代码轮播，不是静态标题区",
+    "4 张带 3px 蓝顶边的快捷入口卡",
+    "Latest News / Upcoming Events 1:1 双栏",
+    "深蓝 4 列页脚 + 浅黄 PSF 区块"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "通栏 Hero + 卡片",
+  "density": "standard",
+  "color_mode": "light",
+  "task_type": "content",
+  "font_tone": "sans",
+  "interaction_policy": "partial",
+  "site_fidelity": {
+    "source_url": "https://www.python.org/",
+    "reference_screenshot": "../_newsites/screens/python-org_1440.png",
+    "reference_note": "本工作区没有 samples/_review/_newsites/ 素材目录（参考截图与 visual_tokens.json 均缺失），页面按《S28-S31与汇总页任务书》第 3 章的文字规格、色值与逐字文案还原，未联网取材、未使用任何外部图片。",
+    "deviations": [
+      "黄底文字：原站蓝 #3776ab on #ffd343（3.37:1）→ #222222（11.10:1），CTA 与 PSF 按钮均按此修正",
+      "浅灰底上的链接：#3776ab on #f2f4f6 / #f9f9f9（4.39:1）→ #2b5b84（6.50:1）",
+      "次要文字：#999999（2.85:1）→ #666666（5.74:1）；#999 仅可用于图标与占位符，本页正文与日期用 #666，搜索占位符也用 #666（比原站更严）",
+      "Hero 行内代码标签：#ffd343 on #376a94（4.01:1）→ 白字 on #376a94（5.75:1），第 1 轮审查 P1 修正",
+      "正文行高：原站偏紧 → 1.6（中文说明条更长，需要更松的节奏）",
+      "字体：原站自托管 Source Sans Pro 不可外链 → 系统无衬线降级栈，观感更接近而非逐像素相同",
+      "新闻日期列按任务书 3.3 固定 46px 宽，日期显示为「Nov 24 / 2025」两行（原站列更宽、单行显示）",
+      "Latest News 首条加 NEW 小标记（原站无），用于落地状态色三件套中的成功色；其余条目与原站一致",
+      "Hero 每张 slide 的 CTA 统一为 Get Started（原站各 slide 按钮文案不统一，任务书未指定逐张文案）",
+      "页面正文是英文原站文案（保真需要），文档语言标为 zh-CN 以匹配中文说明条与样板外壳，英文区块逐个标注 lang=\"en\"",
+      "汉堡菜单在所有宽度都保留（任务书 3.3 把「汉堡」列为导航组成部分），桌面端展开为两列链接面板",
+      "窄屏代码块可横滑时加可见的右缘压暗遮罩 + 「代码可左右滑动查看」文字提示（原站无此提示）",
+      "触屏下把输入框、按钮、圆点的命中区提到 ≥44×44px（原站更小），≤420px 触屏时圆点单独占一行"
+    ]
+  },
+  "palette": {
+    "bg": "#ffffff",
+    "surface_2": "#f9f9f9",
+    "text": "#222222",
+    "text_secondary": "#595959",
+    "text_date": "#666666",
+    "brand": "#2b5b84",
+    "accent": "#3776ab",
+    "highlight": "#ffd343",
+    "border_card": "#d9d9d9",
+    "border_ctl": "#767676",
+    "code_bg": "#1e2933",
+    "code_keyword": "#ffd343",
+    "code_string": "#75a8d3",
+    "psf_bg": "#ffeba9"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "mono_family": "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace",
+    "base_size": "16px",
+    "line_height": "1.6",
+    "code_size": "13px / 1.75",
+    "scale": [
+      "34px",
+      "30px",
+      "28px",
+      "26px",
+      "24px",
+      "22px",
+      "21px",
+      "19px",
+      "17px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px",
+      "11px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "3px",
+  "breakpoints": [
+    480,
+    768,
+    1024
+  ],
+  "best_for": [
+    "技术产品 / 开源项目官网首页，需要「代码即演示」的首屏",
+    "内容以新闻、活动、生态入口为主的站点首页",
+    "品牌色是深蓝 + 强调黄、希望首屏有明确记忆点的官网"
+  ],
+  "not_for": [
+    "后台管理、数据表格类界面",
+    "以长文阅读为主的文档或教程页",
+    "需要暗色主题的品牌站（本页是单浅色）",
+    "电商或转化导向的商品详情页"
+  ],
+  "interactions": [
+    "Hero 轮播切换（左右箭头、5 个圆点直跳，6 秒自动播放）",
+    "暂停/播放与悬停暂停（aria-pressed 与按钮图标同步；显式点播放立即恢复，控件获焦不阻止自动播放）",
+    "键盘左右方向键切换（焦点在 Hero 内容区时暂停自动播放，控件获焦不暂停，圆点同步 aria-selected）",
+    "汉堡菜单开合（全宽度可用，含 Esc、Tab 焦点陷阱、点遮罩关闭与焦点回填）",
+    "搜索框空提交校验（提交空值时显示「请输入关键词后再搜索」，输入即清除）",
+    "关闭提示条（点 × 关闭，6 秒自动消失）",
+    "跳到主要内容（skip-link，首次 Tab 可见，跳转后焦点进入 main）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击页头 Logo 与页脚品牌区 Logo（首页）",
+      "expected_result": "返回 python.org 首页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击主导航「About」「Downloads」「Documentation」「Community」「Success Stories」「News」「Events」及汉堡菜单中的同名项",
+      "expected_result": "跳转到对应频道页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶部公告条中的公告详情链接",
+      "expected_result": "打开该条公告的详情页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶部公告条右侧 Donate 链接（Donate）",
+      "expected_result": "进入 Python 软件基金会捐款页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击 Hero 主按钮「Get Started」与四张快捷入口卡（Get Started / Download / Docs / Jobs）",
+      "expected_result": "进入新手入门、下载、文档、招聘四个页面",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击 Latest News 列表中的新闻条目",
+      "expected_result": "打开对应新闻详情",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击 Upcoming Events 列表中的活动条目",
+      "expected_result": "打开对应活动详情",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击 Success Stories 的「Read the full story」（成功案例）",
+      "expected_result": "打开该篇成功案例全文",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「Use Python for…」各分组下的框架与库链接（Python 生态）",
+      "expected_result": "打开对应框架 / 库的官网",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击 PSF 区块「Donate to the PSF」（PSF 捐款）",
+      "expected_result": "进入 PSF 捐款流程",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击 PSF 区块「Become a Member」（PSF 会员）",
+      "expected_result": "进入 PSF 会员申请流程",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页脚四列链接（页脚链接）",
+      "expected_result": "跳转到页脚所列的各个页面",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击导航搜索按钮提交关键词（有关键词时）",
+      "expected_result": "跳转到搜索结果列表页",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/theme.css",
+      "css/main.css"
+    ],
+    "js": [
+      "js/main.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "15.91:1",
+    "body_contrast_min": "4.84:1",
+    "large_text_contrast": "7.16:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "正文 #222222 在 #ffffff 上 15.91:1；正文级最低是新闻链接 #3776ab 在 #fff 上的 4.84:1（灰底上的链接改用 #2b5b84：#f2f4f6 上 6.50:1、#f9f9f9 上 6.79:1），日期与辅助文字 #666666 = 5.74:1，Hero 说明 #e6e8ea on #2b5b84 = 5.83:1，Hero 行内代码标签白字 on #376a94 = 5.75:1（第 1 轮审查指出原 #ffd343 仅 4.01，已改白字），代码块最低 #75a8d3 on #1e2933 = 5.84:1，深蓝页脚链接 #e6e8ea on #2b5b84 = 5.83:1，黄底文字 #222 on #ffd343 = 11.10:1，PSF 浅黄底 #222 on #ffeba9 = 13.42:1，提示条 #8a4b00 on #fff7e6 = 6.38:1。豁免与口径：搜索占位符 #666 属提示文本且有 sr-only label 兜底；纯装饰的 Logo 双蛇、分隔线、图标描边不计入文本对比度；快捷入口卡边框按任务书 3.3 定死 L2 #d9d9d9（对白底 1.41:1，非文本对比度项，卡片另有 3px 蓝顶边、hover 边框加深与整块链接文案承担可点性）；本页是单浅色，无暗色令牌，故主题专项只跑一遍 B/C/D/E/F 组。"
+  },
+  "assumptions": [
+    "单浅色：theme.css 只写一套 --color-* 并声明 color-scheme: light，不写 data-theme 切换、不留暗色变量、不引入 theme.js（按任务书第 2 章「配色套数一律单浅色」）。",
+    "Hero 轮播是本次复刻的第一识别点：5 张 slide 的代码与标题逐字照任务书 3.2。代码块桌面固定最小高度 268px、≤768 为 280px，并为单列布局的文字列加稳定 min-height（≤1024 为 236px、≤480 为 272px）；五张 slide 的 hero 高度实测 1440 396/396/396/396/396、1024 656×5、768 660×5、480/375/320 676×5，全部差 0px，切换不整页跳动。",
+    "自动播放的暂停口径：鼠标悬停 Hero、页面切后台、焦点落在 slide 内容（CTA/正文/代码）上会停表；焦点落在轮播控件（圆点/箭头/暂停）上不停表，显式点播放会清掉当前 hover 暂停立即恢复；自动切换时若焦点在某个圆点上，焦点跟到新当前圆点，不会掉到 tabindex=-1 的元素上。",
+    "触屏（pointer: coarse）下搜索框、搜索按钮、汉堡、左右箭头、暂停按钮、圆点、提示条关闭按钮的命中区均 ≥44×44px；≤420px 且触屏时圆点单独占一行，控件条变 96px 高但不溢出。",
+    "代码块可横滑时右缘用 rgba(0,0,0,0.58) 内阴影压暗（可见遮罩，不是与底色同色的渐变），并与「代码可左右滑动查看」文字提示同现，不单靠颜色传达可横滑。",
+    "顶部公告条与 Hero 同为 #2b5b84；黄色 #ffd343 只出现在 CTA、Donate、代码关键字、圆点与 3px 强调边，不铺大面积底。",
+    "版心 1200px；1024 以下 Hero 改为单列（文字在上、代码在下），768 以下代码块显示「可左右滑动」文字提示，不只靠渐变。",
+    "提示条固定在底部居中，role=status + aria-live=polite，文案固定为「样板页面，功能未实现」，不使用 alert()。",
+    "截图是 1440 宽整页图（高 2644px，≥ document.scrollHeight），底部说明条完整入图；按 v2 第 2 条不再用 900 视口裁切。"
+  ]
+}

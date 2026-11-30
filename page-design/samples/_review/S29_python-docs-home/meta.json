@@ -1,0 +1,170 @@
+{
+  "id": "S29",
+  "name": "python-docs-home",
+  "task": "文档站（复刻）",
+  "style_source": "Site Fidelity",
+  "style_keywords": [
+    "Sphinx 经典主题：350px 灰导航树 + 白底正文",
+    "链接 1px 下划线 + text-underline-offset .25em",
+    "标题不加粗，靠字号与下边框分层",
+    "正文两端对齐，几乎全白，无卡片/圆角/阴影",
+    "44px 顶栏：主题分段控件 + 下载 / 各版本文档"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "双栏 + 单栏正文",
+  "density": "standard",
+  "color_mode": "light",
+  "task_type": "content",
+  "font_tone": "sans",
+  "interaction_policy": "partial",
+  "site_fidelity": {
+    "source_url": "https://docs.python.org/zh-cn/3.15/",
+    "reference_screenshot": "../_newsites/screens/python-docs_1440.png",
+    "reference_note": "当前工作区没有 samples/_review/_newsites/ 目录：任务书标注的参考截图 python-docs_1440.png 与 visual_tokens.json 均不存在。页面按《S28-S31与汇总页任务书》第 4 章的文字规格、色值与结构还原，未联网取材，未引用任何外部图片、字体或脚本。",
+    "deviations": [
+      "链接色：#0090c0（3.65:1，不达标）→ #0072aa（5.27:1），沿用原站 visited 色的色相",
+      "链接 hover：#0095c4（3.44:1，不达标）→ #00608f（6.84:1）",
+      "灰底上的链接：原站 #eee 底上的 #0090c0（3.15:1）→ #00608f（在 #f0f0f0 上 6.00:1）；本页侧栏导航树链接统一用 #00608f，不再用原站灰色底上的浅蓝",
+      "正文行高：原站 130% → 1.65，中文长句更耐读",
+      "正文色：原站 body 纯黑 #000，装正文的 div.body 是 #222 → 统一按 #222222（15.91:1）",
+      "字体：原站自托管字体不可外链 → 系统无衬线降级栈，观感接近而非逐像素相同",
+      "正文分区：任务书 4.2 只给了「入门 / 进阶 / 其他」3 个分区标题，但要求至少 5 组两列表；3 个原分区逐条保留，另补「相关资源」「参与贡献」2 组文档站真实入口，共 5 组 16 条，无重复条目",
+      "顶部「主题 自动/明亮/黑暗」在原站是真实切换器；本页是单浅色复刻，只做展示态（明亮为选中），点击三个选项均弹示意提示，不实际切换",
+      "原站没有底部说明条：按通用任务书 §6.5 增加一行轻量说明条，属于样板外壳",
+      "截图是 1440 宽整页图（高 1449px，≥ document.scrollHeight），底部说明条完整入图；按 v2 第 2 条不再用 900 视口裁切。",
+      "单一浅色：未做 data-theme 切换、主题脚本与暗色令牌，主题专项跳过 A1/A3/G 组",
+      "≤480 页脚隐藏「使用 Sphinx 7.4.7 构建」小字，只保留版权行，以保持任务书要求的 40px 单行高度；桌面与平板保留完整构建信息"
+    ]
+  },
+  "palette": {
+    "bg": "#ffffff",
+    "surface_2": "#fafafa",
+    "sidebar": "#f0f0f0",
+    "sidebar_line": "#d0d0d0",
+    "text": "#222222",
+    "text_secondary": "#555555",
+    "text_tertiary": "#666666",
+    "sidebar_text": "#333333",
+    "link": "#0072aa",
+    "link_hover": "#00608f",
+    "link_visited": "#0072aa",
+    "border": "#d9d9d9",
+    "divider": "#e5e5e5",
+    "control": "#767676",
+    "control_hover": "#4d4d4d",
+    "selected_bg": "#e8e8e8",
+    "focus": "#00608f",
+    "warn": "#8a4b00",
+    "warn_bg": "#fff7e6",
+    "warn_line": "#ffd591"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "16px",
+    "line_height": "1.65",
+    "scale": [
+      "32px",
+      "28px",
+      "26px",
+      "24px",
+      "22px",
+      "20px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "0px",
+  "breakpoints": [
+    480,
+    640,
+    768,
+    960,
+    1024
+  ],
+  "best_for": [
+    "文档站首页 / 文档目录页：按主题分区、每行「链接 + 一句说明」",
+    "Sphinx 经典主题复刻：灰导航树 + 白底正文、克制的标题下边框",
+    "需要把「查文档」放在第一位、几乎不想要品牌装饰的内容站"
+  ],
+  "not_for": [
+    "营销落地页、产品介绍页（本页没有 Hero、卡片和 CTA）",
+    "后台管理、数据仪表板（没有表格、图表与操作区）",
+    "需要暗色主题或主题热切换的站点（本页是单浅色）",
+    "图文混排的资讯流（本页 99% 是文字与链接）"
+  ],
+  "interactions": [
+    "跳到主要内容的 skip-link（#main-content；目标 scroll-margin-top 52px，跳转后 h1 落在顶栏下方）",
+    "侧栏目录在 ≤960 折叠/展开（按钮 aria-expanded 同步）",
+    "关闭提示条（× 按钮或 Esc，6 秒后消失）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶部「主题切换」组中的「自动」「明亮」「黑暗」任一项",
+      "expected_result": "把文档主题切换为自动 / 明亮 / 黑暗",
+      "note": "本页是单浅色复刻，不实际切换主题，点击弹底部提示"
+    },
+    {
+      "trigger": "点击顶部右侧的「下载」",
+      "expected_result": "下载当前版本文档的离线包",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶部右侧的「各版本文档」",
+      "expected_result": "打开全部历史版本的文档列表",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击侧栏导航树中的「语言参考」「库参考」「安装和使用 Python」「Python 教程」「扩展和嵌入」「Python 常见问题」「词汇表」「索引」「模块索引」",
+      "expected_result": "跳转到对应文档章节",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击正文两列表中的「文档链接」（5 个分区共 16 条）",
+      "expected_result": "打开对应文档页",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/theme.css",
+      "css/main.css"
+    ],
+    "js": [
+      "js/main.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "15.91:1",
+    "body_contrast_min": "5.04:1",
+    "large_text_contrast": "15.91:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "正文 #222222 on #ffffff = 15.91:1；正文链接 #0072aa on #ffffff = 5.27:1（hover #00608f = 6.84:1），侧栏 #f0f0f0 上的链接 #00608f = 6.00:1、控件文字 #333333 = 11.09:1，条目说明 #555555 = 7.46:1，辅助文字 #666666 = 5.74:1 on #ffffff / 5.04:1 on #f0f0f0（全页最低），提示条 #8a4b00 on #fff7e6 = 6.38:1，焦点环 #00608f 对白底 / 灰底均 ≥6.0:1。豁免与口径：1px 分隔线、导航树连接线和控件边框属非文本对比度项，按 WCAG 1.4.11 以可辨识边缘处理；本页是单浅色，无暗色令牌，主题专项只跑一遍 B/C/D/E/F 组，A1/A3/G 组不适用。"
+  },
+  "assumptions": [
+    "单浅色：css/theme.css 只写一套 --color-* 并声明 color-scheme: light，不写 data-theme 切换、不留暗色变量、不引入 theme.js，也没有 apply_theme.py 生成的痕迹（按任务书第 2 章「配色套数一律单浅色」）。",
+    "参考截图与 _newsites 素材在当前工作区不存在；页面按任务书第 4 章的文字规格、色值与结构还原，未联网、未引外链、未使用任何外部图片或字体。",
+    "任务书 4.2 的正文分区只列了 3 个标题（入门 / 进阶 / 其他），却要求「至少 5 组两列表」；为兑现 5 组，3 个原分区逐条保留，另补「相关资源」「参与贡献」两组文档站真实入口，未新增编造条目。",
+    "侧栏 350px 在 ≤960 折叠为「目录」条，按钮用 aria-expanded 同步，Esc 可收起；桌面端（含 1440 截图）始终展示 9 项导航树。",
+    "skip-link 跳到 #main-content；目标设置 scroll-margin-top: calc(44px + 8px) = 52px。实测跳转后 h1 top：1440 为 72px、375 为 68px，均位于 44px 吸顶栏下方，且 elementFromPoint 命中的是 h1 而不是顶栏。",
+    "移动端正文不降级：375/320 的 .lead 与 .entry dd 保持 16px / 1.65，不再使用 15px / 1.55 的窄屏覆盖；代价是 375 整页 2112px、320 整页 2270px，高于 2000px 的参考线，属于保真与可读性的取舍。",
+    "≤480 页脚隐藏「使用 Sphinx 7.4.7 构建」小字，只保留版权行，保证任务书要求的 40px 单行高度；桌面与平板保留完整构建信息。",
+    "移动端按钮与导航控件（主题选项、顶栏链接、目录按钮、侧栏树链接、提示条关闭、skip-link）均为 44px 高；正文条目标题是内联文本链接，按 WCAG 2.5.8 的 inline 例外不强制 44×44（实测行高 21px）。",
+    "顶部「主题 自动/明亮/黑暗」只做展示：单浅色页不实际切换，三个选项点击都走统一提示；「明亮」是选中态，选中提示不只靠颜色（加粗 + 底色 + aria-pressed）。",
+    "截图是 1440 宽整页图（高 1449px，≥ document.scrollHeight），底部说明条完整入图；按 v2 第 2 条不再用 900 视口裁切。",
+    "说明条是通用 §6.5 强制项，原站没有这一行；本页只保留一行轻量文字，不改动复刻主体。",
+    "整页无 border-radius、无 box-shadow：提示条靠 1px 边框 + 4px 左侧色条承担层级，不投阴影；页面正文也没有卡片或色块。",
+    "统一提示条固定在底部居中，role=status、aria-live=polite，标题固定为「样板页面，功能未实现」，不使用 alert()。"
+  ]
+}

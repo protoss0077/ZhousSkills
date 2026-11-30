@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Python 3.15.2 文档 — Python 3.15.2 documentation</title>
+<meta name="description" content="docs.python.org 中文文档首页复刻样板：350px 灰色导航树、白底正文、带下划线的文档链接与两列条目列表。">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<!-- ============ 内联 SVG 图标（不引外链） ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+</svg>
+
+<!-- ============ 顶部导航 44px ============ -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="theme-switch" role="group" aria-labelledby="theme-label" aria-describedby="theme-note">
+      <span class="theme-switch__label" id="theme-label">主题</span>
+      <div class="theme-switch__opts">
+        <button class="theme-switch__opt" type="button" data-pseudo="主题切换" data-label="自动" aria-pressed="false">自动</button>
+        <button class="theme-switch__opt is-selected" type="button" data-pseudo="主题切换" data-label="明亮" aria-pressed="true">明亮</button>
+        <button class="theme-switch__opt" type="button" data-pseudo="主题切换" data-label="黑暗" aria-pressed="false">黑暗</button>
+      </div>
+      <p class="sr-only" id="theme-note">主题切换控件仅作样式展示，本样板为单浅色复刻，不实际切换主题。</p>
+    </div>
+
+    <nav class="topbar__tools" aria-label="文档工具">
+      <a class="topbar__link" href="#" data-pseudo="下载" data-label="下载这份文档">下载</a>
+      <a class="topbar__link" href="#" data-pseudo="各版本文档" data-label="各版本文档">各版本文档</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ============ 左侧 350px 灰色导航树 ============ -->
+  <aside class="sidebar" aria-label="文档导航">
+    <div class="sidebar__inner">
+      <div class="sidebar__head">
+        <p class="sidebar__title">Python 3.15.2 文档</p>
+        <button class="sidebar__toggle" id="toc-toggle" type="button" aria-expanded="false" aria-controls="sidebar-body">
+          <span>目录</span>
+          <svg class="icon sidebar__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"></use></svg>
+        </button>
+      </div>
+
+      <div class="sidebar__body" id="sidebar-body">
+        <nav aria-label="文档目录">
+          <ul class="tree">
+            <li class="tree__item"><a class="tree__link" href="#" data-pseudo="语言参考" data-label="语言参考">语言参考</a></li>
+            <li class="tree__item"><a class="tree__link" href="#" data-pseudo="库参考" data-label="库参考">库参考</a></li>
+            <li class="tree__item"><a class="tree__link" href="#" data-pseudo="安装和使用 Python" data-label="安装和使用 Python">安装和使用 Python</a></li>
+            <li class="tree__item"><a class="tree__link" href="#" data-pseudo="Python 教程" data-label="Python 教程">Python 教程</a></li>
+            <li class="tree__item"><a class="tree__link" href="#" data-pseudo="扩展和嵌入" data-label="扩展和嵌入">扩展和嵌入</a></li>
+            <li class="tree__item"><a class="tree__link" href="#" data-pseudo="Python 常见问题" data-label="Python 常见问题">Python 常见问题</a></li>
+            <li class="tree__item"><a class="tree__link" href="#" data-pseudo="词汇表" data-label="词汇表">词汇表</a></li>
+            <li class="tree__item"><a class="tree__link" href="#" data-pseudo="索引" data-label="索引">索引</a></li>
+            <li class="tree__item"><a class="tree__link" href="#" data-pseudo="模块索引" data-label="模块索引">模块索引</a></li>
+          </ul>
+        </nav>
+        <p class="sidebar__meta">最后更新于 2026-11-30</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ 白底正文 ============ -->
+  <main class="doc" id="main-content" tabindex="-1">
+    <div class="doc__body">
+      <h1>Python 3.15.2 文档</h1>
+
+      <p class="lead">欢迎！这里是 Python 3.15.2 的文档。文档按用途分成几个部分：第一次接触 Python，可以从 Python 教程开始；想查某个模块或语言细节，直接翻标准库参考与语言参考。每个条目都由「文档标题 + 一句说明」组成，点击标题会打开对应的文档页。</p>
+
+      <section class="doc-section" aria-labelledby="sec-getting-started">
+        <h2 id="sec-getting-started">入门</h2>
+        <dl class="entries">
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="Python 教程">Python 教程</a></dt>
+            <dd>从解释器、表达式和数据类型开始，按章节把语言完整过一遍。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="标准库参考">标准库参考</a></dt>
+            <dd>按模块说明标准库的用法，每个模块都配有可直接运行的示例。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="语言参考">语言参考</a></dt>
+            <dd>语法与语义的正式定义，查边界行为和特殊写法时以它为准。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="安装和使用 Python">安装和使用 Python</a></dt>
+            <dd>在 Windows、macOS 和 Linux 上安装解释器，并配置虚拟环境。</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="doc-section" aria-labelledby="sec-advanced">
+        <h2 id="sec-advanced">进阶</h2>
+        <dl class="entries">
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="扩展和嵌入 Python 解释器">扩展和嵌入 Python 解释器</a></dt>
+            <dd>用 C 或 C++ 编写扩展模块，或者把解释器嵌进自己的程序。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="Python 的 C API">Python 的 C API</a></dt>
+            <dd>解释器对外公开的 C 函数、类型与对象协议，写扩展时的参考。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="分发 Python 模块">分发 Python 模块</a></dt>
+            <dd>打包、发布与安装第三方模块的官方说明。</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="doc-section" aria-labelledby="sec-other">
+        <h2 id="sec-other">其他</h2>
+        <dl class="entries">
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="Python 常见问题">Python 常见问题</a></dt>
+            <dd>官方 FAQ，覆盖语言、库、扩展和 Windows 上的常见疑问。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="词汇表">词汇表</a></dt>
+            <dd>文档里反复出现的术语，在这里给出统一定义。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="索引">索引</a></dt>
+            <dd>全站主题索引，适合按关键词反查文档位置。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="模块索引">模块索引</a></dt>
+            <dd>汇总标准库与文档中出现的全部模块，按字母顺序排列。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="下载">下载</a></dt>
+            <dd>获取离线文档（HTML、PDF、EPUB），或者一份纯文本版本。</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="doc-section" aria-labelledby="sec-resources">
+        <h2 id="sec-resources">相关资源</h2>
+        <dl class="entries">
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="各版本文档">各版本文档</a></dt>
+            <dd>从 2.7 到 3.15 的历史版本文档入口，旧项目排错时用得上。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="报告文档问题">报告文档问题</a></dt>
+            <dd>遇到错字、失效链接或示例错误时，提交到文档缺陷跟踪器。</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="doc-section" aria-labelledby="sec-contributing">
+        <h2 id="sec-contributing">参与贡献</h2>
+        <dl class="entries">
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="文档翻译">文档翻译</a></dt>
+            <dd>各语言翻译项目的进度、术语表与参与方式。</dd>
+          </div>
+          <div class="entry">
+            <dt><a href="#" data-pseudo="文档链接" data-label="邮件列表">邮件列表</a></dt>
+            <dd>python-doc 与 python-list 的订阅方式与归档。</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ============ 页脚 40px 居中 ============ -->
+<footer class="site-footer">
+  <p class="site-footer__text">&copy; 2001&ndash;2026 Python Software Foundation<span class="site-footer__build"> &middot; 使用 Sphinx 7.4.7 构建</span></p>
+</footer>
+
+<!-- ============ 底部说明条（§6.5） ============ -->
+<div class="footnote-bar">
+  <p class="footnote">本页为风格样板，数据为演示用假数据；除跳到主要内容的 skip-link、侧栏目录在 ≤960 折叠/展开、关闭提示条外，其余链接与按钮均只弹出提示。</p>
+</div>
+
+<!-- ============ 统一提示条（伪交互） ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <span class="toast__icon" aria-hidden="true">
+    <svg class="icon" focusable="false"><use href="#i-info"></use></svg>
+  </span>
+  <div class="toast__text">
+    <p class="toast__title">样板页面，功能未实现</p>
+    <p class="toast__desc" id="toast-desc"></p>
+  </div>
+  <button class="toast__close" id="toast-close" type="button" aria-label="关闭提示条">
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+  </button>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

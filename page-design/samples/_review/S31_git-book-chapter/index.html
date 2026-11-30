@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>1.5 起步 - 安装 Git · Pro Git（第 2 版）</title>
+<meta name="description" content="git-scm.com Pro Git 中文版章节页复刻样板：218px 章节树 + 720px 单栏正文、暖米底与衬线排版、浅灰代码块与 Note 提示块。">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<!-- ============ 内联 SVG 图标（不引外链，不用图标库） ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+</svg>
+
+<!-- ============ 顶部条 56px：左 Chapters ▾ 下拉，右 2nd Edition ============ -->
+<header class="topbar" id="site-header">
+  <div class="wrap topbar__inner">
+    <div class="chapters" id="chapters">
+      <button class="chapters__trigger" id="btn-chapters" type="button"
+              aria-expanded="false" aria-controls="chapters-panel" aria-label="展开 Chapters 章节下拉">
+        <span>Chapters</span>
+        <svg class="icon icon--chev" aria-hidden="true" focusable="false"><use href="#i-chevron"></use></svg>
+      </button>
+
+      <div class="chapters__panel" id="chapters-panel" hidden>
+        <div class="chapters__columns">
+          <div class="chapters__col">
+            <p class="chapters__label">第 1 章 · 起步</p>
+            <ul class="toc">
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">1.1</span>关于版本控制</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">1.2</span>Git 简史</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">1.3</span>Git 是什么？</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">1.4</span>命令行</a></li>
+              <li><span class="toc__current"><span class="toc__num">1.5</span>起步 - 安装 Git</span></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">1.6</span>初次运行 Git 前的配置</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">1.7</span>获取帮助</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">1.8</span>总结</a></li>
+            </ul>
+          </div>
+
+          <div class="chapters__col">
+            <p class="chapters__label">第 2–6 章</p>
+            <ul class="toc">
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">2.</span>Git 基础</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">3.</span>Git 分支</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">4.</span>服务器上的 Git</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">5.</span>分布式 Git</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">6.</span>GitHub</a></li>
+            </ul>
+          </div>
+
+          <div class="chapters__col">
+            <p class="chapters__label">第 7–10 章 · 附录</p>
+            <ul class="toc">
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">7.</span>Git 工具</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">8.</span>自定义 Git</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">9.</span>Git 与其他系统</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">10.</span>Git 内部原理</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">A.</span>在其它环境中使用 Git</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">B.</span>在你的应用中嵌入 Git</a></li>
+              <li><a href="#" data-pseudo="章节跳转"><span class="toc__num">C.</span>Git 命令</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar__right">
+      <button class="sidebar-toggle" id="btn-sidebar" type="button"
+              aria-expanded="false" aria-controls="book-sidebar" aria-label="展开侧边章节目录">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg>
+        <span>目录</span>
+      </button>
+      <span class="edition">2nd Edition</span>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <div class="wrap book-layout">
+
+    <!-- ============ 章节树 218px sticky，6 组 ============ -->
+    <aside class="sidebar" id="book-sidebar" aria-label="Pro Git 章节目录侧栏">
+      <nav class="tree" aria-label="站点导航与章节目录">
+        <div class="tree__group">
+          <p class="tree__title"><a href="#" data-pseudo="站内导航">About</a></p>
+          <ul class="tree__list">
+            <li><a class="tree__link" href="#" data-pseudo="站内导航">Trademark</a></li>
+          </ul>
+        </div>
+
+        <div class="tree__group">
+          <p class="tree__title"><a class="is-active" href="#" data-pseudo="站内导航">Learn</a></p>
+          <ul class="tree__list">
+            <li>
+              <a class="tree__link tree__book" href="#" data-pseudo="站内导航">Book</a>
+              <ul class="tree__chapter">
+                <li>
+                  <a class="tree__link tree__chapter-title" href="#" data-pseudo="相邻章节">1. 起步</a>
+                  <ul class="tree__sub">
+                    <li>
+                      <a class="tree__link tree__current is-active" href="#chapter-title" aria-current="true">1.5 起步 - 安装 Git</a>
+                      <ul class="tree__sections">
+                        <li><a class="tree__section" href="#from-source" data-spy="from-source">从源代码安装</a></li>
+                        <li><a class="tree__section" href="#linux" data-spy="linux">在 Linux 上安装</a></li>
+                        <li><a class="tree__section" href="#macos" data-spy="macos">在 macOS 上安装</a></li>
+                        <li><a class="tree__section" href="#windows" data-spy="windows">在 Windows 上安装</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><a class="tree__link" href="#" data-pseudo="站内导航">Cheat Sheet</a></li>
+            <li><a class="tree__link" href="#" data-pseudo="站内导航">Videos</a></li>
+            <li><a class="tree__link" href="#" data-pseudo="站内导航">External Links</a></li>
+          </ul>
+        </div>
+
+        <div class="tree__group">
+          <p class="tree__title"><a href="#" data-pseudo="站内导航">Tools</a></p>
+          <ul class="tree__list">
+            <li><a class="tree__link" href="#" data-pseudo="站内导航">Command Line</a></li>
+            <li><a class="tree__link" href="#" data-pseudo="站内导航">GUIs</a></li>
+            <li><a class="tree__link" href="#" data-pseudo="站内导航">Hosting</a></li>
+          </ul>
+        </div>
+
+        <div class="tree__group">
+          <p class="tree__title"><a href="#" data-pseudo="站内导航">Reference</a></p>
+        </div>
+
+        <div class="tree__group">
+          <p class="tree__title"><a href="#" data-pseudo="站内导航">Install</a></p>
+        </div>
+
+        <div class="tree__group">
+          <p class="tree__title"><a href="#" data-pseudo="站内导航">Community</a></p>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ============ 正文 720px ============ -->
+    <div class="chapter-col">
+      <article class="chapter" aria-labelledby="chapter-title">
+        <header class="chapter__head">
+          <p class="chapter__kicker">Pro Git · 第 1 章 起步</p>
+          <h1 class="chapter__title" id="chapter-title">1.5 起步 - 安装 Git</h1>
+          <p class="chapter__intro">在你开始使用 Git 前，需要将它安装在你的计算机上。即便已经安装，最好将它升级到最新的版本。你可以通过软件包或者其它安装程序来安装，或者下载源码编译安装。</p>
+        </header>
+
+        <section class="section" id="from-source" aria-labelledby="from-source-title">
+          <h2 class="section__title" id="from-source-title">从源代码安装</h2>
+          <p>有人觉得从源码安装 Git 更实用，因为你能得到最新的版本。二进制安装程序往往会有一些滞后；当然，近几年 Git 已经成熟，这个差异不再显著。</p>
+          <p>如果你想从源码安装 Git，需要先安装它依赖的库：autotools、curl、zlib、openssl、expat 和 libiconv。准备好源码包后，依次执行下面的命令（以 git-2.0.0 为例）：</p>
+          <div class="code-block"><pre><code>tar -zxf git-2.0.0.tar.gz
+cd git-2.0.0
+make configure
+./configure --prefix=/usr
+make all
+sudo make install</code></pre></div>
+          <p>安装完成后，可以运行 <code>git --version</code> 确认版本。之后想升级 Git，也可以直接用 Git 拉取最新的源码再编译一次。</p>
+        </section>
+
+        <section class="section" id="linux" aria-labelledby="linux-title">
+          <h2 class="section__title" id="linux-title">在 Linux 上安装</h2>
+          <p>如果你想在 Linux 上用二进制安装程序来安装基本的 Git 工具，可以使用发行版自带的包管理工具。以 Fedora 为例，如果你在使用它（或与之紧密相关的基于 RPM 的发行版，如 RHEL 或 CentOS），可以使用 <code>dnf</code>：</p>
+          <h3>Fedora / RHEL / CentOS</h3>
+          <div class="code-block"><pre><code>$ sudo dnf install git-all</code></pre></div>
+          <h3>Debian / Ubuntu</h3>
+          <p>如果你在基于 Debian 的发行版上，例如 Ubuntu，请使用 <code>apt</code>：</p>
+          <div class="code-block"><pre><code>$ sudo apt install git-all</code></pre></div>
+          <p>要了解更多选择，Git 官方网站上列出了在各种 Unix 发行版上安装 Git 的步骤，见 <a href="#" data-pseudo="外部链接">官方安装说明</a>。</p>
+        </section>
+
+        <section class="section" id="macos" aria-labelledby="macos-title">
+          <h2 class="section__title" id="macos-title">在 macOS 上安装</h2>
+          <p>在 Mac 上安装 Git 有多种方式。最简单的方法是安装 Xcode Command Line Tools：在 Mavericks（10.9）或更高版本的系统中，第一次在 Terminal 里运行 <code>git</code> 命令时，系统会提示你安装。</p>
+          <p>如果你想安装更新的版本，可以使用 Homebrew：</p>
+          <div class="code-block"><pre><code>$ brew install git</code></pre></div>
+          <p>也可以直接下载官方维护的 <a href="#" data-pseudo="外部链接">Git for macOS 安装程序</a>。安装完成后，在终端执行 <code>git --version</code> 就能看到版本号。</p>
+        </section>
+
+        <section class="section" id="windows" aria-labelledby="windows-title">
+          <h2 class="section__title" id="windows-title">在 Windows 上安装</h2>
+          <p>在 Windows 上安装 Git 也有几种方法。官方版本可以在 Git 官方网站下载：打开 <a href="#" data-pseudo="外部链接">Git for Windows</a> 页面，下载会自动开始。要注意这是一个名为 Git for Windows 的项目（也叫做 msysGit），它和 Git 本身是分别独立的项目。</p>
+          <p>安装程序会同时提供 Git Bash、Git CMD 和 Git GUI，命令行版本可以在「Git Bash」里直接使用。安装过程中保持默认选项即可。</p>
+
+          <aside class="note" aria-label="提示">
+            <p class="note__label">Note</p>
+            <p class="note__text">现在你已经可以在系统中使用 Git 了，接下来我们将在 Git 基础 中学习如何使用它。</p>
+          </aside>
+        </section>
+      </article>
+
+      <!-- ============ 底部 48px：上一节 / 下一节 ============ -->
+      <nav class="pager" aria-label="章节翻页">
+        <a class="pager__link" href="#" data-pseudo="上一节" aria-label="上一节：1.4 命令行">
+          <span class="pager__dir"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg>上一节</span>
+          <span class="pager__title">1.4 命令行</span>
+        </a>
+        <a class="pager__link pager__link--next" href="#" data-pseudo="下一节" aria-label="下一节：1.6 初次运行 Git 前的配置">
+          <span class="pager__dir">下一节<svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
+          <span class="pager__title">1.6 初次运行 Git 前的配置</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 底部说明条（§6.5） ============ -->
+<div class="footnote-bar">
+  <div class="wrap">
+    <p class="footnote">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+      <span>本页为风格样板，数据为演示用假数据；除跳过导航跳到主要内容、顶部 Chapters ▾ 下拉展开与收起、章节树与文内小节的锚点跳转、章节树 scrollspy 当前小节高亮、移动端章节树折叠、关闭提示条外，其余链接与按钮均只弹出提示。</span>
+    </p>
+  </div>
+</div>
+
+<!-- ============ 统一提示条（所有伪交互共用） ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-labelledby="toast-title" hidden>
+  <span class="toast__icon" aria-hidden="true">
+    <svg class="icon" focusable="false"><use href="#i-info"></use></svg>
+  </span>
+  <div class="toast__text">
+    <p class="toast__title" id="toast-title">样板页面，功能未实现</p>
+    <p class="toast__desc" id="toast-desc"></p>
+  </div>
+  <button class="toast__close" id="toast-close" type="button" aria-label="关闭提示条">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+  </button>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

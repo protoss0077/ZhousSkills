@@ -1,0 +1,145 @@
+{
+  "id": "S18",
+  "name": "gov-auth",
+  "task": "登录/注册（政务风格，高对比）",
+  "style_source": "政务 + WCAG AA",
+  "style_keywords": [
+    "深蓝主色、无渐变无装饰",
+    "双等分 50/50 版心",
+    "正文 16px 起、高对比",
+    "醒目的错误汇总与焦点环",
+    "政务表单的克制密度"
+  ],
+  "layout_width_strategy": "fixed",
+  "layout_skeleton": "双等分",
+  "density": "standard",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0b4f9e",
+    "accent_bg": "#e6eef8",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+    "base_size": "16px",
+    "line_height": "1.6",
+    "scale": [
+      "38px",
+      "28px",
+      "22px",
+      "20px",
+      "17px",
+      "16px",
+      "15px",
+      "14px",
+      "13px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "4px",
+  "breakpoints": [
+    1240,
+    1440
+  ],
+  "best_for": [
+    "政务服务平台的统一身份认证入口",
+    "需要同时承载登录与注册、且强调安全提示的固定版心页面",
+    "对正文对比度、焦点可见和错误恢复路径要求较高的场景"
+  ],
+  "not_for": [
+    "手机端优先的轻量登录（fixed 版心在窄屏会横向滚动）",
+    "需要第三方社交登录或扫码登录的消费级产品",
+    "强调品牌插画与动效的营销型登录页"
+  ],
+  "interactions": [
+    "登录/注册标签切换（点击与 ←/→/Home/End，aria-selected 与面板同步）",
+    "密码可见性切换（登录与注册各密码框，aria-pressed 同步）",
+    "验证码换一张（刷新为新的 4 位数字并清空输入）",
+    "记住我勾选（原生复选框状态）",
+    "表单字段校验（失焦即时提示，改对即时清除，aria-invalid 与错误文案同步）",
+    "错误汇总链接跳转并聚焦对应字段",
+    "关闭弹层（Esc / 知道了 / 点遮罩）",
+    "主题切换（跟随系统 / 浅色 / 深色，热切换并持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击「服务平台首页」",
+      "expected_result": "返回 Zhous 政务服务平台首页",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击「办事指南」",
+      "expected_result": "打开办事指南",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「忘记密码」",
+      "expected_result": "进入密码找回流程",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击登录按钮（校验通过后）",
+      "expected_result": "调用统一身份认证并进入个人空间",
+      "note": "样板仅做前端校验，通过后弹提示"
+    },
+    {
+      "trigger": "点击注册按钮（校验通过后）",
+      "expected_result": "创建统一身份账号",
+      "note": "样板仅做前端校验，通过后弹提示"
+    },
+    {
+      "trigger": "点击页脚「隐私政策」「服务协议」",
+      "expected_result": "打开政策文本",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "17.40:1",
+    "body_contrast_min": "5.16:1",
+    "large_text_contrast": "8.04:1（亮）/ 5.16:1（暗）",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1a1a1a 在 #ffffff 上 17.40:1；次要文字 #444b54 在白底 8.82:1，最低正文级为 #5b6570 在 #eef1f5 上 5.24:1；左栏白字 #ffffff 在 #0b4f9c 上 8.04:1。暗色：正文 #f0f3f7 在 #12161c 上 16.30:1；最低正文级为 #a7b0bc 在 #242c37 上 6.43:1；左栏白字 #ffffff 在 #1f6fbd 上 5.16:1。非文本边界：输入框 / ghost 按钮 / 主题触发器描边亮色 #5b6570 on #f7f8fa 5.58:1，验证码框 #5b6570 on #eef1f5 5.24:1；暗色 #a7b0bc on #1b212a 7.38:1，验证码框 #a7b0bc on #242c37 6.43:1；焦点描边 #0b4f9c on #f7f8fa 7.56:1（暗色 8.92:1），错误描边 #b3362b on #f7f8fa 5.68:1（暗色 6.32:1）。两套主题均按渲染后逐元素实测，Tab 焦点均可见；禁用态控件按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求。 【M1 品牌色】政务 亮 accent #0b4f9e 对白 8.00:1，暗 accent #7ab0f5 对 #141414 8.21:1，品牌填充白字 8.00:1。",
+    "accent_contrast": "8.00:1",
+    "accent_dark_contrast": "8.21:1",
+    "accent_strong_contrast": "8.00:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "fixed 策略：1240px 版心居中，窄屏出横向滚动属预期；顶栏按视口宽度固定，保证 375 下主题入口仍在首屏且不被裁切，版心与关键尺寸不随视口变化。",
+    "320 紧凑方案：fixed 页不做布局重排；主题控件沿用生成器 ≤360 的紧凑收缩（隐藏箭头、缩小字号），顶栏其余动作随 fixed 横滚，不保证 320 全部同屏；375 已验证主题入口可达（触发器 right=359）。",
+    "主题入口放在顶栏动作区（无侧栏页面），触发器显示「当前主题：<名称>」，菜单向下展开；主题只改颜色，不改宽度、间距、字号与断点。",
+    "政务风格约束：不使用渐变和装饰性阴影，区块靠 1px 边框与色块区分；弹层遮罩属于功能层，不视为装饰。",
+    "验证码为演示用图形码，初始值 4826 与 data-demo-value 对齐，点击「换一张」随机刷新；不接短信或后端校验。",
+    "首帧画布兜底常量由 scripts/apply_theme.py 注入，属 L4-8 必需项。"
+  ]
+}

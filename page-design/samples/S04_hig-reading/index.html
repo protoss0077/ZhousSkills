@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>客户健康度报告 · Zhous · Zhous 客户成功</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#000000' : '#ffffff';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15.4V4.6M8 8.2 12 4.2l4 4"/><path d="M5.4 12.6v6.2a1.6 1.6 0 0 0 1.6 1.6h10a1.6 1.6 0 0 0 1.6-1.6v-6.2"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.6h10V9"/><rect x="3.6" y="9" width="16.8" height="7.4" rx="1.8"/><path d="M7 13.6h10v6.8H7z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3.6a5.6 5.6 0 0 0-5.6 5.6v3.3L4.8 16h14.4l-1.6-3.5V9.2A5.6 5.6 0 0 0 12 3.6Z"/><path d="M10 19a2.1 2.1 0 0 0 4 0"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4v-2Z"/><path d="M13.6 5.4v13.2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2"/><path d="m3.8 6.6 8.2 6 8.2-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.6v11.2M7.6 11.4 12 15.8l4.4-4.4M4.5 19.4h15"/></symbol>
+</svg>
+
+<!-- ============ 顶栏（毛玻璃） ============ -->
+<header class="topbar">
+  <a class="brand" href="#" data-pseudo="返回客户列表" aria-label="返回客户列表">
+    <span class="brand__logo" aria-hidden="true">Z</span>
+    <span class="brand__text">
+      <strong>Zhous</strong>
+      <span>客户成功</span>
+    </span>
+  </a>
+
+  <nav class="breadcrumb" aria-label="面包屑">
+    <ol>
+      <li><a href="#" data-pseudo="客户列表">客户</a></li>
+      <li><a href="#" data-pseudo="客户档案">Zhous</a></li>
+      <li aria-current="page">健康度报告</li>
+    </ol>
+  </nav>
+
+  <div class="topbar__actions">
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+    <button type="button" class="btn btn--ghost" data-pseudo="导出报告">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+      导出报告
+    </button>
+    <button type="button" class="icon-btn" aria-label="打印报告" data-pseudo="打印报告">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-print"></use></svg>
+    </button>
+    <button type="button" class="icon-btn" aria-label="分享链接" data-pseudo="分享链接">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-share"></use></svg>
+    </button>
+    <button type="button" class="icon-btn" aria-label="帮助中心" data-pseudo="帮助中心">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-help"></use></svg>
+    </button>
+    <button type="button" class="icon-btn icon-btn--badge" aria-label="通知中心，2 条未读" data-pseudo="通知中心">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"></use></svg>
+      <span class="badge" aria-hidden="true">2</span>
+    </button>
+    <button type="button" class="user-chip" data-pseudo="账号菜单" aria-label="账号菜单，当前登录 沈知微">
+      <span class="avatar" aria-hidden="true">沈</span>
+      <span class="user-chip__name">沈知微</span>
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- ============ 左栏：客户摘要 ============ -->
+  <aside class="rail" aria-label="客户概览">
+    <div class="rail__card">
+      <span class="customer-logo" aria-hidden="true">Z</span>
+      <p class="rail__name">Zhous</p>
+      <p class="rail__tags">
+        <span class="tag tag--accent">战略客户</span>
+        <span class="tag tag--neutral">年框合同</span>
+      </p>
+
+      <div class="score">
+        <p class="score__value">82<span class="score__unit">/100</span></p>
+        <p class="score__label">健康分 · <strong>良好</strong></p>
+      </div>
+
+      <dl class="facts">
+        <div class="fact"><dt>合作时长</dt><dd>3 年 2 个月</dd></div>
+        <div class="fact"><dt>年框金额</dt><dd>¥1,480,000</dd></div>
+        <div class="fact"><dt>在用产品</dt><dd>5 个</dd></div>
+        <div class="fact"><dt>月活用户</dt><dd>218 人</dd></div>
+      </dl>
+
+      <div class="owner">
+        <span class="avatar avatar--sm" aria-hidden="true">沈</span>
+        <span class="owner__text">
+          <span class="owner__role">客户成功经理</span>
+          <span class="owner__name">沈知微</span>
+        </span>
+      </div>
+
+      <div class="rail__actions">
+        <button type="button" class="btn btn--primary" data-pseudo="联系客户">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>
+          联系客户
+        </button>
+        <button type="button" class="btn btn--default" data-pseudo="新建工单">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ticket"></use></svg>
+          新建工单
+        </button>
+      </div>
+    </div>
+
+    <nav class="rail__nav" aria-label="报告导航">
+      <p class="rail__nav-title">报告目录</p>
+      <ul>
+        <li><a href="#summary">概览</a></li>
+        <li><a href="#usage">使用情况</a></li>
+        <li><a href="#risks">风险与机会</a></li>
+        <li><a href="#service">服务记录</a></li>
+        <li><a href="#actions">建议动作</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============ 右栏：单栏正文 ============ -->
+  <main class="main" id="main-content" tabindex="-1">
+    <article class="article">
+
+      <p class="eyebrow">客户健康度月报 · 2026 年 11 月</p>
+      <h1 class="article__title">Zhous：用量上升，需关注两个风险</h1>
+      <p class="article__meta">生成于 2026-11-25 08:00 · 数据截至 2026-11-24 · 沈知微</p>
+
+      <section id="summary" aria-labelledby="h-summary">
+        <h2 class="sr-only" id="h-summary">概览</h2>
+        <p class="lead">
+          本月月活用户 218 人，环比增长 3%，连续 3 个月高于 200 人的告警阈值；健康分从 78 升至 <strong>82</strong>。
+          但数据同步任务近两周失败 6 次，高级版许可将在 12 月 18 日到期，续约尚未确认。
+        </p>
+      </section>
+
+      <!-- 图 1：折线图（JS 绘制，可切换周期） -->
+      <figure class="figure">
+        <div class="figure__head">
+          <h2 class="figure__title">月活用户与告警阈值</h2>
+          <div class="segmented" role="group" aria-label="趋势周期">
+            <button type="button" class="segmented__item" data-range="6" aria-pressed="true">近 6 个月</button>
+            <button type="button" class="segmented__item" data-range="12" aria-pressed="false">近 12 个月</button>
+          </div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <figcaption class="figure__caption">
+          图 1：月活用户（人）。虚线为 200 人的告警阈值，11 月为 218 人，为近 12 个月最高。
+        </figcaption>
+      </figure>
+
+      <section id="usage" aria-labelledby="h-usage">
+        <h2 class="article__h2" id="h-usage">使用情况</h2>
+        <p>
+          协同办公模块已覆盖全部 12 个部门，人均每周活跃 4.2 天，审批与日程是使用频次最高的两个场景。
+          11 月共产生 1,846 次审批发起，环比增长 12%，其中 92% 在 24 小时内完成流转。
+        </p>
+        <p>
+          数据中台在 10 月完成指标口径对齐后，单张报表的平均取数时长从 6.4 分钟降到 1.9 分钟；
+          但仍有 2 个部门主要依赖线下导出，这部分用量没有计入模块活跃。
+        </p>
+      </section>
+
+      <figure class="figure">
+        <h2 class="figure__title" id="bars-title">各模块活跃用户占比</h2>
+        <ul class="bars" aria-labelledby="bars-title">
+          <li class="bar">
+            <span class="bar__label">协同办公</span>
+            <span class="bar__track"><span class="bar__fill" style="width: 92%"></span></span>
+            <span class="bar__value">92%</span>
+          </li>
+          <li class="bar">
+            <span class="bar__label">数据中台</span>
+            <span class="bar__track"><span class="bar__fill" style="width: 76%"></span></span>
+            <span class="bar__value">76%</span>
+          </li>
+          <li class="bar">
+            <span class="bar__label">智能客服</span>
+            <span class="bar__track"><span class="bar__fill" style="width: 58%"></span></span>
+            <span class="bar__value">58%</span>
+          </li>
+          <li class="bar">
+            <span class="bar__label">移动端</span>
+            <span class="bar__track"><span class="bar__fill" style="width: 41%"></span></span>
+            <span class="bar__value">41%</span>
+          </li>
+          <li class="bar">
+            <span class="bar__label">经营分析</span>
+            <span class="bar__track"><span class="bar__fill" style="width: 33%"></span></span>
+            <span class="bar__value">33%</span>
+          </li>
+        </ul>
+        <figcaption class="figure__caption">
+          图 2：各模块活跃用户占该客户总活跃用户的比例（2026 年 11 月）。
+        </figcaption>
+      </figure>
+
+      <blockquote class="quote">
+        协同办公用得很顺，数据中台的口径对齐是我们下一步最想解决的问题。
+        <cite>—— Zhous 数据平台负责人 顾清和</cite>
+      </blockquote>
+
+      <section aria-labelledby="h-risks" id="risks">
+        <h2 class="article__h2" id="h-risks">风险与机会</h2>
+        <ul class="signals">
+          <li class="signal">
+            <span class="tag tag--risk">风险</span>
+            <div class="signal__body">
+              <h3 class="signal__title">数据同步任务近两周失败 6 次</h3>
+              <p class="signal__desc">10 月同期仅 1 次。失败集中在凌晨 2:00–3:00 的批量任务，需排查调度队列与源库连接。</p>
+            </div>
+          </li>
+          <li class="signal">
+            <span class="tag tag--risk">风险</span>
+            <div class="signal__body">
+              <h3 class="signal__title">高级版许可 2026-12-18 到期</h3>
+              <p class="signal__desc">续约尚未确认，采购流程通常需要 3 周，建议本周启动。</p>
+            </div>
+          </li>
+          <li class="signal">
+            <span class="tag tag--opp">机会</span>
+            <div class="signal__body">
+              <h3 class="signal__title">数据智能模块仅 2 个部门在用</h3>
+              <p class="signal__desc">全公司共 12 个部门，数据中台已完成对接，可安排一次场景演示推动扩用。</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="h-service" id="service">
+        <h2 class="article__h2" id="h-service">服务记录</h2>
+        <ol class="records">
+          <li class="record">
+            <span class="record__date">2026-11-21</span>
+            <span class="tag tag--neutral">线上会议</span>
+            <span class="record__title">数据口径对齐沟通会</span>
+            <span class="record__owner">沈知微</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-11-18</span>
+            <span class="tag tag--risk">工单</span>
+            <span class="record__title">同步任务失败 3 次，已恢复</span>
+            <span class="record__owner">陆景行</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-11-12</span>
+            <span class="tag tag--neutral">现场</span>
+            <span class="record__title">季度业务回顾（QBR）</span>
+            <span class="record__owner">沈知微 / 傅净</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-11-06</span>
+            <span class="tag tag--neutral">邮件</span>
+            <span class="record__title">高级版许可到期提醒</span>
+            <span class="record__owner">系统</span>
+          </li>
+        </ol>
+        <ol class="records records--more" id="records-more" hidden>
+          <li class="record">
+            <span class="record__date">2026-10-30</span>
+            <span class="tag tag--risk">工单</span>
+            <span class="record__title">报表导出超时，已优化并回归</span>
+            <span class="record__owner">唐砚</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-10-24</span>
+            <span class="tag tag--neutral">线上会议</span>
+            <span class="record__title">数据智能模块试用反馈</span>
+            <span class="record__owner">沈知微</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-10-18</span>
+            <span class="tag tag--neutral">现场</span>
+            <span class="record__title">运维巡检与容量评估</span>
+            <span class="record__owner">陆景行</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-10-11</span>
+            <span class="tag tag--risk">工单</span>
+            <span class="record__title">单点登录（SSO）配置调整</span>
+            <span class="record__owner">白露</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-09-28</span>
+            <span class="tag tag--neutral">邮件</span>
+            <span class="record__title">9 月健康度报告已发送</span>
+            <span class="record__owner">系统</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-09-20</span>
+            <span class="tag tag--neutral">线上会议</span>
+            <span class="record__title">数据中台二期规划</span>
+            <span class="record__owner">周牧之</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-09-12</span>
+            <span class="tag tag--risk">工单</span>
+            <span class="record__title">移动端登录异常，已修复</span>
+            <span class="record__owner">谢云舟</span>
+          </li>
+          <li class="record">
+            <span class="record__date">2026-09-03</span>
+            <span class="tag tag--neutral">现场</span>
+            <span class="record__title">新入职员工产品培训</span>
+            <span class="record__owner">苏晚晴</span>
+          </li>
+        </ol>
+        <button type="button" class="btn btn--text btn--sm records-toggle" id="btn-records"
+                aria-expanded="false" aria-controls="records-more">
+          <span data-label>展开全部 12 条</span>
+          <svg class="icon icon--sm caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+        </button>
+      </section>
+
+      <section aria-labelledby="h-actions" id="actions">
+        <h2 class="article__h2" id="h-actions">建议动作</h2>
+        <ol class="actions">
+          <li class="action">
+            <span class="action__when">12-05 前</span>
+            <span class="action__text">完成数据同步任务根因排查，输出复盘并同步客户</span>
+          </li>
+          <li class="action">
+            <span class="action__when">11-30 前</span>
+            <span class="action__text">与采购确认高级版续约方案，锁定 12-18 前的签约窗口</span>
+          </li>
+          <li class="action">
+            <span class="action__when">12 月中旬</span>
+            <span class="action__text">安排数据智能场景演示，覆盖 4 个尚未使用的业务部门</span>
+          </li>
+        </ol>
+      </section>
+
+      <p class="footnote">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+        本页为风格样板，数据为演示用假数据；除切换趋势周期、展开全部服务记录、页内锚点跳转、关闭弹层、主题选择外的操作均只弹出提示。
+      </p>
+
+    </article>
+  </main>
+</div>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--primary modal__ok" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

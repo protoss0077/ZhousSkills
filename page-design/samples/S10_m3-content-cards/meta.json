@@ -1,0 +1,130 @@
+{
+  "id": "S10",
+  "name": "m3-content-cards",
+  "task": "内容索引/信息流（卡片流）",
+  "style_source": "Material 3",
+  "style_keywords": [
+    "色块化表面 #f7f2fa",
+    "20px 大圆角卡片",
+    "Filter Chip + 胶囊搜索栏",
+    "FAB 悬浮操作",
+    "卡片封面用色块与字母标记"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "卡片",
+  "density": "comfortable",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#6750a4",
+    "accent_bg": "#f2ecf9",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "'Roboto', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5",
+    "scale": [
+      "32px",
+      "28px",
+      "24px",
+      "17px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "20px",
+  "breakpoints": [
+    720,
+    1024
+  ],
+  "best_for": [
+    "研究内容、知识库、资源索引类信息流",
+    "需要同时浏览与筛选大量条目的卡片流",
+    "希望用色块封面代替图片素材的内容站"
+  ],
+  "not_for": [
+    "字段很多、需要横向对比的明细表",
+    "以单一长文为主的阅读页",
+    "需要高频编辑的后台工作台"
+  ],
+  "interactions": [
+    "内容搜索（顶部搜索框实时过滤标题 / 摘要 / 标签与分类名，无结果时显示空状态）",
+    "分类筛选（全部 / 研究报告 / 案例分析 / 方法论 / 公告 chips，aria-pressed 同步，卡片与「共 N 篇」实时更新）",
+    "分页（每页 6 篇，上一页 / 页码 / 下一页，页码带 aria-current，筛选后自动回到第 1 页）",
+    "收藏切换（卡片收藏按钮，aria-pressed 与「已收藏」标签同步，翻页后状态保留）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击卡片「阅读全文」（统一提示「打开文章」）",
+      "expected_result": "打开文章详情页",
+      "note": "样板只有一个页面，统一弹提示"
+    },
+    {
+      "trigger": "点击品牌「Zhous 研究院首页」与顶栏「通知中心」「账号菜单」",
+      "expected_result": "回到研究院首页 / 打开通知面板 / 账号菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击右下角「写文章」",
+      "expected_result": "进入内容编辑器",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页脚「关于我们」「帮助中心」",
+      "expected_result": "打开关于页面 / 帮助文档",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.71:1",
+    "body_contrast_min": "5.60:1",
+    "large_text_contrast": "16.71:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1c1b1f 在 #fffbfe 上 16.71:1；主色文字 #6750a4 5.84:1（卡片面 #f3edf7 上 5.60:1，全页最低）；次要 #49454f 9.11:1。暗色：正文 #e6e1e5 在 #1d1b20 上约 13:1，主色文字 #d0bcff 约 9:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / focus-visible 等交互态；禁用态按 WCAG 1.4.3 不计入。 【M1 品牌色】Material 3 亮 accent #6750a4 对白 6.44:1，暗 accent #cfbcff 对 #141414 10.78:1，品牌填充白字 6.44:1。",
+    "accent_contrast": "6.44:1",
+    "accent_dark_contrast": "10.78:1",
+    "accent_strong_contrast": "6.44:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏动作区主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于顶栏动作区，触发器显示「当前主题：<名称>」，菜单向下展开；主题只改颜色不改卡片栅格、封面比例与断点。",
+    "卡片封面使用品牌色/容器色渐变，深色下保持色相；封面斜纹 rgba(255,255,255,0.28) 为固定纹理例外，已登记。",
+    "M3 的 primary/container/state 层颜色由别名映射到统一令牌；深色下主按钮用深紫底白字，避免大亮块。",
+    "首帧画布兜底常量为 L4-8 必需，单独登记。"
+  ]
+}

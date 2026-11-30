@@ -1,0 +1,138 @@
+{
+  "id": "S11",
+  "name": "m3-dashboard",
+  "task": "监控仪表板（KPI+图表+日志）",
+  "style_source": "Material 3",
+  "style_keywords": [
+    "色块化表面 #f7f2fa",
+    "导航栏（宽屏）+ 底部导航（窄屏）",
+    "Filter Chip 切换指标",
+    "环形完成率仪表",
+    "大圆角卡片与柔和阴影"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "仪表板",
+  "density": "comfortable",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#6750a4",
+    "accent_bg": "#f2ecf9",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "'Roboto', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5",
+    "scale": [
+      "26px",
+      "22px",
+      "20px",
+      "18px",
+      "15px",
+      "14px",
+      "13px",
+      "12px",
+      "11px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "16px",
+  "breakpoints": [
+    640,
+    1024,
+    1100
+  ],
+  "best_for": [
+    "需要在明亮环境下长时间查看的运营 / 监控看板",
+    "KPI + 趋势 + 完成率 + 日志一屏联动的值班场景",
+    "希望用导航栏 / 底部导航统一宽窄屏入口的产品"
+  ],
+  "not_for": [
+    "需要深色主题的夜间大屏（见 S12）",
+    "以表格录入为主的表单页",
+    "需要打印或导出的报表"
+  ],
+  "interactions": [
+    "指标切换（趋势图在活跃用户 / 收入 / 任务量之间切换，aria-pressed 同步，标题与单位同步更新）",
+    "图例切换（本期 / 上期图例按钮，切换显示或隐藏对应序列并重绘图表）",
+    "图表数据点提示（趋势图数据点可悬停或聚焦显示日期与数值，Esc 关闭）",
+    "日志级别筛选（全部 / 信息 / 警告 / 错误，日志列表与「共 N 条」同步更新）",
+    "刷新（按钮进入加载态，任务表 aria-busy 置真并显示骨架屏，0.7 秒后恢复）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击导航「分析」「待办」「设置」（当前页「概览」不是链接）",
+      "expected_result": "切换到对应模块",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「通知中心」「账号菜单」",
+      "expected_result": "打开通知面板 / 账号菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「查看全部日志」",
+      "expected_result": "进入完整操作日志页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击任务表「处理任务」",
+      "expected_result": "打开任务处理抽屉",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页脚「关于我们」「帮助中心」",
+      "expected_result": "打开关于页面 / 帮助文档",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.71:1",
+    "body_contrast_min": "5.14:1",
+    "large_text_contrast": "16.71:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1c1b1f 在 #fffbfe 上 16.71:1；主色文字 #6750a4 5.84:1（错误标签 11px 最低 5.14:1）；次要 #49454f 9.11:1。暗色：正文 #e6e1e5 在 #1d1b20 上约 13:1；主色文字 #d0bcff 约 9:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / focus-visible 等交互态；图表颜色由令牌驱动；禁用态按 WCAG 1.4.3 不计入。 【M1 品牌色】Material 3 亮 accent #6750a4 对白 6.44:1，暗 accent #cfbcff 对 #141414 10.78:1，品牌填充白字 6.44:1。",
+    "accent_contrast": "6.44:1",
+    "accent_dark_contrast": "10.78:1",
+    "accent_strong_contrast": "6.44:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏动作区主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于顶栏动作区，触发器显示「当前主题：<名称>」，菜单向下展开；主题只改颜色不改栅格、图表尺寸与断点。",
+    "趋势图/仪表盘颜色全部读主题令牌，监听 themechange 重绘，无硬编码色值。",
+    "M3 primary/container/state 由别名映射到统一令牌；深色主按钮用深紫底白字，避免大亮块。",
+    "首帧画布兜底常量为 L4-8 必需，单独登记。"
+  ]
+}

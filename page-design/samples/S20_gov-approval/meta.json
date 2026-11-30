@@ -1,0 +1,156 @@
+{
+  "id": "S20",
+  "name": "gov-approval",
+  "task": "多步向导（政务审批流程）",
+  "style_source": "政务 + WCAG AA",
+  "style_keywords": [
+    "深蓝流程侧栏 + 高对比正文",
+    "双栏 360 + 主表单",
+    "四步审批状态与回执编号",
+    "材料清单、时限、经办人同源",
+    "无渐变、无装饰阴影"
+  ],
+  "layout_width_strategy": "fixed",
+  "layout_skeleton": "双栏 + 步骤条",
+  "density": "standard",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0b4f9e",
+    "accent_bg": "#e6eef8",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+    "base_size": "16px",
+    "line_height": "1.6",
+    "scale": [
+      "30px",
+      "26px",
+      "21px",
+      "20px",
+      "17px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "4px",
+  "breakpoints": [
+    1320,
+    1440
+  ],
+  "best_for": [
+    "政务审批、备案、许可等多环节事项的在线申报",
+    "需要同时展示流程节点、经办人、承诺时限与材料清单的场景",
+    "以桌面端为主、强调信息可核对与可追溯的办事系统"
+  ],
+  "not_for": [
+    "手机端优先的轻量申报（fixed 版心在窄屏会横向滚动）",
+    "无需多级审批、一次提交即可完成的简单表单",
+    "强调品牌动效与插画的营销页面"
+  ],
+  "interactions": [
+    "上一步/下一步切换（保留已填数据，切换后聚焦新步骤第一个字段）",
+    "申请信息字段校验（失焦即时提示，改对即时清除，aria-invalid 与错误文案同步）",
+    "材料真实性承诺勾选（原生复选框状态，与下一步联动）",
+    "提交确认勾选（第 3 步勾选确认后允许提交）",
+    "确认页汇总同步（返回修改后再次进入确认页，汇总按当前输入重算）",
+    "关闭弹层（Esc / 知道了 / 点遮罩）",
+    "主题切换（跟随系统 / 浅色 / 深色，热切换并持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击「政务服务首页」",
+      "expected_result": "返回 Zhous 政务服务首页",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击「打印受理单」",
+      "expected_result": "打印当前受理单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「帮助」",
+      "expected_result": "打开办理帮助",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击材料项「上传材料」",
+      "expected_result": "打开文件选择并替换该材料",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「下载模板」",
+      "expected_result": "下载材料模板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「查看办理指南」",
+      "expected_result": "打开该事项的办理指南",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「提交审批」",
+      "expected_result": "提交材料进入审批并生成回执",
+      "note": "样板仅做前端校验，通过后弹提示，不写审批库"
+    },
+    {
+      "trigger": "点击页脚「隐私政策」「服务协议」",
+      "expected_result": "打开政策文本",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "17.40:1",
+    "body_contrast_min": "5.16:1",
+    "large_text_contrast": "8.04:1（亮）/ 5.16:1（暗）",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1a1a1a 在 #ffffff 上 17.40:1；次要文字 #444b54 8.82:1；最低正文级为 #5b6570 在 #eef1f5 上 5.24:1；深蓝流程栏白字 #ffffff on #0b4f9c 8.04:1。暗色：正文 #f0f3f7 在 #12161c 上 16.30:1；最低正文级为 #a7b0bc 在 #242c37 上 6.43:1；流程栏白字 #ffffff on #1f6fbd 5.16:1。材料状态标签 #0d6b3f on #e6f7ee（5.92:1）与暗色 #7ddba0 on #12281b（9.30:1）均达标。非文本边界：输入 / ghost / 图标按钮 / 主题触发器描边亮色 #5b6570 on #f7f8fa 5.58:1，暗色 #a7b0bc on #1b212a 7.38:1；焦点 #0b4f9c on #f7f8fa 7.56:1（暗色 8.92:1），错误 #b3362b on #f7f8fa 5.68:1（暗色 6.32:1）。两套主题均按渲染后逐元素实测；禁用态控件按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求。 【M1 品牌色】政务 亮 accent #0b4f9e 对白 8.00:1，暗 accent #7ab0f5 对 #141414 8.21:1，品牌填充白字 8.00:1。",
+    "accent_contrast": "8.00:1",
+    "accent_dark_contrast": "8.21:1",
+    "accent_strong_contrast": "8.00:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "fixed 策略：1320px 版心居中，窄屏出横向滚动属预期；顶栏按视口宽度固定，保证 375 下主题入口仍在首屏且不被裁切，版心与关键尺寸不随视口变化。",
+    "顶栏窄屏紧凑：≤768 隐藏受理编号 chip，≤640 打印按钮图标化（保留 aria-label），≤480 隐藏品牌文字，≤420 隐藏标题；1320 版心与主布局不变，375/320 动作区不裁切。",
+    "fixed 页窄屏横向滚动时，错误汇总聚焦会同时将汇总左缘滚入视口（inline:start），保证 375/320 下标题与错误文字从左侧可见。",
+    "第 4 步「完成」只在真实提交被受理后才会进入；本样板提交走统一伪交互，因此步骤条保留第 4 步「未开始」，并在表单底部明确说明不会出具回执。",
+    "受理编号 ZS-2026-11-0387、经办人周牧之（A-1042）、承诺时限 2026-12-07、材料 4 份 / 4.10 MB / 已核验 2 份在顶栏、流程栏、材料区与确认页使用同一份静态数据。",
+    "政务风格约束：不使用渐变和装饰性阴影，区块靠 1px 边框与色块区分；主题入口放在顶栏动作区，菜单向下展开。",
+    "首帧画布兜底常量由 scripts/apply_theme.py 注入，属 L4-8 必需项。"
+  ]
+}

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-theme-choice="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>设置 · Zhous 控制台</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#141414' : '#f0f2f5';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到设置内容</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3.6a5.6 5.6 0 0 0-5.6 5.6v3.3L4.8 16h14.4l-1.6-3.5V9.2A5.6 5.6 0 0 0 12 3.6Z"/><path d="M10 19a2.1 2.1 0 0 0 4 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.6-3.2 7.7-8 9-4.8-1.3-8-4.4-8-9V6l8-3Z"/><path d="m8.6 12 2.2 2.2 4.6-4.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.4" r="3.2"/><path d="M3.6 19.4c0-3.1 2.4-4.8 5.4-4.8s5.4 1.7 5.4 4.8"/><path d="M15.4 5.6a3.2 3.2 0 0 1 0 6.2"/><path d="M17.2 14.8c2.1.3 3.6 1.8 3.6 4.2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.4" width="18" height="13.2" rx="2.2"/><path d="M3 9.6h18"/><path d="M7 15h4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.6h11L20.4 8v12.4H5V3.6Z"/><path d="M8.4 3.8v5.4h6.4V3.8"/><path d="M8.4 20.2v-5.6h7.2v5.6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21 20H3L12 3.8Z"/><path d="M12 9.6v4.6"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+</svg>
+
+<!-- ============ 顶栏（按视口固定壳层） ============ -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#" data-pseudo="工作区概览" aria-label="返回 Zhous 控制台工作区概览">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__text">Zhous <strong>控制台</strong></span>
+    </a>
+
+    <p class="topbar__title">工作区设置</p>
+    <p class="dirty-state" id="dirty-state" aria-live="polite">未修改</p>
+
+    <div class="topbar__actions">
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+      <button type="button" class="icon-btn" data-pseudo="帮助与支持" aria-label="帮助与支持">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-help"></use></svg>
+      </button>
+      <button type="submit" form="settings-form" id="btn-save" class="btn btn--primary"
+              aria-keyshortcuts="Control+S Meta+S" title="保存（Ctrl / ⌘ + S）">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-save"></use></svg>
+        <span class="btn__text">保存</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- ============ 左栏：分组导航 ============ -->
+  <aside class="settings-nav" aria-label="设置分组">
+    <div class="nav-head">
+      <p class="nav-head__eyebrow">Zhous 控制台</p>
+      <p class="nav-head__name">客户成功</p>
+      <p class="nav-head__plan">团队版 · 25 席位</p>
+    </div>
+
+    <div class="nav-list" role="tablist" aria-label="设置分组" aria-orientation="vertical">
+      <button type="button" class="nav-item" role="tab" id="tab-account"
+              aria-selected="true" aria-controls="panel-account" tabindex="0">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"></use></svg>
+        <span>账号</span>
+      </button>
+      <button type="button" class="nav-item" role="tab" id="tab-notifications"
+              aria-selected="false" aria-controls="panel-notifications" tabindex="-1">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell"></use></svg>
+        <span>通知</span>
+      </button>
+      <button type="button" class="nav-item" role="tab" id="tab-privacy"
+              aria-selected="false" aria-controls="panel-privacy" tabindex="-1">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>
+        <span>隐私</span>
+      </button>
+      <button type="button" class="nav-item" role="tab" id="tab-appearance"
+              aria-selected="false" aria-controls="panel-appearance" tabindex="-1">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>
+        <span>外观</span>
+      </button>
+      <button type="button" class="nav-item" role="tab" id="tab-team"
+              aria-selected="false" aria-controls="panel-team" tabindex="-1">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg>
+        <span>团队</span>
+      </button>
+      <button type="button" class="nav-item" role="tab" id="tab-billing"
+              aria-selected="false" aria-controls="panel-billing" tabindex="-1">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-card"></use></svg>
+        <span>账单</span>
+      </button>
+    </div>
+
+    <div class="nav-foot">
+      <p class="nav-foot__meta">上次保存 2026-11-30 09:42</p>
+      <button type="button" class="link-btn" data-pseudo="退出登录">退出登录</button>
+    </div>
+  </aside>
+
+  <!-- ============ 右栏：设置内容 ============ -->
+  <main class="settings-main" id="main-content">
+    <header class="page-head">
+      <p class="eyebrow">工作区 · 设置</p>
+      <h1 class="page-head__title">工作区设置</h1>
+      <p class="page-head__desc">管理 Zhous 客户成功工作区的账号、通知、隐私、外观、团队与账单。</p>
+      <div class="page-head__meta">
+        <span class="plan-tag">团队版</span>
+        <span>管理员 陈思远</span>
+        <span aria-hidden="true">·</span>
+        <span>上次保存 2026-11-30 09:42</span>
+      </div>
+    </header>
+
+    <form class="settings-form" id="settings-form" novalidate>
+
+      <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+        <p class="error-summary__title">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+          有 <strong id="error-count">0</strong> 处需要修改，保存前请先处理
+        </p>
+        <ul class="error-summary__list" id="error-list"></ul>
+      </div>
+
+      <!-- ========== 账号 ========== -->
+      <section class="tabpanel" role="tabpanel" id="panel-account" aria-labelledby="tab-account">
+        <div class="panel-head">
+          <h2 class="panel-title">账号与工作区</h2>
+          <p class="panel-desc">维护你的个人资料、工作区偏好与团队成员入口。</p>
+        </div>
+
+        <section class="card" aria-labelledby="h-profile">
+          <div class="card__head">
+            <h3 class="card__title" id="h-profile">个人资料</h3>
+            <p class="card__desc">这些信息会显示在团队成员目录、审批记录与通知中。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">头像</p>
+                <p class="setting__desc">建议使用 512×512 的 PNG 或 JPG，最大 2 MB。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <span class="avatar avatar--lg avatar--a" aria-hidden="true">陈</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-pseudo="更换头像">更换头像</button>
+              </div>
+            </div>
+
+            <div class="setting" data-field="account-name">
+              <div class="setting__text">
+                <label class="setting__label" for="account-name">姓名
+                  <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span>
+                </label>
+                <p class="setting__desc" id="desc-account-name">显示在成员目录、审批记录与通知中。</p>
+              </div>
+              <div class="setting__control">
+                <input class="input" id="account-name" name="accountName" type="text" autocomplete="name"
+                       required data-required="true" data-demo-value="陈思远" value="陈思远"
+                       aria-describedby="desc-account-name err-account-name">
+                <p class="field__error" id="err-account-name" hidden></p>
+              </div>
+            </div>
+
+            <div class="setting" data-field="account-email">
+              <div class="setting__text">
+                <label class="setting__label" for="account-email">联系邮箱
+                  <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span>
+                </label>
+                <p class="setting__desc" id="desc-account-email">用于登录、安全提醒与账单通知。</p>
+              </div>
+              <div class="setting__control">
+                <input class="input" id="account-email" name="accountEmail" type="email" autocomplete="email"
+                       required data-required="true" data-demo-value="chen.siyuan@zhous.cn"
+                       value="chen.siyuan@zhous.cn" aria-describedby="desc-account-email err-account-email">
+                <p class="field__error" id="err-account-email" hidden></p>
+              </div>
+            </div>
+
+            <div class="setting" data-field="workspace-name">
+              <div class="setting__text">
+                <label class="setting__label" for="workspace-name">工作区名称
+                  <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span>
+                </label>
+                <p class="setting__desc" id="desc-workspace-name">会出现在邀请邮件、账单与导出文件中。</p>
+              </div>
+              <div class="setting__control">
+                <input class="input" id="workspace-name" name="workspaceName" type="text" autocomplete="organization"
+                       required data-required="true" data-demo-value="Zhous 客户成功"
+                       value="Zhous 客户成功" aria-describedby="desc-workspace-name err-workspace-name">
+                <p class="field__error" id="err-workspace-name" hidden></p>
+              </div>
+            </div>
+
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="account-title">职位</label>
+                <p class="setting__desc" id="desc-account-title">可选，展示在成员名片上。</p>
+              </div>
+              <div class="setting__control">
+                <input class="input" id="account-title" name="accountTitle" type="text"
+                       data-demo-value="客户成功负责人" value="客户成功负责人"
+                       aria-describedby="desc-account-title">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-prefs">
+          <div class="card__head">
+            <h3 class="card__title" id="h-prefs">工作区偏好</h3>
+            <p class="card__desc">只影响你自己的使用体验，不会改变其他成员的视图。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label" id="label-startpage">默认打开页面</p>
+                <p class="setting__desc" id="desc-startpage">登录后首先进入的页面。</p>
+              </div>
+              <div class="setting__control">
+                <div class="choice-group" role="radiogroup" aria-labelledby="label-startpage" aria-describedby="desc-startpage">
+                  <label class="choice" for="startpage-overview">
+                    <input type="radio" id="startpage-overview" name="startPage" value="概览" checked>
+                    <span>概览</span>
+                  </label>
+                  <label class="choice" for="startpage-projects">
+                    <input type="radio" id="startpage-projects" name="startPage" value="项目">
+                    <span>项目</span>
+                  </label>
+                  <label class="choice" for="startpage-reports">
+                    <input type="radio" id="startpage-reports" name="startPage" value="报告">
+                    <span>报告</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="pref-mention">审批与提及提醒</label>
+                <p class="setting__desc" id="desc-pref-mention">有人 @ 你或审批节点轮到你的待办时提醒。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="pref-mention" name="prefMention"
+                       checked data-demo-checked="true" aria-describedby="desc-pref-mention">
+              </div>
+            </div>
+
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="pref-updates">产品更新邮件</label>
+                <p class="setting__desc" id="desc-pref-updates">每月一封，介绍新功能与维护窗口。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="pref-updates" name="prefUpdates"
+                       aria-describedby="desc-pref-updates">
+              </div>
+            </div>
+
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="pref-sso">单点登录（SSO）</label>
+                <p class="setting__desc" id="desc-pref-sso">企业版功能，需联系 Zhous 客户成功团队开通。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="pref-sso" name="prefSso"
+                       disabled aria-describedby="desc-pref-sso">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-team">
+          <div class="card__head">
+            <h3 class="card__title" id="h-team">团队</h3>
+            <p class="card__desc">当前 4 位成员：1 位管理员、2 位编辑、1 位只读。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">团队成员</p>
+                <p class="setting__desc">成员的姓名、邮箱与角色在「团队」分组中管理。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <div class="member-strip">
+                  <span class="avatars" aria-hidden="true">
+                    <span class="avatar avatar--sm avatar--a">陈</span>
+                    <span class="avatar avatar--sm avatar--b">周</span>
+                    <span class="avatar avatar--sm avatar--c">林</span>
+                    <span class="avatar avatar--sm avatar--d">赵</span>
+                  </span>
+                  <span class="member-strip__count">4 位成员</span>
+                  <button type="button" class="btn btn--ghost btn--sm" data-pseudo="管理团队成员">管理</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="default-role">默认成员角色</label>
+                <p class="setting__desc" id="desc-default-role">新成员接受邀请后获得的角色，可随时单独调整。</p>
+              </div>
+              <div class="setting__control">
+                <span class="select-wrap">
+                  <select class="select" id="default-role" name="defaultRole" data-demo-value="编辑"
+                          aria-describedby="desc-default-role">
+                    <option value="只读">只读</option>
+                    <option value="编辑" selected>编辑</option>
+                    <option value="管理员">管理员</option>
+                  </select>
+                </span>
+              </div>
+            </div>
+
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="pref-newmember">新成员加入提醒</label>
+                <p class="setting__desc" id="desc-pref-newmember">有新成员接受邀请时通知管理员。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="pref-newmember" name="prefNewMember"
+                       checked data-demo-checked="true" aria-describedby="desc-pref-newmember">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card--danger" aria-labelledby="h-danger">
+          <div class="card__head">
+            <h3 class="card__title" id="h-danger">
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+              危险区
+            </h3>
+            <p class="card__desc">以下操作不可撤销，请谨慎处理。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">删除工作区</p>
+                <p class="setting__desc">永久删除「Zhous 客户成功」及其中的 37 个项目、4 位成员与全部数据。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <button type="button" class="btn btn--danger" data-pseudo="删除工作区">删除工作区</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ========== 通知 ========== -->
+      <section class="tabpanel" role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">通知</h2>
+          <p class="panel-desc">选择哪些变化需要打扰你，以及通过什么方式送达。</p>
+        </div>
+
+        <section class="card" aria-labelledby="h-notify-email">
+          <div class="card__head">
+            <h3 class="card__title" id="h-notify-email">邮件通知</h3>
+            <p class="card__desc">发送到 chen.siyuan@zhous.cn。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="notif-email-approval">审批结果</label>
+                <p class="setting__desc" id="desc-notif-email-approval">审批通过、驳回或需要补充材料时发送。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="notif-email-approval" name="emailApproval"
+                       checked data-demo-checked="true" aria-describedby="desc-notif-email-approval">
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="notif-email-comment">评论与提及</label>
+                <p class="setting__desc" id="desc-notif-email-comment">项目、报告下有人回复或 @ 你时发送。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="notif-email-comment" name="emailComment"
+                       checked data-demo-checked="true" aria-describedby="desc-notif-email-comment">
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="notif-email-weekly">每周摘要</label>
+                <p class="setting__desc" id="desc-notif-email-weekly">每周一 09:00 汇总上周的审批、项目与成员变化。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="notif-email-weekly" name="emailWeekly"
+                       checked data-demo-checked="true" aria-describedby="desc-notif-email-weekly">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-notify-inapp">
+          <div class="card__head">
+            <h3 class="card__title" id="h-notify-inapp">站内通知</h3>
+            <p class="card__desc">显示在控制台右上角的通知中心，不发送邮件。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="notif-inapp-member">成员加入</label>
+                <p class="setting__desc" id="desc-notif-inapp-member">新成员接受邀请或角色变更时提示。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="notif-inapp-member" name="inappMember"
+                       aria-describedby="desc-notif-inapp-member">
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="notif-inapp-task">任务到期</label>
+                <p class="setting__desc" id="desc-notif-inapp-task">分配给自己的任务在到期前 1 天提示。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="notif-inapp-task" name="inappTask"
+                       checked data-demo-checked="true" aria-describedby="desc-notif-inapp-task">
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="notif-inapp-maintenance">系统维护</label>
+                <p class="setting__desc" id="desc-notif-inapp-maintenance">计划内维护与故障恢复通知。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="notif-inapp-maintenance" name="inappMaintenance"
+                       checked data-demo-checked="true" aria-describedby="desc-notif-inapp-maintenance">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-notify-summary">
+          <div class="card__head">
+            <h3 class="card__title" id="h-notify-summary">摘要频率</h3>
+            <p class="card__desc">控制汇总类通知的节流方式。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label" id="label-summary">发送频率</p>
+                <p class="setting__desc" id="desc-summary">只影响汇总通知，即时提醒不受影响。</p>
+              </div>
+              <div class="setting__control">
+                <div class="choice-group" role="radiogroup" aria-labelledby="label-summary" aria-describedby="desc-summary">
+                  <label class="choice" for="summary-daily">
+                    <input type="radio" id="summary-daily" name="summaryFreq" value="每日">
+                    <span>每日</span>
+                  </label>
+                  <label class="choice" for="summary-weekly">
+                    <input type="radio" id="summary-weekly" name="summaryFreq" value="每周" checked>
+                    <span>每周</span>
+                  </label>
+                  <label class="choice" for="summary-off">
+                    <input type="radio" id="summary-off" name="summaryFreq" value="关闭">
+                    <span>关闭</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="summary-time">发送时间</label>
+                <p class="setting__desc" id="desc-summary-time">按工作区时区（UTC+08:00）发送。</p>
+              </div>
+              <div class="setting__control">
+                <span class="select-wrap">
+                  <select class="select" id="summary-time" name="summaryTime" data-demo-value="09:00"
+                          aria-describedby="desc-summary-time">
+                    <option value="09:00" selected>09:00</option>
+                    <option value="12:00">12:00</option>
+                    <option value="18:00">18:00</option>
+                  </select>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ========== 隐私 ========== -->
+      <section class="tabpanel" role="tabpanel" id="panel-privacy" aria-labelledby="tab-privacy" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">隐私</h2>
+          <p class="panel-desc">决定谁能看到你的活动，以及哪些数据可以用于改进产品。</p>
+        </div>
+
+        <section class="card" aria-labelledby="h-privacy-vis">
+          <div class="card__head">
+            <h3 class="card__title" id="h-privacy-vis">可见性</h3>
+            <p class="card__desc">仅对当前工作区生效，不会影响其他工作区。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="privacy-scope">工作区可见范围</label>
+                <p class="setting__desc" id="desc-privacy-scope">决定未登录用户能否通过链接查看工作区资料。</p>
+              </div>
+              <div class="setting__control">
+                <span class="select-wrap">
+                  <select class="select" id="privacy-scope" name="privacyScope" data-demo-value="仅团队成员"
+                          aria-describedby="desc-privacy-scope">
+                    <option value="仅团队成员" selected>仅团队成员</option>
+                    <option value="拥有链接的人">拥有链接的人</option>
+                    <option value="公开">公开</option>
+                  </select>
+                </span>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label" id="label-activity">活动状态</p>
+                <p class="setting__desc" id="desc-activity">控制成员目录中「在线 / 最近活跃」的展示范围。</p>
+              </div>
+              <div class="setting__control">
+                <div class="choice-group" role="radiogroup" aria-labelledby="label-activity" aria-describedby="desc-activity">
+                  <label class="choice" for="activity-all">
+                    <input type="radio" id="activity-all" name="activity" value="所有成员">
+                    <span>所有成员</span>
+                  </label>
+                  <label class="choice" for="activity-team">
+                    <input type="radio" id="activity-team" name="activity" value="仅团队成员" checked>
+                    <span>仅团队成员</span>
+                  </label>
+                  <label class="choice" for="activity-hidden">
+                    <input type="radio" id="activity-hidden" name="activity" value="隐藏">
+                    <span>隐藏</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-privacy-data">
+          <div class="card__head">
+            <h3 class="card__title" id="h-privacy-data">数据与记录</h3>
+            <p class="card__desc">你可以随时导出自己的数据，导出不会影响工作区其他成员。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="privacy-history">保存搜索历史</label>
+                <p class="setting__desc" id="desc-privacy-history">保留最近 90 天的搜索记录，方便快速回到项目。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="privacy-history" name="privacyHistory"
+                       checked data-demo-checked="true" aria-describedby="desc-privacy-history">
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="privacy-improve">允许 Zhous 使用数据改进产品</label>
+                <p class="setting__desc" id="desc-privacy-improve">仅使用去标识化的使用统计，不包含业务数据。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="privacy-improve" name="privacyImprove"
+                       aria-describedby="desc-privacy-improve">
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">导出我的数据</p>
+                <p class="setting__desc">包含个人资料、评论、审批记录与操作日志，导出格式为 ZIP。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <button type="button" class="btn btn--ghost" data-pseudo="导出我的数据">导出我的数据</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-privacy-apps">
+          <div class="card__head">
+            <h3 class="card__title" id="h-privacy-apps">已连接应用</h3>
+            <p class="card__desc">这些应用可以读取工作区的部分数据，权限可随时撤销。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">Zhous 数据看板</p>
+                <p class="setting__desc">读取项目与成员目录，用于生成周报。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <span class="tag tag--success">已连接</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-pseudo="管理 Zhous 数据看板">管理</button>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">Zhous 审批流</p>
+                <p class="setting__desc">尚未授权，连接后可同步审批单据。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <span class="tag tag--neutral">未连接</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-pseudo="管理 Zhous 审批流">管理</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ========== 外观 ========== -->
+      <section class="tabpanel" role="tabpanel" id="panel-appearance" aria-labelledby="tab-appearance" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">外观</h2>
+          <p class="panel-desc">调整主题、界面密度与语言。主题只改变颜色，不改变布局。</p>
+        </div>
+
+        <section class="card" aria-labelledby="h-appearance-theme">
+          <div class="card__head">
+            <h3 class="card__title" id="h-appearance-theme">主题</h3>
+            <p class="card__desc">跟随系统时会随 macOS / Windows 的深浅色自动切换。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">当前主题</p>
+                <p class="setting__desc">主题选择器位于顶栏右侧，选择后立即生效并记住偏好。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <span class="current-theme" id="current-theme">跟随系统</span>
+                <button type="button" class="btn btn--default btn--sm" id="btn-open-theme"
+                        aria-haspopup="menu" aria-controls="theme-menu" aria-expanded="false">选择主题…</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-appearance-display">
+          <div class="card__head">
+            <h3 class="card__title" id="h-appearance-display">显示</h3>
+            <p class="card__desc">影响你自己的界面密度与动效，不改变工作区数据。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label" id="label-density">界面密度</p>
+                <p class="setting__desc" id="desc-density">紧凑模式会减少设置行的上下留白。</p>
+              </div>
+              <div class="setting__control">
+                <div class="choice-group" role="radiogroup" aria-labelledby="label-density" aria-describedby="desc-density">
+                  <label class="choice" for="density-standard">
+                    <input type="radio" id="density-standard" name="density" value="标准" checked>
+                    <span>标准</span>
+                  </label>
+                  <label class="choice" for="density-compact">
+                    <input type="radio" id="density-compact" name="density" value="紧凑">
+                    <span>紧凑</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="pref-motion">减弱动态效果</label>
+                <p class="setting__desc" id="desc-pref-motion">关闭过渡动画，适合对动效敏感的用户。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="pref-motion" name="prefMotion"
+                       aria-describedby="desc-pref-motion">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-appearance-locale">
+          <div class="card__head">
+            <h3 class="card__title" id="h-appearance-locale">语言与地区</h3>
+            <p class="card__desc">仅影响你自己的界面，不改变工作区默认语言。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="language-select">界面语言</label>
+                <p class="setting__desc" id="desc-language">切换后需要刷新页面才能完全生效。</p>
+              </div>
+              <div class="setting__control">
+                <span class="select-wrap">
+                  <select class="select" id="language-select" name="language" data-demo-value="简体中文"
+                          aria-describedby="desc-language">
+                    <option value="简体中文" selected>简体中文</option>
+                    <option value="English">English</option>
+                  </select>
+                </span>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="timezone-select">时区</label>
+                <p class="setting__desc" id="desc-timezone">用于通知时间、审批时限与账单日期。</p>
+              </div>
+              <div class="setting__control">
+                <span class="select-wrap">
+                  <select class="select" id="timezone-select" name="timezone"
+                          data-demo-value="中国标准时间（UTC+08:00）" aria-describedby="desc-timezone">
+                    <option value="中国标准时间（UTC+08:00）" selected>中国标准时间（UTC+08:00）</option>
+                    <option value="UTC">UTC</option>
+                  </select>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ========== 团队 ========== -->
+      <section class="tabpanel" role="tabpanel" id="panel-team" aria-labelledby="tab-team" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">团队</h2>
+          <p class="panel-desc">管理成员角色、邀请策略与登录安全。成员数据为演示用假数据。</p>
+        </div>
+
+        <section class="card" aria-labelledby="h-team-members">
+          <div class="card__head card__head--row">
+            <div>
+              <h3 class="card__title" id="h-team-members">成员</h3>
+              <p class="card__desc">共 4 位成员，已使用 25 个席位中的 4 个。</p>
+            </div>
+            <div class="card__actions">
+              <button type="button" class="btn btn--ghost btn--sm" data-pseudo="管理团队成员">管理</button>
+              <button type="button" class="btn btn--default btn--sm" data-pseudo="邀请成员">邀请成员</button>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="member-list">
+              <div class="member-row">
+                <span class="avatar avatar--a" aria-hidden="true">陈</span>
+                <div class="member-row__body">
+                  <p class="member-row__name">陈思远</p>
+                  <p class="member-row__mail">chen.siyuan@zhous.cn</p>
+                </div>
+                <span class="tag tag--accent">管理员</span>
+              </div>
+              <div class="member-row">
+                <span class="avatar avatar--b" aria-hidden="true">周</span>
+                <div class="member-row__body">
+                  <p class="member-row__name">周牧之</p>
+                  <p class="member-row__mail">zhou.muzhi@zhous.cn</p>
+                </div>
+                <span class="tag tag--neutral">编辑</span>
+              </div>
+              <div class="member-row">
+                <span class="avatar avatar--c" aria-hidden="true">林</span>
+                <div class="member-row__body">
+                  <p class="member-row__name">林雨桐</p>
+                  <p class="member-row__mail">lin.yutong@zhous.cn</p>
+                </div>
+                <span class="tag tag--neutral">编辑</span>
+              </div>
+              <div class="member-row">
+                <span class="avatar avatar--d" aria-hidden="true">赵</span>
+                <div class="member-row__body">
+                  <p class="member-row__name">赵怀安</p>
+                  <p class="member-row__mail">zhao.huai.an@zhous.cn</p>
+                </div>
+                <span class="tag tag--neutral">只读</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-team-perms">
+          <div class="card__head">
+            <h3 class="card__title" id="h-team-perms">权限</h3>
+            <p class="card__desc">默认设置会应用到新加入的成员，可随时单独调整。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="project-visibility">项目默认可见性</label>
+                <p class="setting__desc" id="desc-project-visibility">新建项目时默认对谁可见。</p>
+              </div>
+              <div class="setting__control">
+                <span class="select-wrap">
+                  <select class="select" id="project-visibility" name="projectVisibility"
+                          data-demo-value="仅项目成员" aria-describedby="desc-project-visibility">
+                    <option value="仅项目成员" selected>仅项目成员</option>
+                    <option value="工作区全员">工作区全员</option>
+                  </select>
+                </span>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="pref-invite">允许成员邀请外部协作者</label>
+                <p class="setting__desc" id="desc-pref-invite">开启后，编辑及以上角色可以邀请工作区外部人员。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="pref-invite" name="prefInvite"
+                       aria-describedby="desc-pref-invite">
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="pref-2fa">强制两步验证</label>
+                <p class="setting__desc" id="desc-pref-2fa">所有管理员登录时必须输入动态验证码。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <input class="switch" type="checkbox" role="switch" id="pref-2fa" name="pref2fa"
+                       checked data-demo-checked="true" aria-describedby="desc-pref-2fa">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-team-audit">
+          <div class="card__head">
+            <h3 class="card__title" id="h-team-audit">安全审计</h3>
+            <p class="card__desc">保留最近 180 天的登录、权限变更与导出记录。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">审计日志</p>
+                <p class="setting__desc">最近一次导出：2026-11-18 14:32，由陈思远发起。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <button type="button" class="btn btn--ghost" data-pseudo="查看审计日志">查看审计日志</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ========== 账单 ========== -->
+      <section class="tabpanel" role="tabpanel" id="panel-billing" aria-labelledby="tab-billing" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">账单</h2>
+          <p class="panel-desc">查看套餐、用量与历史账单。金额为演示用假数据。</p>
+        </div>
+
+        <section class="card" aria-labelledby="h-billing-plan">
+          <div class="card__head">
+            <h3 class="card__title" id="h-billing-plan">套餐与用量</h3>
+            <p class="card__desc">团队版按席位计费，当前已使用 4 个席位，下次续费 2026-12-01。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">当前套餐</p>
+                <p class="setting__desc">¥51 / 席位 / 月 × 4 个席位，合计 ¥204.00 / 月。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <span class="plan-price">¥204.00</span>
+                <span class="plan-cycle">/ 月</span>
+                <button type="button" class="btn btn--default btn--sm" data-pseudo="升级套餐">升级套餐</button>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">存储用量</p>
+                <p class="setting__desc" id="desc-usage-storage">12.4 GB / 50 GB，超出后按 ¥0.12 / GB 计费。</p>
+              </div>
+              <div class="setting__control">
+                <div class="meter" role="img" aria-label="存储用量 12.4 GB，共 50 GB，已使用 25%"
+                     aria-describedby="desc-usage-storage">
+                  <span class="meter__bar"></span>
+                </div>
+                <p class="meter__label">25%</p>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">项目数</p>
+                <p class="setting__desc">37 / 100 个，达到上限后可归档旧项目。</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <span class="quota-value">37 / 100</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-billing-pay">
+          <div class="card__head">
+            <h3 class="card__title" id="h-billing-pay">付款方式</h3>
+            <p class="card__desc">账单寄送至 finance@zhous.cn，扣款前 3 天会发送提醒。</p>
+          </div>
+          <div class="card__body">
+            <div class="setting">
+              <div class="setting__text">
+                <p class="setting__label">企业公务卡</p>
+                <p class="setting__desc">尾号 4821 · 有效期 09/28 · 持卡人 陈思远</p>
+              </div>
+              <div class="setting__control setting__control--end">
+                <button type="button" class="btn btn--default" data-pseudo="更新付款方式">更新付款方式</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-billing-invoices">
+          <div class="card__head">
+            <h3 class="card__title" id="h-billing-invoices">账单记录</h3>
+            <p class="card__desc">最近 3 期账单，均已支付。</p>
+          </div>
+          <div class="card__body">
+            <div class="invoice-list">
+              <div class="invoice-row">
+                <div class="invoice-row__body">
+                  <p class="invoice-row__title">2026 年 11 月</p>
+                  <p class="invoice-row__meta">账单编号 ZS-INV-20261101 · 2026-11-01 扣款</p>
+                </div>
+                <span class="invoice-row__amount">¥204.00</span>
+                <span class="tag tag--success">已支付</span>
+                <button type="button" class="btn btn--text btn--sm" data-pseudo="查看发票">查看发票</button>
+              </div>
+              <div class="invoice-row">
+                <div class="invoice-row__body">
+                  <p class="invoice-row__title">2026 年 10 月</p>
+                  <p class="invoice-row__meta">账单编号 ZS-INV-20261001 · 2026-10-01 扣款</p>
+                </div>
+                <span class="invoice-row__amount">¥204.00</span>
+                <span class="tag tag--success">已支付</span>
+                <button type="button" class="btn btn--text btn--sm" data-pseudo="查看发票">查看发票</button>
+              </div>
+              <div class="invoice-row">
+                <div class="invoice-row__body">
+                  <p class="invoice-row__title">2026 年 9 月</p>
+                  <p class="invoice-row__meta">账单编号 ZS-INV-20260901 · 2026-09-01 扣款</p>
+                </div>
+                <span class="invoice-row__amount">¥153.00</span>
+                <span class="tag tag--success">已支付</span>
+                <button type="button" class="btn btn--text btn--sm" data-pseudo="查看发票">查看发票</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="savebar">
+        <p class="savebar__note">改动只保存在当前页面；保存需要连接真实后端。</p>
+        <div class="savebar__actions">
+          <button type="button" class="btn btn--default" id="btn-reset">重置</button>
+          <button type="submit" class="btn btn--primary">
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-save"></use></svg>
+            保存设置
+          </button>
+        </div>
+      </div>
+    </form>
+  </main>
+</div>
+
+<div class="page-end">
+  <p class="footnote">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    本页为风格样板，数据为演示用假数据；除跳过导航到设置内容（skip-link）、左侧分组导航切换、账号资料输入（姓名 / 联系邮箱 / 工作区名称 / 职位）、账号资料即时校验（失焦提示 / 改对即清除）、默认打开页面单选（概览 / 项目 / 报告）、工作区偏好开关切换（审批与提及提醒 / 产品更新邮件）、默认成员角色下拉选择、新成员加入提醒开关切换、通知开关切换（审批结果 / 评论与提及 / 每周摘要 / 成员加入 / 任务到期 / 系统维护）、摘要发送频率单选（每日 / 每周 / 关闭）、摘要发送时间下拉选择（09:00 / 12:00 / 18:00）、隐私可见范围下拉选择（仅团队成员 / 拥有链接的人 / 公开）、活动状态单选（所有成员 / 仅团队成员 / 隐藏）、隐私数据开关切换（保存搜索历史 / 允许产品改进）、主题入口（打开顶栏主题菜单）、界面密度单选（标准 / 紧凑）、减弱动态效果开关（实际关闭过渡动画）、时区下拉选择（中国标准时间 / UTC）、项目默认可见性下拉选择（仅项目成员 / 工作区全员）、协作者邀请开关切换（允许邀请协作者）、强制两步验证开关切换、主题切换（跟随系统 / 浅色 / 深色）、保存前校验与错误汇总（空值拦截 / 焦点到汇总）、未保存状态提示（输入即标记 / 重置后清除）、重置为上次保存的设置（含开关 / 单选 / 下拉 / 密度 / 动效）、关闭弹层（Esc / 知道了 / 点遮罩）外的操作均只弹出提示。
+  </p>
+  <footer class="site-foot">
+    <span>© 2026 Zhous 控制台</span>
+    <span class="site-foot__links">
+      <button type="button" class="link-btn" data-pseudo="隐私政策">隐私政策</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link-btn" data-pseudo="服务协议">服务协议</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link-btn" data-pseudo="联系支持">联系支持</button>
+    </span>
+  </footer>
+</div>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <p class="modal__icon" aria-hidden="true"><svg class="icon"><use href="#i-info"></use></svg></p>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--primary modal__ok" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

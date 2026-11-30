@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Zhous · 指标平台 — 让每个团队在同一套口径上工作</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#141218' : '#f7f2fa';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.6 8.4 4.6L12 12.8 3.6 8.2 12 3.6Z"/><path d="m4.4 12.4 7.6 4.2 7.6-4.2"/><path d="m4.4 16.8 7.6 4.2 7.6-4.2"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/><path d="M4.4 6.4v3.8h3.8"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3.6" y="4.4" width="16.8" height="15.2" rx="2.4"/><path d="M3.6 9.2h16.8M9.4 9.4v10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13.6M13 6.4 18.6 12 13 17.6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.8 5.8 8.6 12l6.2 6.2"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.2 5.8 15.4 12l-6.2 6.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+</svg>
+
+<!-- ============ 顶部导航（含页内锚点） ============ -->
+<header class="site-header">
+  <div class="header__inner">
+    <a class="brand" href="#hero">
+      <span class="brand__logo" aria-hidden="true">Z</span>
+      <span class="brand__name">Zhous</span>
+    </a>
+
+    <nav class="nav" aria-label="页面导航">
+      <a class="nav__link" href="#features">功能</a>
+      <a class="nav__link" href="#pricing">定价</a>
+      <a class="nav__link" href="#testimonials">客户案例</a>
+      <a class="nav__link" href="#faq">常见问题</a>
+    </nav>
+
+    <div class="header__actions">
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+      <button type="button" class="btn btn--text btn--sm" data-pseudo="登录">登录</button>
+      <button type="button" class="btn btn--filled btn--sm" data-pseudo="免费试用">免费试用</button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+  <!-- ============ 通栏 Hero ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Zhous · 指标平台</p>
+        <h1 class="hero__title">让每个团队都在同一套指标口径上工作</h1>
+        <h2 class="sr-only">Zhous 指标平台介绍</h2>
+        <p class="hero__lede">从指标定义、口径评审到看板交付，Zhous把散落在文档、表格和口头约定里的口径，收拢成一套可治理、可追溯的指标资产。</p>
+        <div class="hero__cta">
+          <button type="button" class="btn btn--filled btn--lg" data-pseudo="免费试用">免费试用 14 天</button>
+          <button type="button" class="btn btn--outlined btn--lg" data-pseudo="预约演示">预约演示</button>
+        </div>
+        <ul class="hero__trust">
+          <li><strong>2,300+</strong> 企业正在使用</li>
+          <li><strong>47</strong> 种数据源接入</li>
+          <li><strong>2 周</strong>平均上线周期</li>
+        </ul>
+      </div>
+
+      <div class="hero__preview">
+        <div class="mock" aria-label="产品界面演示">
+          <div class="mock__bar" aria-hidden="true">
+            <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+            <span class="mock__url">app.zhous.example.com</span>
+          </div>
+
+          <div class="mock__tabs" role="tablist" aria-label="产品演示视图">
+            <button type="button" class="mock__tab" role="tab" id="tab-dash"
+                    aria-selected="true" aria-controls="panel-dash" tabindex="0">仪表板</button>
+            <button type="button" class="mock__tab" role="tab" id="tab-report"
+                    aria-selected="false" aria-controls="panel-report" tabindex="-1">报表</button>
+            <button type="button" class="mock__tab" role="tab" id="tab-collab"
+                    aria-selected="false" aria-controls="panel-collab" tabindex="-1">协同</button>
+          </div>
+
+          <div class="mock__body">
+            <div class="mock__panel" id="panel-dash" role="tabpanel" aria-labelledby="tab-dash" tabindex="0">
+              <div class="mock__kpis">
+                <div class="mock__kpi"><span>有效订单</span><strong>12,480</strong><em>+2.1%</em></div>
+                <div class="mock__kpi"><span>客单价</span><strong>¥ 168</strong><em>+0.8%</em></div>
+                <div class="mock__kpi"><span>退款率</span><strong>1.2%</strong><em>−0.3%</em></div>
+              </div>
+              <div class="mock__chart" aria-hidden="true">
+                <span style="height: 42%"></span><span style="height: 58%"></span><span style="height: 51%"></span>
+                <span style="height: 72%"></span><span style="height: 66%"></span><span style="height: 84%"></span>
+                <span style="height: 77%"></span><span style="height: 92%"></span>
+              </div>
+              <p class="mock__note">核心指标均基于「有效订单」口径 · v3.2</p>
+            </div>
+
+            <div class="mock__panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report" tabindex="0" hidden>
+              <ul class="mock__rows">
+                <li><span>经营日报（自动）</span><em>每天 08:00</em></li>
+                <li><span>渠道周报</span><em>每周一 09:00</em></li>
+                <li><span>口径变更影响面</span><em>按需生成</em></li>
+                <li><span>管理层月报</span><em>每月 1 日</em></li>
+              </ul>
+              <p class="mock__note">报表引用指标时自动带上口径版本号</p>
+            </div>
+
+            <div class="mock__panel" id="panel-collab" role="tabpanel" aria-labelledby="tab-collab" tabindex="0" hidden>
+              <ul class="mock__comments">
+                <li><span class="mock__avatar">顾</span><span><strong>顾清和</strong> 提交了口径变更评审<em>10 分钟前</em></span></li>
+                <li><span class="mock__avatar">沈</span><span><strong>沈知微</strong> 通过了「有效订单」定义 v3.2<em>1 小时前</em></span></li>
+                <li><span class="mock__avatar">林</span><span><strong>林一舟</strong> 留言：影响 3 张看板，已同步<em>今天 09:12</em></span></li>
+              </ul>
+              <p class="mock__note">每次变更都留痕，可追溯到人</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 客户 logo 带 ============ -->
+  <section class="logos" aria-label="客户">
+    <p class="logos__lead">已服务 2,300+ 企业，覆盖零售、金融、制造与物流</p>
+    <ul class="logos__list" aria-hidden="true">
+      <li>零售</li><li>金融</li><li>制造</li><li>物流</li><li>互联网</li>
+    </ul>
+  </section>
+
+  <!-- ============ 功能卡片 ============ -->
+  <section class="section" id="features" aria-labelledby="h-features">
+    <div class="section__head">
+      <p class="eyebrow">核心能力</p>
+      <h2 class="section__title" id="h-features">把口径治理做成日常动作</h2>
+      <p class="section__lede">不是再建一个数据平台，而是给已有的数据资产补上「定义、评审、交付」这一层。</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-card__icon" aria-hidden="true">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg>
+        </span>
+        <h3 class="feature-card__title">统一指标定义</h3>
+        <p class="feature-card__desc">一处定义、全局引用。业务口径写在同一个地方，看板、报表与接口自动继承，不再出现「同名不同义」。</p>
+        <button type="button" class="feature-card__link" data-pseudo="了解更多">了解更多<svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-card__icon" aria-hidden="true">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"></use></svg>
+        </span>
+        <h3 class="feature-card__title">口径变更可追溯</h3>
+        <p class="feature-card__desc">每次调整都有评审记录、版本号与影响面分析；历史看板保留旧口径，避免「改一处、崩一片」。</p>
+        <button type="button" class="feature-card__link" data-pseudo="了解更多">了解更多<svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-card__icon" aria-hidden="true">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-board"></use></svg>
+        </span>
+        <h3 class="feature-card__title">看板即交付</h3>
+        <p class="feature-card__desc">拖拽生成看板，权限、水印与分享链接开箱即用；业务方不必再等数据团队排期。</p>
+        <button type="button" class="feature-card__link" data-pseudo="了解更多">了解更多<svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 定价 ============ -->
+  <section class="section" id="pricing" aria-labelledby="h-pricing">
+    <div class="section__head">
+      <p class="eyebrow">定价</p>
+      <h2 class="section__title" id="h-pricing">按团队规模选，随时可升级</h2>
+      <p class="section__lede">所有方案都包含 14 天全功能试用，年付立省 20%。</p>
+    </div>
+
+    <div class="billing">
+      <div class="billing__toggle" role="group" aria-label="计费周期">
+        <button type="button" class="billing__btn" data-plan-toggle="monthly" aria-pressed="true">月付</button>
+        <button type="button" class="billing__btn" data-plan-toggle="annual" aria-pressed="false">年付 · 省 20%</button>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="plan" data-plan="basic" data-monthly="99">
+        <h3 class="plan__name">基础版</h3>
+        <p class="plan__for">适合刚开始统一口径的小团队</p>
+        <p class="plan__price"><span class="plan__currency">¥</span><strong data-price>99</strong><span class="plan__unit" data-price-unit>/月</span></p>
+        <p class="plan__note" data-price-note>年付 ¥950/年（年省 ¥238）</p>
+        <ul class="plan__list">
+          <li>5 个成员席位</li>
+          <li>20 个指标定义</li>
+          <li>基础看板与分享</li>
+        </ul>
+        <button type="button" class="btn btn--outlined plan__cta" data-pseudo="免费试用">免费试用</button>
+      </article>
+
+      <article class="plan plan--featured" data-plan="team" data-monthly="299">
+        <p class="plan__badge">最受欢迎</p>
+        <h3 class="plan__name">团队版</h3>
+        <p class="plan__for">适合有专门数据团队的组织</p>
+        <p class="plan__price"><span class="plan__currency">¥</span><strong data-price>299</strong><span class="plan__unit" data-price-unit>/月</span></p>
+        <p class="plan__note" data-price-note>年付 ¥2,870/年（年省 ¥718）</p>
+        <ul class="plan__list">
+          <li>20 个成员席位</li>
+          <li>200 个指标定义</li>
+          <li>口径评审与影响面分析</li>
+          <li>自定义看板模板</li>
+        </ul>
+        <button type="button" class="btn btn--filled plan__cta" data-pseudo="免费试用">免费试用</button>
+      </article>
+
+      <article class="plan" data-plan="enterprise">
+        <h3 class="plan__name">企业版</h3>
+        <p class="plan__for">适合对合规与部署有要求的组织</p>
+        <p class="plan__price"><strong class="plan__custom">定制</strong></p>
+        <p class="plan__note">按部署方式与席位规模报价</p>
+        <ul class="plan__list">
+          <li>私有化 / 专有云部署</li>
+          <li>不限指标数量</li>
+          <li>专属顾问与 SLA 保障</li>
+        </ul>
+        <button type="button" class="btn btn--outlined plan__cta" data-pseudo="联系销售">联系销售</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 客户评价 ============ -->
+  <section class="section" id="testimonials" aria-labelledby="h-testimonials">
+    <div class="section__head">
+      <p class="eyebrow">客户案例</p>
+      <h2 class="section__title" id="h-testimonials">他们用同一套口径开会</h2>
+    </div>
+
+    <div class="carousel">
+      <blockquote class="quote">
+        <p class="quote__text" id="quote-text">口径统一之后，每周的经营会从三小时缩短到四十分钟，讨论终于回到业务本身。</p>
+        <footer class="quote__author" id="quote-author">— Zhous · 数据负责人</footer>
+      </blockquote>
+
+      <div class="carousel__controls">
+        <button type="button" class="carousel__btn" data-carousel-prev aria-label="上一条评价">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg>
+        </button>
+        <div class="carousel__dots" role="group" aria-label="切换评价">
+          <button type="button" class="carousel__dot" data-carousel-dot data-index="0" aria-current="true" aria-label="第 1 条评价"></button>
+          <button type="button" class="carousel__dot" data-carousel-dot data-index="1" aria-current="false" aria-label="第 2 条评价"></button>
+          <button type="button" class="carousel__dot" data-carousel-dot data-index="2" aria-current="false" aria-label="第 3 条评价"></button>
+        </div>
+        <button type="button" class="carousel__btn" data-carousel-next aria-label="下一条评价">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+        </button>
+      </div>
+
+      <p class="carousel__counter" role="status" aria-live="polite">
+        第 <strong id="quote-index">1</strong> / 3 条
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" aria-labelledby="h-faq">
+    <div class="section__head">
+      <p class="eyebrow">常见问题</p>
+      <h2 class="section__title" id="h-faq">上线前你最想知道的</h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq__item">
+        <h3 class="faq__heading">
+          <button type="button" class="faq__toggle" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+            支持私有化部署吗？
+            <svg class="icon icon--sm caret" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+          </button>
+        </h3>
+        <div class="faq__panel" id="faq-a1" aria-labelledby="faq-q1" hidden>
+          <p>企业版支持私有化与专有云部署，包含离线安装包、升级通道与专属运维支持；数据不出企业内网。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__heading">
+          <button type="button" class="faq__toggle" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+            能接入我们现有的数据仓库吗？
+            <svg class="icon icon--sm caret" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+          </button>
+        </h3>
+        <div class="faq__panel" id="faq-a2" aria-labelledby="faq-q2" hidden>
+          <p>支持 47 种数据源与主流数仓（如 ClickHouse、Doris、MaxCompute），也支持通过 JDBC 与自定义接口接入。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__heading">
+          <button type="button" class="faq__toggle" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+            口径变更会影响历史看板吗？
+            <svg class="icon icon--sm caret" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+          </button>
+        </h3>
+        <div class="faq__panel" id="faq-a3" aria-labelledby="faq-q3" hidden>
+          <p>不会。口径按版本管理，历史看板默认锁定旧版本；需要切换时系统会先给出影响面清单，确认后再批量升级。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__heading">
+          <button type="button" class="faq__toggle" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+            试用期多长？需要绑定支付方式吗？
+            <svg class="icon icon--sm caret" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+          </button>
+        </h3>
+        <div class="faq__panel" id="faq-a4" aria-labelledby="faq-q4" hidden>
+          <p>14 天全功能试用，无需绑定支付方式；试用结束后数据保留 30 天，可随时导出。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 结尾 CTA ============ -->
+  <section class="cta" id="cta" aria-labelledby="h-cta">
+    <div class="cta__inner">
+      <div>
+        <h2 class="cta__title" id="h-cta">下一场经营会，用同一套口径开始</h2>
+        <p class="cta__desc">14 天全功能试用，2 周内完成第一批指标上线。</p>
+      </div>
+      <div class="cta__actions">
+        <button type="button" class="btn btn--filled btn--lg" data-pseudo="免费试用">免费试用</button>
+        <button type="button" class="btn btn--outlined btn--lg" data-pseudo="预约演示">预约演示</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="footnote">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    本页为风格样板，数据为演示用假数据；除产品演示切换、定价周期切换、客户评价轮播、FAQ 折叠、页面导航锚点、主题选择、关闭弹层外的操作均只弹出提示。
+  </p>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <p class="site-foot__brand">Zhous · 指标平台</p>
+    <div class="site-foot__links">
+      <button type="button" class="site-foot__link" data-pseudo="关于我们">关于我们</button>
+      <button type="button" class="site-foot__link" data-pseudo="隐私政策">隐私政策</button>
+      <button type="button" class="site-foot__link" data-pseudo="服务条款">服务条款</button>
+      <button type="button" class="site-foot__link" data-pseudo="文档">文档</button>
+    </div>
+    <p class="site-foot__copy">© 2026 Zhous</p>
+  </div>
+</footer>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--filled modal__ok" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

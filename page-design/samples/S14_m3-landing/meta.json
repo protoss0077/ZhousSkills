@@ -1,0 +1,140 @@
+{
+  "id": "S14",
+  "name": "m3-landing",
+  "task": "落地页/产品介绍",
+  "style_source": "Material 3",
+  "style_keywords": [
+    "通栏 Hero + 径向色块",
+    "产品界面用 CSS 模拟（无外部图片）",
+    "大圆角卡片与胶囊按钮",
+    "定价三档 + 周期切换",
+    "客户评价轮播与 FAQ 折叠"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "通栏 Hero + 卡片",
+  "density": "comfortable",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#6750a4",
+    "accent_bg": "#f2ecf9",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "'Roboto', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5",
+    "scale": [
+      "46px",
+      "40px",
+      "34px",
+      "30px",
+      "24px",
+      "18px",
+      "17px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "28px",
+  "breakpoints": [
+    720,
+    900,
+    1024
+  ],
+  "best_for": [
+    "SaaS / 工具类产品的落地页与产品介绍",
+    "需要 Hero 演示 + 功能卡片 + 定价 + 评价 + FAQ 的完整叙事",
+    "希望用 CSS 模拟产品界面、不依赖截图素材"
+  ],
+  "not_for": [
+    "需要密集数据操作的后台页",
+    "以长文阅读为主的文章页",
+    "已有成熟品牌视觉规范的大型官网"
+  ],
+  "interactions": [
+    "产品演示切换（Hero 内三个 Tab：仪表板 / 报表 / 协同，ARIA tabs 点按与方向键切换，面板同步）",
+    "定价周期切换（月付 / 年付：价格、年省金额与「约 ¥x/月」全部按同一公式实时重算，aria-pressed 同步）",
+    "客户评价轮播（上一条 / 下一条与圆点切换，循环播放，当前序号与圆点 aria-current 同步）",
+    "FAQ 折叠（4 个问题，aria-expanded 与 aria-controls 同步，展开收起）",
+    "页面导航锚点（顶部导航跳到 功能 / 定价 / 客户案例 / FAQ，滚动时高亮并同步 aria-current）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「登录」「免费试用」",
+      "expected_result": "进入登录页 / 开始试用注册流程",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击 Hero 与结尾「免费试用」「预约演示」",
+      "expected_result": "开始试用注册 / 预约产品演示",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击功能卡片「了解更多」",
+      "expected_result": "打开对应功能的详细介绍页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击定价卡片「免费试用」「联系销售」",
+      "expected_result": "进入试用注册 / 提交销售咨询",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页脚「关于我们」「隐私政策」「服务条款」「文档」",
+      "expected_result": "打开关于页面 / 隐私政策 / 服务条款 / 开发者文档",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.71:1",
+    "body_contrast_min": "5.84:1",
+    "large_text_contrast": "16.71:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1c1b1f 在 #fffbfe 上 16.71:1；次要 #49454f 9.11:1；主色文字 #6750a4 5.84:1。暗色：正文 #e6e1e5 在 #1d1b20 上约 13:1；主色文字 #d0bcff 约 9:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / focus-visible 等交互态；禁用态按 WCAG 1.4.3 不计入。 【M1 品牌色】Material 3 亮 accent #6750a4 对白 6.44:1，暗 accent #cfbcff 对 #141414 10.78:1，品牌填充白字 6.44:1。",
+    "accent_contrast": "6.44:1",
+    "accent_dark_contrast": "10.78:1",
+    "accent_strong_contrast": "6.44:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏动作区主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于顶栏动作区，触发器显示「当前主题：<名称>」，菜单向下展开；主题只改颜色不改版心、栅格、字号与断点。",
+    "Header 原为半透明白底，主题化后改为 --bg 纯色底，保持层级与可读性。",
+    "Hero 的紫色径向渐变由 primary/secondary container 令牌驱动，深色下保持色相不反白。",
+    "首帧画布兜底常量为 L4-8 必需，单独登记。"
+  ]
+}

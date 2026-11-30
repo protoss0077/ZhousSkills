@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.2",
+  "project_name": "",
+  "source_description": "",
+  "project_purpose": "",
+  "primary_audience": "",
+  "secondary_audience": [],
+  "single_page_verdict": "",
+  "verdict_reason": "",
+  "split_logic": "",
+  "pages": [
+    {
+      "id": "P01",
+      "name": "",
+      "purpose": "",
+      "functions": [],
+      "priority": "P0",
+      "info_status": "not_started",
+      "json_file": "page_01_.json"
+    }
+  ],
+  "created_at": "",
+  "updated_at": ""
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.2",
+  "page_id": "P01",
+  "page_name": "",
+  "status": "draft",
+  "source_description": "",
+
+  "page_purpose": "",
+  "primary_functions": [],
+  "secondary_functions": [],
+  "primary_audience": "",
+  "secondary_audience": [],
+  "audience_background": "",
+  "usage_scenario": "",
+  "primary_goal": "",
+  "secondary_goals": [],
+
+  "primary_elements": [],
+  "secondary_elements": [],
+  "data_source": "mock",
+  "data_volume": "",
+
+  "task_type": "data",
+  "visual_reference": "",
+  "visual_extracted": "",
+  "visual_tone": [],
+  "color_mode": "light",
+  "font_tone": "sans",
+  "interaction_policy": "partial",
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "",
+  "responsive_required": "yes",
+  "breakpoints": [768, 1024, 1440],
+  "density": "standard",
+
+  "interactions": [],
+  "pseudo_interactions": [
+    {
+      "trigger": "",
+      "expected_result": "",
+      "note": ""
+    }
+  ],
+  "pseudo_message": "功能待实现",
+  "non_interactions": [],
+  "required_states": [],
+
+  "runtime_env": "浏览器",
+  "viewport": "1440x900",
+  "out_of_scope": [],
+  "assumptions": [],
+  "open_questions": [],
+
+  "rounds_used": 0,
+  "buckets": []
+}

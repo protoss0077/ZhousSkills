@@ -1,0 +1,188 @@
+{
+  "id": "S31",
+  "name": "git-book-chapter",
+  "task": "长文阅读（复刻）",
+  "style_source": "Site Fidelity",
+  "style_keywords": [
+    "暖米底 #f0efe7 + Georgia 衬线栈，与 git-scm 首页共用同一套令牌",
+    "218px sticky 章节树 + 720px 单栏正文，书页式长文阅读",
+    "浅灰代码块 #eee/#333（10.89:1）与左 3px 橙边 Note 块",
+    "顶部只有 Chapters ▾ 下拉与 2nd Edition，弱化导航、突出正文",
+    "链接青 #02708a；Git 橙 #f14e32 只做箭头图标与当前项 2px 左条"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "三栏 + 单栏正文",
+  "density": "comfortable",
+  "color_mode": "light",
+  "task_type": "content",
+  "font_tone": "serif",
+  "interaction_policy": "partial",
+  "site_fidelity": {
+    "source_url": "https://git-scm.com/book/zh/v2/起步-安装-Git",
+    "reference_screenshot": "../_newsites/screens/git-book_1440.png",
+    "reference_note": "工作区里没有 samples/_review/_newsites/ 素材目录，也没有 references/site-fidelity.md（git-book 1440 / 整页截图与 visual_tokens.json 全部缺失）。页面按《S28-S31与汇总页任务书》第 6 章的文字规格、S30 共用令牌与真实章节「1.5 起步 - 安装 Git」的内容还原；未引用任何外部图片、字体或脚本，断网可开。",
+    "deviations": [
+      "顶部条：原站是站点 masthead（git 字标 + 搜索 + 深浅色切换）+ 正文列顶部的 Chapters 条；任务书 6.2 要求压成 56px 单行「Chapters ▾ / 2nd Edition」，故不引原站 logo 与搜索（样板也禁止外链图片）。≤1020 额外加了一个「目录」按钮，用于折叠章节树，原站没有这个按钮。",
+      "2nd Edition：原站紧跟在 Chapters 后面靠左；任务书 6.2 要求放右侧，本页右对齐。",
+      "章节树：原站左侧是 About / Learn / Tools / Reference / Install / Community 六组站点导航，当前章节只出现在 Chapters 下拉里；任务书 6.2/6.3 要求章节树当前项「1.5 起步 - 安装 Git」加粗 + 2px 橙边，故在 Learn > Book 下补了「1. 起步」章节子树，并把本章 4 个小节挂在该项下面做 scrollspy；六组的名称与顺序照原站。",
+      "正文顺序：原站 1.5 的结构是 h2「安装 Git」→ Note（2.8.0 版本说明）→ h3 Linux / macOS / Windows / 从源代码安装；任务书 6.2 指定改成 h2「从源代码安装 → 在 Linux 上安装 → 在 macOS 上安装 → 在 Windows 上安装」，并把 Note 放到章末，本页按任务书排序。",
+      "代码版本：任务书指定 git-2.0.0 源码包与六行安装命令（原站当前为 2.8.0），代码块按任务书逐行还原。",
+      "代码块 / Note 色值：任务书 6.2 指定 #eeeeee 底 + #333333 字与 rgba(223,221,213,.33) 底，S30 令牌里没有这两个槽位；主题文件逐字复制 S30 后追加 3 个页面级令牌，未改动任何 S30 令牌值。",
+      "链接青：原站 #0388a6（3.59:1）→ #02708a（4.94:1），保住青色相；hover #01566b。",
+      "橙色：#f14e32（3.10:1）只用于下拉箭头图标与当前项的 2px 左条；正文级橙字（h2、Note 标签、当前项文字）用 #b83a20（4.97:1 on 页底 / 5.43:1 on 纸面）。",
+      "辅助文字：原站 #9a9994（2.47:1）→ #6e6a61（4.67:1）；更浅的 #bdbbb0 只做分隔线。",
+      "正文排版：原站约 14px / 22px，任务书要求 16px / 1.85、文字列 720px（阅读舒适区）。",
+      "字体：原站自托管字体不引外链 → Georgia / Roboto Slab / 宋体降级栈，断网可开，观感接近而非逐像素相同。",
+      "原文提到的 GitHub Desktop、Chocolatey 等第三方产品被省略，避免在样板中引入无关公司 / 组织名；Git、Git for Windows、Homebrew 作为工具名保留。",
+      "跨页动作（上一节 / 下一节、Chapters 下拉里的其它章节、章节树站内导航、正文外部链接）在单文件样板里不可达，统一改为底部 toast 提示；本章 4 个小节锚点是真跳转 + scrollspy。",
+      "截图是 1440 宽整页图（高 2097px，≥ document.scrollHeight），底部说明条完整入图；按 v2 第 2 条不再用 900 视口裁切。"
+    ]
+  },
+  "palette": {
+    "bg": "#f0efe7",
+    "surface": "#ffffff",
+    "surface_2": "#faf9f3",
+    "surface_3": "#e9e6d9",
+    "text": "#33302a",
+    "text_secondary": "#55524a",
+    "text_tertiary": "#6e6a61",
+    "link": "#02708a",
+    "link_hover": "#01566b",
+    "orange": "#f14e32",
+    "orange_text": "#b83a20",
+    "border_container": "#d6d3c6",
+    "border_ctl": "#847f70",
+    "border_ctl_hover": "#55524a",
+    "divider": "#bdbbb0",
+    "code_bg": "#eeeeee",
+    "code_text": "#333333",
+    "warn": "#8a4b00",
+    "warn_bg": "#fff7e6",
+    "warn_line": "#ffd591"
+  },
+  "typography": {
+    "font_family": "Georgia, 'Roboto Slab', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif",
+    "mono_family": "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
+    "base_size": "16px",
+    "line_height": "1.85",
+    "mono_usage": "Chapters 下拉里的章节编号、行内命令、代码块、页脚小注",
+    "scale": [
+      "36px",
+      "30px",
+      "26px",
+      "24px",
+      "22px",
+      "18px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px",
+      "11px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "3px",
+  "breakpoints": [
+    1080,
+    1020,
+    640,
+    400
+  ],
+  "best_for": [
+    "技术书籍 / 文档的章节目录页，需要同时给出站点导航与本书目录的长文阅读场景",
+    "想要「纸书感」的教程、手册、规范：暖米底 + 衬线正文 + 浅灰代码块",
+    "正文之外还要放安装命令、平台分支说明与 Note 提示的开发者内容页"
+  ],
+  "not_for": [
+    "后台管理、表格与仪表板类界面（暖米底 + 衬线会拖慢扫描速度）",
+    "需要暗色主题或政务高对比风格的页面（本页单浅色，没有暗色令牌）",
+    "以搜索、筛选、分页为主的数据密集页",
+    "需要一屏讲完卖点的营销落地页"
+  ],
+  "interactions": [
+    "跳过导航跳到主要内容（skip-link → #main-content）",
+    "顶部 Chapters ▾ 下拉展开与收起（aria-expanded 同步、Tab 单停靠点 + ↑↓/Home/End 循环、Esc 或点面板外收起、焦点回到按钮）",
+    "章节树与文内小节的锚点跳转（当前章节 1.5 回到章首；从源代码安装 / 在 Linux 上安装 / 在 macOS 上安装 / 在 Windows 上安装）",
+    "章节树 scrollspy 当前小节高亮（滚动时对应小节加 .is-active + aria-current，全文 aria-current 同时只保留一个）",
+    "移动端章节树折叠（「目录」按钮开合、Esc 关闭、焦点回到按钮）",
+    "关闭提示条（× 或 Esc 关闭，6 秒自动消失）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击 Chapters 下拉里的其它章节（如「2 Git 基础」「7 Git 工具」，data-pseudo=章节跳转）",
+      "expected_result": "跳到 Pro Git 对应章节页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击章节树里的站内导航链接（About / Trademark / Book / Cheat Sheet / Videos / External Links / Tools / Reference / Install / Community，data-pseudo=站内导航）",
+      "expected_result": "跳到 git-scm.com 的对应站点页面",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击章节树里的相邻章节（1. 起步 / 1.4 命令行 / 1.6 初次运行 Git 前的配置，data-pseudo=相邻章节）",
+      "expected_result": "跳到 Pro Git 对应章节页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击正文里的外部链接（官方安装说明 / Git for macOS 安装程序 / Git for Windows，data-pseudo=外部链接）",
+      "expected_result": "打开 git-scm.com 的下载 / 安装说明页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击底部「← 上一节」（1.4 命令行，data-pseudo=上一节）",
+      "expected_result": "跳到上一节 1.4 命令行",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击底部「下一节 →」（1.6 初次运行 Git 前的配置，data-pseudo=下一节）",
+      "expected_result": "跳到下一节 1.6 初次运行 Git 前的配置",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/theme.css",
+      "css/main.css"
+    ],
+    "js": [
+      "js/main.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "11.40:1",
+    "body_contrast_min": "4.58:1",
+    "large_text_contrast": "11.40:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "正文 #33302a 在暖米底 #f0efe7 上 11.40:1、在纸面 #faf9f3 上 12.47:1；正文级最低是选中/悬停底上的橙色文字 #b83a20 on #e9e6d9 = 4.58:1（13px 粗体，≥4.5），辅助文字 #6e6a61 = 4.67:1（在 #faf9f3 上 5.11:1），链接青 #02708a = 4.94:1（在 #faf9f3 上 5.40:1），橙色 h2 / Note 标签 / 当前项文字 #b83a20 = 4.97:1（在 #f0efe7 上）/ 5.43:1（在 #faf9f3 上）/ 5.02:1（Note 合成底 #f1f0e9），代码块 #333333 on #eeeeee = 10.89:1，提示条 #8a4b00 on #fff7e6 = 6.38:1，页脚说明条 #6e6a61 on #faf9f3 = 5.11:1，顶部 2nd Edition #6e6a61 on #ffffff = 5.39:1。Chapters 下拉编号默认 #6e6a61 on #ffffff = 5.39:1；悬停底 #e9e6d9 上改用 --color-text-2 #55524a = 6.24:1（原 4.31:1 已消除）。装饰性 #f14e32（3.10:1 on #f0efe7）只用于下拉箭头图标与当前项 2px 左条，不承载文字。豁免：本页无表单与禁用态控件；装饰性图标、2px 左条与 #bdbbb0 分隔线（1.67:1）不承载文字，不计入正文对比度。本页单浅色，无暗色令牌，主题专项只跑一遍 B/C/D/E/F 组，跳过 A1/A3/G 组。"
+  },
+  "assumptions": [
+    "单浅色：css/theme.css 只写一套 --color-* 并声明 color-scheme: light，没有 data-theme、没有 theme.js、没有 apply_theme.py、没有暗色变量（任务书第 2 章「配色套数一律单浅色」）。",
+    "css/theme.css 的令牌区块逐行复制自 S30_git-scm-home/css/theme.css，S30 的令牌值一个都没有改；只在文件末尾追加任务书 6.2 指定的 3 个章节页色槽 --color-code-bg:#eeeeee、--color-code-text:#333333、--color-note-bg:rgba(223,221,213,.33)。",
+    "正文列 770px，左右各 24px 内边距 + 1px 边框，文字列正好 720px；1440 与 1024 下 218px 章节树 + 770px 正文列都在版心内，无横向滚动。",
+    "顶部条 56px：左 Chapters ▾ 下拉（面板 720px、三列），右 2nd Edition；≤1020 在右侧追加「目录」按钮，用于折叠章节树。",
+    "章节树 6 组（About / Learn / Tools / Reference / Install / Community）照原站顺序；Learn > Book 下补了「1. 起步」章节子树，当前项「1.5 起步 - 安装 Git」加粗 + 2px 橙边，本章四个小节挂在该项下做 scrollspy。",
+    "移动端章节树默认折叠，点「目录」展开成页内面板（完整 6 组，不截断），Esc 或点面板外关闭，焦点回到「目录」按钮；≤1020 断点由 CSS 与 JS 共用同一个 1020px 条件。",
+    "跨页动作统一走底部 toast，标题固定为「样板页面，功能未实现」，不使用 alert()/confirm()；toast 可点 × 或 Esc 关闭，6 秒自动消失。",
+    "截图是 1440 宽整页图（高 2097px，≥ document.scrollHeight），底部说明条完整入图；按 v2 第 2 条不再用 900 视口裁切。",
+    "skip-link 是真实页内锚点（跳到 #main-content），已登记在 interactions，并同步写进说明条的「除……」清单，不再作为清单外元素。",
+    "Chapters 面板采用 roving tabindex：Tab 只停一个链接，↑↓/Home/End 循环移动并 preventDefault，页面 scrollY 不变；面板自身需要滚动时只调整 .chapters__columns.scrollTop。在面板内激活章节后面板收起，焦点先落到 toast 关闭按钮（toast 关闭/自动消失后回到 #btn-chapters），下一次 Tab 不会从侧栏 About 开始；Tab 离开面板会自动收起。",
+    "树链接点击目标：桌面 ≥32px、≤1020 ≥44px（6 个组标题和所有章节/小节链接都算）；1024/768 的 .book-layout 上内边距保持 24px，侧栏 sticky top 80px 与正文顶端对齐，不再出现 8px 错位。",
+    "aria-current 唯一：无小节高亮时只在当前章节 1.5 上；滚到某小节时 aria-current 移到该小节，章节项移除 aria-current，只保留加粗 + 2px 橙边。",
+    "正文文案用 Pro Git 简体中文版「1.5 起步 - 安装 Git」的真实译文（任务书 6.2 列出的英文段落就是同一段的原文），按任务书指定的 h2 顺序与 git-2.0.0 代码版本重排；Linux 小节用 Fedora/RHEL/CentOS 与 Debian/Ubuntu 两个 h3 承载任务书要求的两段安装命令，没有编造章节内容。",
+    "当前章节 1.5 的链接指向本章 h1（#chapter-title），正文四个小节是真实页内锚点；点锚点后焦点留在链接上，不把焦点框套在 section 上（任务书 §7.7 第 4 条）。",
+    "scroll-margin-top 走 --sticky-offset（JS 按顶部条实际高度写入 56 + 8 = 64px），没有写死数字；滚动时 scrollspy 以 144px（顶部条 56 + 88）为阅读线点亮当前小节，首屏 scrollY=0 不误亮，滚到底按「点亮最后一项」处理贴底小节。",
+    "2nd Edition 是静态版本标识，不是控件，因此不进入两个交互清单。",
+    "代码块不带复制按钮（原站书籍页也没有）；代码块用 overflow-x:auto 承担横滑，1440 / 1024 / 768 / 375 / 320 下最长行都能在块内放下或只在块内横滑，不撑破页面。",
+    "行内 code 与代码块均引用 --color-code-bg / --color-code-text，main.css 里没有裸 hex / rgba；颜色只在 css/theme.css 出现。",
+    "本页没有卡片流 / 表格，不适用窄屏每页条数收敛；375 宽整页高度由 6 个小节的长文决定，不注水。"
+  ]
+}

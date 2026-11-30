@@ -1,0 +1,135 @@
+{
+  "id": "S12",
+  "name": "antd-dark-dashboard",
+  "task": "监控仪表板（深色，高密度）",
+  "style_source": "Ant Design 暗色",
+  "style_keywords": [
+    "深色底 #141414 / 卡片 #1f1f1f",
+    "高密度：12/16 内边距、小字号",
+    "发光强调色只给图形，文字级强调用 #69b1ff",
+    "KPI + 趋势 + 渠道 + 告警 + 明细",
+    "细边框与表格斑马悬停"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "仪表板",
+  "density": "compact",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0958d9",
+    "accent_bg": "#e8f1ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5",
+    "scale": [
+      "26px",
+      "16px",
+      "14px",
+      "13px",
+      "12px",
+      "11px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "6px",
+  "breakpoints": [
+    640,
+    1024,
+    1200
+  ],
+  "best_for": [
+    "需要长时间盯屏的监控 / 运营大屏",
+    "KPI + 趋势 + 告警 + 明细一屏联动的值班场景",
+    "高信息密度、深色环境的桌面端后台"
+  ],
+  "not_for": [
+    "白天明亮环境下的阅读型页面",
+    "需要大量文字输入的录入表单",
+    "打印或导出为主的报表页"
+  ],
+  "interactions": [
+    "时间范围切换（近 7 / 14 / 30 天：KPI、趋势图、渠道分布、支付方式全部按同一份数据重算，aria-pressed 同步）",
+    "图表数据点提示（趋势图每个数据点可悬停或聚焦，显示日期与该日交易额；Esc 关闭）",
+    "告警级别筛选（全部 / 紧急 / 警告 / 提示，列表与「共 N 条」同步更新）",
+    "刷新（按钮置禁用、表格 aria-busy 置真并显示骨架屏，0.7 秒后恢复）",
+    "抽屉开合（≤1024 侧导航变抽屉，按钮 aria-expanded 同步，Esc / 遮罩 / 点导航项关闭）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击侧边导航中的「概览」「报表」「设置」以及告警看板",
+      "expected_result": "切换到对应监控模块",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「通知中心」「账号菜单」",
+      "expected_result": "打开通知面板 / 账号菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击告警行「处理告警」按钮",
+      "expected_result": "打开告警处理抽屉，记录处理人与结论",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「查看全部交易」",
+      "expected_result": "跳转到全部交易流水页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页脚「服务状态」「帮助中心」",
+      "expected_result": "打开服务状态页 / 帮助文档",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "14.76:1",
+    "body_contrast_min": "4.84:1",
+    "large_text_contrast": "14.76:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "深色：正文 #e6e6e6 在 #141414 上 14.76:1；次要 #b0b0b0 约 9.3:1；弱提示 #a3a3a3 约 7.8:1；链接 #69b1ff 7.33:1。浅色：正文 #1f1f1f 在 #ffffff 上 16.48:1；弱提示 #666a72 在 #f0f2f5 上 4.84:1（全页最低）。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / focus-visible 等交互态；图表颜色由令牌驱动；禁用态按 WCAG 1.4.3 不计入。 【M1 品牌色】Ant Design 亮 accent #0958d9 对白 6.16:1，暗 accent #69b1ff 对 #141414 8.19:1，品牌填充白字 6.16:1。",
+    "accent_contrast": "6.16:1",
+    "accent_dark_contrast": "8.19:1",
+    "accent_strong_contrast": "6.16:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；左侧栏页脚主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于左侧栏页脚（版本行上方），触发器显示「当前主题：<名称>」，菜单向上展开；375 下打开抽屉操作。",
+    "本页原为暗色监控风格，主题化后提供浅色版本：浅色为默认、深色沿用原暗色令牌，只改颜色不改布局与图表尺寸。",
+    "趋势图/环形图/图例颜色由令牌驱动，监听 themechange 重新聚合与重绘。",
+    "首帧画布兜底常量为 L4-8 必需；Ant 1px 边框登记为 1.4.11 已知豁免。"
+  ]
+}

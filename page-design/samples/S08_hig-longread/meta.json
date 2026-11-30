@@ -1,0 +1,137 @@
+{
+  "id": "S08",
+  "name": "hig-longread",
+  "task": "内容阅读（长文，带目录）",
+  "style_source": "Apple HIG",
+  "style_keywords": [
+    "三栏：目录 + 单栏正文 + 阅读辅助",
+    "fluid 百分比列宽",
+    "目录 scrollspy 高亮",
+    "字号三档可调",
+    "发丝边框与编辑排版"
+  ],
+  "layout_width_strategy": "fluid",
+  "layout_skeleton": "三栏 + 单栏正文",
+  "density": "comfortable",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0058c7",
+    "accent_bg": "#e5f0ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "reading_size": "17px（可切换 15 / 17 / 19）",
+    "line_height": "1.75（正文）",
+    "scale": [
+      "38px",
+      "30px",
+      "24px",
+      "21px",
+      "19px",
+      "17px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 8,
+  "radius": "16px",
+  "breakpoints": [
+    900,
+    1200
+  ],
+  "best_for": [
+    "研究报告、白皮书、政策解读等长文阅读",
+    "需要目录定位与阅读进度辅助的深度内容",
+    "希望读者自行调节正文字号的阅读场景"
+  ],
+  "not_for": [
+    "信息密度高的数据后台",
+    "需要频繁操作的表单与列表页",
+    "篇幅很短（一屏内）的通知类内容"
+  ],
+  "interactions": [
+    "目录跳转（点击目录跳到对应章节，滚动时目录项高亮 scrollspy 并同步 aria-current）",
+    "字号切换（A− / A / A+ 三档，aria-pressed 同步，正文字号即时变化）",
+    "阅读进度（顶部进度条 + 右栏「已读 x%」「剩余约 x 分钟」随滚动更新，字数与时长按正文实算）",
+    "回到顶部（滚动超过 600px 出现，点击回到页首）",
+    "目录折叠 / 展开（≤1200 默认收起、宽屏默认展开，aria-expanded 与三栏 / 两栏布局同步）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「下载 PDF」",
+      "expected_result": "导出当前报告的 PDF 版本",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「分享报告」",
+      "expected_result": "生成分享链接或打开分享面板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击面包屑「报告库」「年度观察 2026」",
+      "expected_result": "返回报告库 / 年报栏目列表",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击右栏「公共数据授权运营观察」「数据资产入表实务」「跨境数据流动试点评估」与「订阅更新」",
+      "expected_result": "打开相关报告 / 订阅该栏目更新",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击品牌「Zhous 研究院首页」与页脚「关于我们」「内容声明」",
+      "expected_result": "回到研究院首页 / 打开关于页面 / 内容声明",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.83:1",
+    "body_contrast_min": "4.66:1",
+    "large_text_contrast": "16.83:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1d1d1f 在 #ffffff 上 16.83:1；次要 #6e6e73 5.07:1（卡片底 #f5f5f7 上 4.66:1，全页最低）；链接 #0058c7 6.52:1。暗色：正文 #f5f5f7 在 #1c1c1e 上约 15.6:1，次要 #a1a1a6 约 6.6:1，链接 #6cb2ff 约 7.7:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / focus-visible 等交互态；禁用态按 WCAG 1.4.3 不计入。 【M1 品牌色】Apple HIG 亮 accent #0058c7 对白 6.52:1，暗 accent #6cb2ff 对 #141414 8.29:1，品牌填充白字 6.52:1。",
+    "accent_contrast": "6.52:1",
+    "accent_dark_contrast": "8.29:1",
+    "accent_strong_contrast": "6.52:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于顶栏动作区，触发器显示「当前主题：<名称>」，菜单向下展开；主题只改颜色不改阅读栏宽/字号/断点。",
+    "阅读页顶栏原为半透明白毛玻璃，主题化后改为 --bg 纯色底，保持层级与可读性。",
+    "正文/代码块沿用阅读字号与行高，主题不改变排版；图表/进度条颜色由令牌驱动。",
+    "HIG 发丝线映射为 1px 实色 --color-border；首帧画布兜底常量为 L4-8 必需。"
+  ]
+}

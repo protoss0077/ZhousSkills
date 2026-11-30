@@ -1,0 +1,157 @@
+{
+  "id": "S25",
+  "name": "antd-skeletons",
+  "task": "加载骨架屏（列表/卡片/详情三套）",
+  "style_source": "Ant Design",
+  "style_keywords": [
+    "Ant Design 表格行骨架（8 行同构占位）",
+    "3 列项目卡骨架与真实卡片同尺寸互换",
+    "详情页标题/段落/侧栏三段式骨架",
+    "shimmer 扫光 + prefers-reduced-motion 静态兜底",
+    "6px 控件圆角 / 8px 卡片圆角 / 紧凑信息密度"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "对应骨架",
+  "density": "compact",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "surface_2": "#fafafa",
+    "surface_3": "#f5f5f5",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "text_tertiary": "#5f6673",
+    "border_container": "#e5e5e5",
+    "border_ctl": "#8c8c8c",
+    "border_ctl_hover": "#7a7a7a",
+    "divider": "#f0f0f0",
+    "accent": "#0958d9",
+    "accent_bg": "#e8f1ff",
+    "accent_bg_2": "#dbe9ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "skeleton_a": "#f2f2f2",
+    "skeleton_b": "#e7e7e7",
+    "avatar_b": "#1d7a5f",
+    "avatar_c": "#9a5b00",
+    "avatar_d": "#6b3fa0"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.6",
+    "scale": [
+      "28px",
+      "26px",
+      "24px",
+      "22px",
+      "18px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 8,
+  "radius": "6px（控件）/ 8px（卡片）",
+  "breakpoints": [
+    1024,
+    900,
+    768,
+    640,
+    480,
+    360
+  ],
+  "best_for": [
+    "表格列表首次加载时用行骨架维持版式，避免空白跳动",
+    "卡片流首屏加载时用 3 列卡骨架占位，和真实卡片一一对应",
+    "详情页加载时用标题、段落与侧栏骨架提示后续内容结构",
+    "需要演示加载中 / 已加载对比与 reduced-motion 静态骨架的场景"
+  ],
+  "not_for": [
+    "需要真实接口、分页与筛选闭环的后台表格页",
+    "以空状态或错误态为主的页面",
+    "需要彩色插画或品牌插画体系的营销页"
+  ],
+  "interactions": [
+    "视图切换（列表 / 卡片 / 详情：点击、←/→/Home/End 与 aria-selected、hidden、URL hash 同步）",
+    "加载状态切换（加载中 / 已加载：骨架与真实内容同尺寸互换，不刷新页面）",
+    "重新加载模拟（点「重新加载」显示骨架 1.2s，再切回已加载内容，按钮有 spinner 与 aria-busy）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "interactions_note": "interactions 与底部说明条「除……外」清单逐项同序对应；pseudo_interactions 为其余需要后端或路由的动作。视图切换的 hash 为 #list / #card / #detail，仅同步 URL，不产生整块焦点框。",
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「帮助中心」",
+      "expected_result": "打开帮助中心文档",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页头「新建项目」",
+      "expected_result": "打开新建项目表单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击列表工具条「导出 CSV」",
+      "expected_result": "导出当前项目列表",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击详情侧栏「编辑项目」",
+      "expected_result": "进入项目编辑页",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "14.70:1",
+    "body_contrast_min": "5.02:1",
+    "large_text_contrast": "14.70:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #f0f2f5 上 14.70:1、在 #ffffff 上 16.48:1；次文本 #595959 在 #f0f2f5 上 6.25:1、在 #fafafa 上 6.71:1；辅助文本 #5f6673 在 #ffffff 上 5.78:1、#fafafa 上 5.54:1、#f5f5f5 上 5.30:1；主色文字最低为选中 tab 的 #0958d9 在 #dbe9ff 上 5.02:1；状态标签 success 5.92:1、warn 6.38:1。暗色：正文 #e6e6e6 在 #141414 上 14.76:1、#1f1f1f 上 13.21:1；次文本 #b0b0b0 在 #1f1f1f 上 7.60:1、#262626 上 6.98:1、#2d2d2d 上 6.35:1；辅助文本 #a3a3a3 在 #1f1f1f 上 6.53:1、#262626 上 6.00:1；主色文字最低 #69b1ff 在 #173a58 上 5.24:1；状态标签 success 9.30:1、warn 10.38:1。两套主题均按渲染后逐元素核对，覆盖 hover / aria-pressed / aria-selected / focus-visible / 主题菜单 / 弹层等状态。骨架条只承载形状、不放文字，不参与正文对比度判定；本页无表单与禁用态控件，未使用 WCAG 1.4.3 非活动组件豁免。 【M1 品牌色】Ant Design 亮 accent #0958d9 对白 6.16:1，暗 accent #69b1ff 对 #141414 8.19:1，品牌填充白字 6.16:1。",
+    "accent_contrast": "6.16:1",
+    "accent_dark_contrast": "8.19:1",
+    "accent_strong_contrast": "6.16:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏动作区主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于顶栏右侧动作区（本页无应用级侧栏页脚），触发器显示「当前主题：<名称>」，菜单向下展开并由 js/theme.js 按视口夹取；≤640 隐藏「当前主题：」前缀，≤480 隐藏箭头，≤360 进一步收紧内边距与字号，只压缩顶栏，不改版心与断点。",
+    "首帧画布兜底常量（#141414 / #f0f2f5）由 scripts/apply_theme.py 注入 head，属于防白闪必需，单独登记；index.html 只保留占位与相对路径。",
+    "页面默认停在「加载中」，以便打开即看到三套骨架；不自动计时，避免整页截图与演示状态漂移。点「已加载」立即显示真实内容；点「重新加载」真实等待 1200ms 后显示内容，等待期间按钮显示 spinner 并带 aria-busy，状态文案同步播报。",
+    "骨架方向：亮色骨架底用 #f2f2f2 / #e7e7e7 压在内容表面 #ffffff 上（比内容底暗）；暗色用 #262626 / #333333 压在 #1f1f1f 上（比内容底亮）。骨架只铺在白/深面板表面，不铺在亮色 #fafafa 或暗色 #262626 上，避免暗色骨架与底同值。",
+    "prefers-reduced-motion: reduce 下 shimmer 动画停止，骨架改为静态 --color-skeleton-a；spinner 也停止旋转，但 1.2s 加载时长不变。已用 CDP 模拟 reduced-motion 复核 .sk 的 animation-name 为 none。",
+    "三套骨架与真实内容同构：列表骨架 8 行对应 8 条表格数据（行高均为 64px）；卡片骨架 6 张对应 6 个重点项目（共 8 个项目），卡片高均为 168px；详情骨架与已加载内容共用整卡 min-height（1440 405px / ≤1024 455px / ≤768 810px / ≤480 835px / ≤375 1015px / ≤360 1040px），并给骨架主栏按断点设 min-height（1440 405 / 1024 455 / 768 405 / 641–660 428 / 480 472 / 375 600 / 320 625px），中间宽度用连续 min-height 跟随文案换行；不足部分由主栏内的 .sk-fill 骨架底纹填满。实测 1440 / 1024 / 900 / 768 / 700 / 660 / 650 / 641 / 600 / 480 / 375 / 320 的整卡高度差均为 0px；单栏 768 / 375 / 320 的侧栏 top 差为 4 / 6 / 4px；480 已加载卡底部空白 0px；641 / 650 / 660 卡高差 0px。真实内容由 js/main.js 用同一份 DATA 渲染，列表、卡片、详情中的进度 / 负责人 / 更新时间口径一致。",
+    "B3 文本层级记录：亮色 text / text-2 / text-3 / disabled 对 #f0f2f5 依次为 14.70 / 6.25 / 5.15 / 3.08，相邻比 2.35 / 1.21 / 1.67（均 ≥1.20）；暗色对 #141414 依次为 14.76 / 8.49 / 7.30 / 5.48，相邻比 1.74 / 1.16 / 1.33。暗色 text-2 与 text-3 的 1.16 为 palette 级已知差异、跨页一致；本页用字号、字重与位置辅助区分，未私改令牌。",
+    "视图切换在同一个 index.html 内切 tabpanel，hash 同步为 #list / #card / #detail（history.replaceState，file:// 不支持时回退 location.hash），不设置 scrollspy；skip-link 指向 #main-content，其 scroll-margin-top 由 js/main.js 按顶栏实际高度写入 --sticky-offset。",
+    "控件边框统一用 --color-border-ctl，容器边框统一用 --color-border-container；生成器给主题触发器默认的容器级边框已用 html body 提高优先级覆盖为控件级，主题菜单补容器级边框，菜单在窄屏右对齐到触发器。",
+    "本页无表单控件、无图表、无 Canvas，因此未注册 themechange 重绘监听；主题切换只改变颜色，不改变宽度、间距、字号、圆角、断点与骨架尺寸。",
+    "窄屏表格在 ≤768 可横向滚动：右缘渐变 + 文字提示同时出现，滚到末尾渐变收起；1440 下表格不溢出，提示隐藏。",
+    "触屏 ≤640 把 tab、加载状态、重新加载与主题菜单项的可点高度保持在 32–36px（Ant 桌面紧凑密度），未做到 44×44；按已知 P3 记录，桌面 32×32 达线。",
+    "生成器给主题触发器在 ≤480 / ≤360 的内联 padding 为 2px / 6px，静态校验 V06 会报 1 条非 4 倍数建议；该段由 scripts/apply_theme.py 生成、未手改，属已知 P3。"
+  ]
+}

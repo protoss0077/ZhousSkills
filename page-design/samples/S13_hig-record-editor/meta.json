@@ -1,0 +1,131 @@
+{
+  "id": "S13",
+  "name": "hig-record-editor",
+  "task": "单条记录编辑器（分栏+实时预览）",
+  "style_source": "Apple HIG",
+  "style_keywords": [
+    "固定 1320px 三栏工作区",
+    "发丝边框 + 分组卡片",
+    "左列表 / 中编辑 / 右实时预览",
+    "预览支持桌面 / 移动两种宽度",
+    "未保存修改状态提示"
+  ],
+  "layout_width_strategy": "fixed",
+  "layout_skeleton": "三栏",
+  "density": "comfortable",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0058c7",
+    "accent_bg": "#e5f0ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5",
+    "scale": [
+      "24px",
+      "18px",
+      "16px",
+      "14px",
+      "13px",
+      "12px",
+      "11px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "16px",
+  "breakpoints": [
+    1320,
+    1440
+  ],
+  "best_for": [
+    "内容 / 商品 / 档案类单条记录的编辑场景",
+    "需要边改边看最终展示效果的后台",
+    "编辑与预览并排、不希望来回跳转的工作流"
+  ],
+  "not_for": [
+    "手机等窄屏设备（fixed 策略会出横向滚动，属预期）",
+    "批量编辑与表格录入",
+    "纯展示的详情页面"
+  ],
+  "interactions": [
+    "实时预览（标题 / 分类 / 客户名称 / 摘要 / 标签 / 要点输入后，右侧预览即时更新，含对外可见状态）",
+    "记录切换（左栏点击其他记录，表单与预览同步载入该记录，当前项 aria-current 高亮）",
+    "预览模式切换（桌面 / 移动两种预览宽度，aria-pressed 同步，移动模式带手机框）",
+    "表单校验（失焦即时校验 + 提交前校验：有错时汇总错误并把焦点移到第一个错误字段，全部通过才弹提示）",
+    "未保存修改提示（输入后状态条显示「有未保存的修改」，重置后恢复「未修改」）",
+    "重置（恢复到当前记录已保存的内容并清除错误）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击左上「返回列表」与面包屑「案例库」",
+      "expected_result": "返回案例列表 / 案例库首页",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「发布」「更多操作」",
+      "expected_result": "发布当前记录 / 打开更多操作菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「通知中心」「账号菜单」",
+      "expected_result": "打开通知面板 / 账号菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击页脚「帮助中心」「关于我们」",
+      "expected_result": "打开帮助文档 / 关于页面",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.83:1",
+    "body_contrast_min": "4.65:1",
+    "large_text_contrast": "16.83:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1d1d1f 在 #ffffff 上 16.83:1；次要 #6e6e73 5.07:1（卡片底 #f5f5f7 上 4.65:1，全页最低）；链接 #0058c7 6.52:1。暗色：正文 #f5f5f7 在 #1c1c1e 上约 15.6:1，次要 #a1a1a6 约 6.6:1，链接 #6cb2ff 约 7.7:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / focus-visible 等交互态；禁用态按 WCAG 1.4.3 不计入。 【M1 品牌色】Apple HIG 亮 accent #0058c7 对白 6.52:1，暗 accent #6cb2ff 对 #141414 8.29:1，品牌填充白字 6.52:1。",
+    "accent_contrast": "6.52:1",
+    "accent_dark_contrast": "8.29:1",
+    "accent_strong_contrast": "6.52:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "本页为 fixed 桌面编辑器（1320px 版心），不做响应式断点；主题入口放在顶栏返回键与面包屑之间，375 下仍在首屏。",
+    "主题入口触发器显示「当前主题：<名称>」，菜单向下展开；主题只改颜色，不改版心、编辑器栅格、字号与预览尺寸。",
+    "HIG 发丝线映射为 1px 实色 --color-border；深色下保留编辑器层级但压暗大面积表面。",
+    "首帧画布兜底常量为 L4-8 必需，单独登记。"
+  ]
+}

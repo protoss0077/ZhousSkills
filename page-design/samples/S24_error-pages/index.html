@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>页面无法访问 · Zhous 客户中心</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#141414' : '#f0f2f5';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<!-- 图标符号库：内联 SVG，同一文档内 use 引用，断网可用 -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-404" viewBox="0 0 48 48">
+    <path d="M14 8h13l7 7v23a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/>
+    <path d="M27 8v7h7"/>
+    <path d="M19 27.5 27 35M27 27.5 19 35"/>
+  </symbol>
+  <symbol id="i-500" viewBox="0 0 48 48">
+    <path d="M24 7 43 41H5z"/>
+    <path d="M24 19.5v10.5"/>
+    <path d="M24 35.5h.01"/>
+  </symbol>
+  <symbol id="i-net-off" viewBox="0 0 48 48">
+    <path d="M7 19.5c9.5-8.5 24.5-8.5 34 0"/>
+    <path d="M13.5 26.5c6-5.5 15-5.5 21 0"/>
+    <path d="M20 33c2.5-2.5 5.5-2.5 8 0"/>
+    <path d="M24 39.5h.01"/>
+    <path d="M8.5 8 39.5 41"/>
+  </symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><path d="M4.6 13.5v-1.3a7.4 7.4 0 0 1 14.8 0v1.3"/><rect x="3" y="13" width="3.8" height="6" rx="1.6"/><rect x="17.2" y="13" width="3.8" height="6" rx="1.6"/><path d="M19.1 19v.8a2 2 0 0 1-2 2H13.4"/></symbol>
+</svg>
+
+<!-- ============ 粘性顶栏：品牌 / 主导航 / 动作区（主题下拉） ============ -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__text">
+        <strong class="brand__name">Zhous</strong>
+        <span class="brand__sub">客户中心</span>
+      </span>
+    </div>
+
+    <nav class="topnav" aria-label="主导航">
+      <button type="button" class="topnav__item" data-pseudo="工作台">工作台</button>
+      <button type="button" class="topnav__item" data-pseudo="订单中心">订单中心</button>
+      <button type="button" class="topnav__item" data-pseudo="客户档案">客户档案</button>
+    </nav>
+
+    <div class="topbar__actions">
+      <button type="button" class="btn btn--ghost btn--sm topbar__help" data-pseudo="帮助中心">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-life"></use></svg>
+        <span class="btn__label">帮助中心</span>
+      </button>
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+    </div>
+  </div>
+</header>
+
+<main class="page" id="main-content">
+
+  <!-- ============ 页面标题 + 故障场景切换（一个编号内三个变体） ============ -->
+  <div class="lead">
+    <h1 class="lead__title">页面无法访问</h1>
+    <p class="lead__desc">链接过期、服务异常或本机断网，都会让地址打不开。下面按三种常见故障给出判断依据与恢复方式。</p>
+  </div>
+
+  <div class="switcher">
+    <p class="switcher__caption" id="switcher-caption">故障场景</p>
+    <div class="vtabs" role="tablist" aria-labelledby="switcher-caption">
+      <button type="button" class="vtabs__tab" role="tab" id="tab-404"
+              aria-selected="true" aria-controls="panel-404" tabindex="0" aria-label="404 页面不存在">
+        <span class="vtabs__code">404</span>
+        <span class="vtabs__label">页面不存在</span>
+      </button>
+      <button type="button" class="vtabs__tab" role="tab" id="tab-500"
+              aria-selected="false" aria-controls="panel-500" tabindex="-1" aria-label="500 服务异常">
+        <span class="vtabs__code">500</span>
+        <span class="vtabs__label">服务异常</span>
+      </button>
+      <button type="button" class="vtabs__tab" role="tab" id="tab-network"
+              aria-selected="false" aria-controls="panel-network" tabindex="-1" aria-label="网络连接失败">
+        <span class="vtabs__code">NET</span>
+        <span class="vtabs__label">网络失败</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ 变体一：404 页面不存在 ============ -->
+  <section class="card error-card err err--notfound" id="panel-404" role="tabpanel" aria-labelledby="tab-404">
+    <span class="err__icon" aria-hidden="true">
+      <svg class="icon icon--xl" focusable="false"><use href="#i-404"></use></svg>
+    </span>
+    <p class="err__code">
+      <span class="err__code-num">404</span>
+      <span class="err__code-label">Not Found</span>
+    </p>
+    <h2 class="err__title">页面不存在</h2>
+    <p class="err__desc">这个地址没有对应的页面。常见原因是收藏的链接已经过期、页面改过名字，或者地址里的客户编号写错了。</p>
+    <dl class="err__facts">
+      <div class="err__fact">
+        <dt class="err__fact-key">请求地址</dt>
+        <dd class="err__fact-val"><code>/customer/C-20481/contracts</code></dd>
+      </div>
+      <div class="err__fact">
+        <dt class="err__fact-key">请求编号</dt>
+        <dd class="err__fact-val">R-7F3A2C</dd>
+      </div>
+      <div class="err__fact">
+        <dt class="err__fact-key">发生时间</dt>
+        <dd class="err__fact-val">2026-11-30 08:41:26</dd>
+      </div>
+    </dl>
+    <div class="err__actions">
+      <button type="button" class="btn btn--primary" data-pseudo="返回工作台">返回工作台</button>
+      <button type="button" class="btn btn--text" data-pseudo="联系支持">联系支持</button>
+    </div>
+  </section>
+
+  <!-- ============ 变体二：500 服务异常 ============ -->
+  <section class="card error-card err err--server" id="panel-500" role="tabpanel" aria-labelledby="tab-500" data-retry-hint="服务仍在恢复中，本次失败已再次上报值班同学。" hidden>
+    <span class="err__icon" aria-hidden="true">
+      <svg class="icon icon--xl" focusable="false"><use href="#i-500"></use></svg>
+    </span>
+    <p class="err__code">
+      <span class="err__code-num">500</span>
+      <span class="err__code-label">Internal Server Error</span>
+    </p>
+    <h2 class="err__title">服务暂时不可用</h2>
+    <p class="err__desc">服务器在处理这次请求时出错了，告警已经收到并开始处理。多数情况下稍后重试就能恢复，重试前建议先返回工作台继续其它操作。</p>
+    <dl class="err__facts">
+      <div class="err__fact">
+        <dt class="err__fact-key">错误编号</dt>
+        <dd class="err__fact-val">ERR-5A19D73</dd>
+      </div>
+      <div class="err__fact">
+        <dt class="err__fact-key">影响范围</dt>
+        <dd class="err__fact-val">订单与结算接口</dd>
+      </div>
+      <div class="err__fact">
+        <dt class="err__fact-key">首次发生</dt>
+        <dd class="err__fact-val">2026-11-30 08:39:12</dd>
+      </div>
+      <div class="err__fact">
+        <dt class="err__fact-key">已尝试</dt>
+        <dd class="err__fact-val"><span data-attempts data-attempts-start="1">1</span> 次</dd>
+      </div>
+    </dl>
+    <div class="err__actions">
+      <form class="err__retry-form" data-retry-panel="panel-500" novalidate>
+        <button type="submit" class="btn btn--primary">
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__label">重试</span>
+        </button>
+      </form>
+      <button type="button" class="btn" data-pseudo="返回工作台">返回工作台</button>
+      <button type="button" class="btn btn--text" data-pseudo="联系支持">联系支持</button>
+    </div>
+    <p class="err__status" role="status" aria-live="polite">首次请求失败，还没有重试过。</p>
+  </section>
+
+  <!-- ============ 变体三：网络连接失败 ============ -->
+  <section class="card error-card err err--network" id="panel-network" role="tabpanel" aria-labelledby="tab-network" data-retry-hint="仍未检测到网络连接，请检查 Wi-Fi、代理或 VPN 设置后重试。" hidden>
+    <span class="err__icon" aria-hidden="true">
+      <svg class="icon icon--xl" focusable="false"><use href="#i-net-off"></use></svg>
+    </span>
+    <p class="err__code">
+      <span class="err__code-num">NET</span>
+      <span class="err__code-label">Connection Lost</span>
+    </p>
+    <h2 class="err__title">网络连接失败</h2>
+    <p class="err__desc">无法连接到 Zhous 客户中心。浏览器的请求没有送达服务器，通常和本机网络、代理或 VPN 设置有关。</p>
+    <dl class="err__facts">
+      <div class="err__fact">
+        <dt class="err__fact-key">请求地址</dt>
+        <dd class="err__fact-val"><code>center.zhous.example/api/v2/orders</code></dd>
+      </div>
+      <div class="err__fact">
+        <dt class="err__fact-key">上次成功连接</dt>
+        <dd class="err__fact-val">2026-11-30 08:32:47</dd>
+      </div>
+      <div class="err__fact">
+        <dt class="err__fact-key">已尝试</dt>
+        <dd class="err__fact-val"><span data-attempts data-attempts-start="3">3</span> 次</dd>
+      </div>
+    </dl>
+    <div class="err__actions">
+      <form class="err__retry-form" data-retry-panel="panel-network" novalidate>
+        <button type="submit" class="btn btn--primary">
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__label">重试</span>
+        </button>
+      </form>
+      <button type="button" class="btn" data-pseudo="返回工作台">返回工作台</button>
+      <button type="button" class="btn btn--text" data-pseudo="联系支持">联系支持</button>
+    </div>
+    <p class="err__status" role="status" aria-live="polite">连接已中断，最近一次尝试在 08:40:05 失败。</p>
+  </section>
+
+  <p class="footnote">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    本页为风格样板，数据为演示用假数据；除变体切换、重试、关闭弹层、主题选择外的操作均只弹出提示。
+  </p>
+
+</main>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">该操作需要路由或后端支持，本样板只做界面演示。</p>
+    <button type="button" class="btn btn--primary" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

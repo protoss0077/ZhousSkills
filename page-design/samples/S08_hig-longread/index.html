@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>数据要素市场化配置改革观察（2026）· Zhous 研究院</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#000000' : '#ffffff';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到正文</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11.2M7.8 11l4.2 4.2 4.2-4.2"/><path d="M4.6 19.4h14.8"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6.4" cy="12" r="2.6"/><circle cx="17.6" cy="6.2" r="2.6"/><circle cx="17.6" cy="17.8" r="2.6"/><path d="m8.7 10.8 6.6-3.3M8.7 13.2l6.6 3.3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4.4 7h15.2M4.4 12h15.2M4.4 17h10.4"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19.2V5.6M6.6 11 12 5.6 17.4 11"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+</svg>
+
+<!-- ============ 顶栏（含阅读进度条） ============ -->
+<header class="topbar">
+  <div class="topbar__left">
+    <a class="brand" href="#" data-pseudo="Zhous 研究院首页" aria-label="Zhous 研究院首页">
+      <span class="brand__logo" aria-hidden="true">研</span>
+      <span class="brand__name">Zhous 研究院</span>
+    </a>
+
+    <nav class="breadcrumb" aria-label="面包屑">
+      <ol>
+        <li><a href="#" data-pseudo="报告库">报告库</a></li>
+        <li><a href="#" data-pseudo="年度观察 2026">年度观察</a></li>
+        <li aria-current="page">数据要素市场化</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="topbar__actions">
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+    <button type="button" class="btn btn--ghost btn--sm" id="btn-toc"
+            aria-expanded="true" aria-controls="toc-panel">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg>
+      目录
+    </button>
+
+    <div class="font-size" role="group" aria-label="正文字号">
+      <button type="button" class="font-btn" data-font-size="small" aria-pressed="false" aria-label="小号字">A−</button>
+      <button type="button" class="font-btn" data-font-size="default" aria-pressed="true" aria-label="默认字号">A</button>
+      <button type="button" class="font-btn" data-font-size="large" aria-pressed="false" aria-label="大号字">A+</button>
+    </div>
+
+    <button type="button" class="btn btn--default btn--sm" data-pseudo="下载 PDF">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+      下载 PDF
+    </button>
+    <button type="button" class="icon-btn" data-pseudo="分享报告" aria-label="分享报告">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-share"></use></svg>
+    </button>
+  </div>
+
+  <div class="topbar__progress" aria-hidden="true">
+    <span class="topbar__progress-fill" id="progress-bar"></span>
+  </div>
+</header>
+
+<!-- ============ 三栏布局（fluid） ============ -->
+<div class="layout" id="layout" data-toc="shown">
+
+  <!-- 左栏：目录 -->
+  <aside class="toc" id="toc-panel" aria-label="文章目录">
+    <p class="toc__title">本文目录</p>
+    <nav class="toc__nav" aria-label="文章目录导航">
+      <a class="toc__link" href="#summary">01 摘要</a>
+      <a class="toc__link" href="#background">02 从「资源」到「要素」</a>
+      <a class="toc__link" href="#registration">03 确权登记的三种路径</a>
+      <a class="toc__link" href="#circulation">04 场内与场外：比例的变化</a>
+      <a class="toc__link" href="#pricing">05 定价机制：从成本法到收益法</a>
+      <a class="toc__link" href="#governance">06 风险与治理</a>
+      <a class="toc__link" href="#conclusion">07 结论与建议</a>
+    </nav>
+    <p class="toc__meta">
+      全文约 <strong id="word-count">—</strong> 字 · 约 <strong id="read-minutes">—</strong> 分钟
+    </p>
+  </aside>
+
+  <!-- 中栏：单栏正文 -->
+  <main class="article" id="main-content" tabindex="-1">
+    <div class="article__head">
+      <p class="eyebrow">年度观察 · 数据要素 · 第 04 期</p>
+      <h1 class="article__title">数据要素市场化配置改革观察（2026）</h1>
+      <p class="article__lede">从确权登记到场内流通：三年进展、结构变化与下一阶段的治理重点。</p>
+      <p class="article__byline">
+        <span>Zhous 研究院 数据政策研究组</span>
+        <span aria-hidden="true">·</span>
+        <span>2026-11-20 发布</span>
+        <span aria-hidden="true">·</span>
+        <span>2026-11-24 更新</span>
+      </p>
+    </div>
+
+    <div class="article__body" data-reading>
+
+      <section class="section" id="summary" aria-labelledby="h-summary">
+        <h2 class="section__title" id="h-summary">01 · 摘要</h2>
+        <p>2023 年以来，数据要素市场化配置改革从制度设计进入落地阶段。本报告基于公开政策文本、交易机构披露信息与对 12 家机构的访谈，梳理确权登记、场内流通与定价机制三条主线在 2023—2026 年间的进展，并给出下一阶段的治理建议。</p>
+
+        <div class="stats" aria-label="关键数据">
+          <div class="stat">
+            <p class="stat__value">47<span class="stat__unit">家</span></p>
+            <p class="stat__label">数据交易机构</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">82<span class="stat__unit">亿元</span></p>
+            <p class="stat__label">2026 年场内交易额</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">2,300<span class="stat__unit">家</span></p>
+            <p class="stat__label">参与交易主体</p>
+          </div>
+        </div>
+
+        <p>与 2023 年相比，交易机构数量由 31 家增至 47 家，参与主体扩大约 2.4 倍；但机构之间的活跃度差异明显，头部五家机构的交易额合计占场内的六成以上。数量扩张之后，如何提升单家机构的实际撮合能力，成为更现实的问题。</p>
+      </section>
+
+      <section class="section" id="background" aria-labelledby="h-background">
+        <h2 class="section__title" id="h-background">02 · 从「资源」到「要素」</h2>
+        <p>数据要素并非新概念。真正的变化在于，数据开始被视为可确权、可定价、可流通、可监管的生产要素，而不再只是业务系统的副产品。2020 年《关于构建更加完善的要素市场化配置体制机制的意见》首次把数据与土地、劳动力、资本、技术并列，此后各地陆续设立数据交易所与数据交易中心。</p>
+        <p>制度供给的速度快于市场成熟的速度。多数机构在成立初期主要承担政策宣示与合规背书功能，真正形成稳定交易规模的只是少数。2024 年之后，随着公共数据授权运营与行业数据空间试点推进，场内的交易标的才逐渐从「挂牌展示」转向「可交付的数据产品」。</p>
+      </section>
+
+      <section class="section" id="registration" aria-labelledby="h-registration">
+        <h2 class="section__title" id="h-registration">03 · 确权登记的三种路径</h2>
+        <p>确权是交易的前提。目前实践中形成了三条并行路径，彼此并不互斥，但登记口径与法律效力存在差异。</p>
+        <ol class="section__list section__list--num">
+          <li><strong>数据资源登记。</strong>由地方登记机构对数据资源的持有权、加工使用权与产品经营权进行登记，侧重「谁持有、谁可用」，是目前覆盖面最广的一类。</li>
+          <li><strong>数据产品登记。</strong>由交易机构在挂牌环节完成合规与质量登记，侧重「能不能卖、卖的是什么」，与具体交易场景绑定更紧。</li>
+          <li><strong>数据知识产权登记。</strong>由知识产权部门在部分省市试点，侧重对经过实质性加工的数据集合给予类知识产权保护，仍在探索阶段。</li>
+        </ol>
+        <p>三条路径的共同问题是缺少统一编码与互认机制。同一份数据资源在不同机构登记后往往得到不同标识，跨区域交易时需要重复提交材料，隐性成本较高。</p>
+      </section>
+
+      <section class="section" id="circulation" aria-labelledby="h-circulation">
+        <h2 class="section__title" id="h-circulation">04 · 场内与场外：比例的变化</h2>
+        <p>场内交易占比是观察改革成效最直观的指标。2023 年这一比例仅为 18%，2026 年升至 41%，三年提升 23 个百分点，年均约 7.7 个百分点。</p>
+
+        <figure class="chart" aria-labelledby="chart-caption">
+          <figcaption class="chart__caption" id="chart-caption">场内交易占比（2023—2026）</figcaption>
+          <ul class="chart__rows" role="img" aria-label="2023 年 18%，2024 年 27%，2025 年 34%，2026 年 41%，呈逐年上升">
+            <li class="chart__row">
+              <span class="chart__year">2023</span>
+              <span class="chart__track"><span class="chart__bar" style="width: 44%"></span></span>
+              <span class="chart__value">18%</span>
+            </li>
+            <li class="chart__row">
+              <span class="chart__year">2024</span>
+              <span class="chart__track"><span class="chart__bar" style="width: 66%"></span></span>
+              <span class="chart__value">27%</span>
+            </li>
+            <li class="chart__row">
+              <span class="chart__year">2025</span>
+              <span class="chart__track"><span class="chart__bar" style="width: 83%"></span></span>
+              <span class="chart__value">34%</span>
+            </li>
+            <li class="chart__row">
+              <span class="chart__year">2026</span>
+              <span class="chart__track"><span class="chart__bar" style="width: 100%"></span></span>
+              <span class="chart__value">41%</span>
+            </li>
+          </ul>
+          <p class="chart__note">数据来源：Zhous 研究院根据公开披露整理；本页为示意数据。</p>
+        </figure>
+
+        <p>但场内与场外并不是替代关系。场外交易满足高频、小额、定制化的需求，短期内难以被完全替代；场内的价值更多体现在合规背书、交付存证与争议解决。2026 年仍有 59% 的交易发生在场外，这一结构在相当长一段时间内不会根本改变。</p>
+      </section>
+
+      <section class="section" id="pricing" aria-labelledby="h-pricing">
+        <h2 class="section__title" id="h-pricing">05 · 定价机制：从成本法到收益法</h2>
+        <p>数据定价长期以成本法为主，即按采集、清洗、标注的投入估算价格。成本法易于操作，却难以反映数据在使用场景中的实际价值，也无法解释同类数据在不同买方手中价格相差数倍的现象。</p>
+        <blockquote class="quote">
+          <p>「定价难的本质不是算不出来，而是缺少可比的交易样本。」</p>
+          <cite>—— 某数据交易所负责人在访谈中表示</cite>
+        </blockquote>
+        <p>随着场内交易样本积累，收益法在 2025 年之后逐步成为主流：先估算数据在产品或决策中的增量收益，再按约定比例分成。与此同时，市场法仍受限于样本稀疏，主要用在同一类数据产品的价格参照上。</p>
+      </section>
+
+      <section class="section" id="governance" aria-labelledby="h-governance">
+        <h2 class="section__title" id="h-governance">06 · 风险与治理</h2>
+        <p>交易规模扩大之后，风险从「不敢交易」转向「交易之后怎么办」。以下四类问题在访谈中被反复提及。</p>
+        <ul class="section__list">
+          <li><strong>权属争议处理机制尚不统一。</strong>登记只解决证明问题，不解决冲突问题；一旦发生权属争议，缺少统一的处理程序与救济路径。</li>
+          <li><strong>跨境流动规则仍在试点。</strong>自贸区负面清单与安全评估并行，企业在不同口岸面临的口径不一致，合规成本偏高。</li>
+          <li><strong>个人信息保护与数据利用的边界仍需细化。</strong>去标识化与匿名化的认定标准不统一，导致部分高价值数据无法入场。</li>
+          <li><strong>平台型企业的数据集中风险。</strong>少数平台同时掌握数据源、加工能力与交易渠道，可能形成新的市场壁垒。</li>
+        </ul>
+      </section>
+
+      <section class="section" id="conclusion" aria-labelledby="h-conclusion">
+        <h2 class="section__title" id="h-conclusion">07 · 结论与建议</h2>
+        <p>改革的下一阶段，重点不在于再建多少交易机构，而在于把登记、定价、流通、监管四个环节连成闭环。基于此，我们提出三项建议。</p>
+        <ol class="section__list section__list--num">
+          <li><strong>统一登记口径。</strong>推动跨区域登记编码互认，减少同一数据资源的重复登记与材料提交。</li>
+          <li><strong>建立分级分类的流通规则。</strong>按数据敏感度与使用场景设定差异化的流通条件，避免「一刀切」。</li>
+          <li><strong>试点收益分配与争议解决机制。</strong>在公共数据授权运营场景中先行先试，形成可复制的分配与救济方案。</li>
+        </ol>
+        <p>数据要素市场的成熟不会一蹴而就。相比数量的扩张，规则的可预期性、交付的可验证性与争议的可救济性，更能决定这一市场能走多远。</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 右栏：阅读辅助 -->
+  <aside class="rail" aria-label="阅读辅助">
+    <div class="rail__card">
+      <p class="rail__label">阅读进度</p>
+      <p class="rail__percent"><strong id="progress-percent">0%</strong></p>
+      <p class="rail__hint">已读 · 剩余约 <span id="remaining-minutes">—</span> 分钟</p>
+    </div>
+
+    <div class="rail__card">
+      <p class="rail__label">文章信息</p>
+      <dl class="rail__dl">
+        <div><dt>发布</dt><dd>2026-11-20</dd></div>
+        <div><dt>更新</dt><dd>2026-11-24</dd></div>
+        <div><dt>来源</dt><dd>Zhous 研究院</dd></div>
+        <div><dt>栏目</dt><dd>年度观察</dd></div>
+      </dl>
+    </div>
+
+    <div class="rail__card">
+      <p class="rail__label">相关文档</p>
+      <ul class="rail__links">
+        <li><button type="button" class="rail__link" data-pseudo="公共数据授权运营观察">公共数据授权运营观察</button></li>
+        <li><button type="button" class="rail__link" data-pseudo="数据资产入表实务">数据资产入表实务</button></li>
+        <li><button type="button" class="rail__link" data-pseudo="跨境数据流动试点评估">跨境数据流动试点评估</button></li>
+      </ul>
+      <button type="button" class="btn btn--text btn--sm" data-pseudo="订阅更新">订阅更新</button>
+    </div>
+  </aside>
+</div>
+
+<p class="footnote">
+  <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+  本页为风格样板，数据为演示用假数据；除目录跳转、字号切换、阅读进度、回到顶部、目录折叠、主题选择、关闭弹层外的操作均只弹出提示。
+</p>
+
+<footer class="site-foot">
+  <span>© 2026 Zhous 研究院</span>
+  <span aria-hidden="true">·</span>
+  <a href="#" data-pseudo="关于我们">关于我们</a>
+  <span aria-hidden="true">·</span>
+  <a href="#" data-pseudo="内容声明">内容声明</a>
+</footer>
+
+<button type="button" class="btn-top" id="btn-top" hidden>
+  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up"></use></svg>
+  回到顶部
+</button>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--primary modal__ok" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>方案与定价 · Zhous 云平台</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#17171a' : '#f7f8fa';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<!-- 图标符号库：内联 SVG，同一文档内 use 引用，断网可用 -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.4 12h13.2"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.6 6.4H5.4v6h4.2v5.2H5.4"/><path d="M18.6 6.4h-4.2v6h4.2v5.2h-4.2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.8 5.8 8.6 12l6.2 6.2"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.2 5.8 15.4 12l-6.2 6.2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.4 13.8 9l5.6 1.8-5.6 1.8L12 18.2l-1.8-5.6L4.6 10.8 10.2 9 12 3.4Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.4" r="3.2"/><path d="M3.4 19.2c0-3.1 2.6-5.2 5.8-5.2s5.8 2.1 5.8 5.2"/><path d="M15.6 5.6a3 3 0 0 1 0 5.7M17.4 14.4c1.9.6 3.2 2.2 3.2 4.4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.4 19 6v6.2c0 4-3 7.2-7 8.4-4-1.2-7-4.4-7-8.4V6l7-2.6Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/></symbol>
+</svg>
+
+<!-- ============ 粘性顶栏：品牌 / 标题 / 动作区 ============ -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__text">
+        <strong class="brand__name">Zhous</strong>
+        <span class="brand__sub">云平台</span>
+      </span>
+    </div>
+
+    <nav class="topnav" aria-label="主导航">
+      <span class="topnav__item is-current" aria-current="page">方案与定价</span>
+      <button type="button" class="topnav__item" data-pseudo="产品功能">产品功能</button>
+      <button type="button" class="topnav__item" data-pseudo="客户案例">客户案例</button>
+      <button type="button" class="topnav__item" data-pseudo="文档中心">文档中心</button>
+    </nav>
+
+    <div class="topbar__actions">
+      <button type="button" class="btn btn--ghost topbar__login" data-pseudo="登录控制台">登录</button>
+      <button type="button" class="btn btn--primary btn--sm" data-pseudo="联系销售">联系销售</button>
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+    </div>
+  </div>
+</header>
+
+<main class="page" id="main-content">
+
+  <!-- ============ Hero + 计费周期 ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow">
+      <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+      定价
+    </p>
+    <h1 class="hero__title" id="hero-title">按团队规模付费，随时升降配</h1>
+    <p class="hero__lede">
+      三档方案覆盖 5 人小组到 200 人部门。价格含平台全部功能，年付按 8 折结算，可开具增值税专用发票。
+    </p>
+
+    <div class="billing" role="group" aria-label="计费周期">
+      <button type="button" class="billing__opt" data-plan-toggle="monthly" aria-pressed="true">月付</button>
+      <button type="button" class="billing__opt" data-plan-toggle="annual" aria-pressed="false">
+        年付
+        <span class="billing__badge">省 20%</span>
+      </button>
+    </div>
+    <p class="billing__hint" id="billing-hint" aria-live="polite">当前按<b>月付</b>结算：每月扣款，可随时取消。</p>
+  </section>
+
+  <!-- ============ 三档方案卡片 ============ -->
+  <section class="plans" aria-labelledby="plans-title">
+    <h2 class="sr-only" id="plans-title">三档方案对比</h2>
+
+    <div class="plans__grid">
+
+      <article class="plan" data-plan="basic" data-monthly="99" aria-labelledby="plan-basic-name">
+        <p class="plan__flag">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg>
+          入门之选
+        </p>
+        <div class="plan__head">
+          <h3 class="plan__name" id="plan-basic-name">基础版</h3>
+          <p class="plan__for">适合 5 人以内的小组先跑通一条数据链路</p>
+        </div>
+        <p class="plan__price">
+          <span class="plan__currency" aria-hidden="true">¥</span><span class="plan__amount" data-price>99</span>
+          <span class="plan__unit" data-price-unit>元/月</span>
+        </p>
+        <p class="plan__note" data-price-note>按月扣款，可随时取消</p>
+        <p class="plan__permonth" data-permonth>每次结算 1 个月</p>
+        <ul class="plan__features">
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>5 个成员席位</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>20 GB 存储空间</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>每月 5,000 次 API 调用</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>标准工单支持（工作日 9:00–18:00）</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>7 天操作日志留存</li>
+        </ul>
+        <button type="button" class="btn btn--primary plan__cta" data-pseudo="开通基础版">开始使用</button>
+      </article>
+
+      <article class="plan plan--featured" data-plan="team" data-monthly="299" aria-labelledby="plan-team-name">
+        <p class="plan__flag">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-spark"></use></svg>
+          推荐 · 最多团队选择
+        </p>
+        <div class="plan__head">
+          <h3 class="plan__name" id="plan-team-name">团队版</h3>
+          <p class="plan__for">适合 5–50 人团队日常协作、报表与权限管理</p>
+        </div>
+        <p class="plan__price">
+          <span class="plan__currency" aria-hidden="true">¥</span><span class="plan__amount" data-price>299</span>
+          <span class="plan__unit" data-price-unit>元/月</span>
+        </p>
+        <p class="plan__note" data-price-note>按月扣款，可随时取消</p>
+        <p class="plan__permonth" data-permonth>每次结算 1 个月</p>
+        <ul class="plan__features">
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>20 个成员席位</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>200 GB 存储空间</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>每月 50,000 次 API 调用</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>角色权限与审批流</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>90 天操作日志留存</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>专属客户成功经理</li>
+        </ul>
+        <button type="button" class="btn btn--inverse plan__cta" data-pseudo="开通团队版">开始使用</button>
+      </article>
+
+      <article class="plan" data-plan="enterprise" data-monthly="899" aria-labelledby="plan-ent-name">
+        <p class="plan__flag">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>
+          合规与私有化
+        </p>
+        <div class="plan__head">
+          <h3 class="plan__name" id="plan-ent-name">企业版</h3>
+          <p class="plan__for">适合 50 人以上、要求私有化与审计合规的部门</p>
+        </div>
+        <p class="plan__price">
+          <span class="plan__currency" aria-hidden="true">¥</span><span class="plan__amount" data-price>899</span>
+          <span class="plan__unit" data-price-unit>元/月</span>
+        </p>
+        <p class="plan__note" data-price-note>按月扣款，可随时取消</p>
+        <p class="plan__permonth" data-permonth>每次结算 1 个月</p>
+        <ul class="plan__features">
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>成员席位不限</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>2 TB 存储空间</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>每月 500,000 次 API 调用</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>私有化 / 专有云部署</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>单点登录与审计导出</li>
+          <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>99.95% 可用性 SLA</li>
+        </ul>
+        <button type="button" class="btn btn--primary plan__cta" data-pseudo="联系企业顾问">联系企业顾问</button>
+      </article>
+
+    </div>
+    <p class="plans__foot">
+      所有方案均含 14 天全功能试用，试用期内不扣款；席位与存储可在控制台随时调整，差价按日折算。
+    </p>
+  </section>
+
+  <!-- ============ 功能对比 ============ -->
+  <section class="compare" aria-labelledby="compare-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-head__title" id="compare-title">功能对比</h2>
+        <p class="section-head__desc">9 项关键能力，逐档对照；勾选「仅看差异」可隐藏三档一致的行。</p>
+      </div>
+      <form class="switch-form" action="#">
+        <label class="switch" for="diff-only">
+          <input class="switch__input" type="checkbox" id="diff-only">
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          <span class="switch__label">仅看差异</span>
+        </label>
+      </form>
+    </div>
+
+    <div class="tablebox">
+      <table class="cmp" id="cmp-table">
+        <caption class="sr-only">基础版、团队版、企业版的功能对比表</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="cmp__feature">功能</th>
+            <th scope="col">基础版</th>
+            <th scope="col" class="cmp__hl">团队版</th>
+            <th scope="col">企业版</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-same="false">
+            <th scope="row" class="cmp__feature">成员席位</th>
+            <td data-label="基础版">5 个</td>
+            <td data-label="团队版" class="cmp__hl">20 个</td>
+            <td data-label="企业版">不限</td>
+          </tr>
+          <tr data-same="false">
+            <th scope="row" class="cmp__feature">存储空间</th>
+            <td data-label="基础版">20 GB</td>
+            <td data-label="团队版" class="cmp__hl">200 GB</td>
+            <td data-label="企业版">2 TB</td>
+          </tr>
+          <tr data-same="false">
+            <th scope="row" class="cmp__feature">每月 API 调用</th>
+            <td data-label="基础版">5,000 次</td>
+            <td data-label="团队版" class="cmp__hl">50,000 次</td>
+            <td data-label="企业版">500,000 次</td>
+          </tr>
+          <tr data-same="true">
+            <th scope="row" class="cmp__feature">可视化看板</th>
+            <td data-label="基础版"><span class="cell-yes"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span class="sr-only">包含</span></span></td>
+            <td data-label="团队版" class="cmp__hl"><span class="cell-yes"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span class="sr-only">包含</span></span></td>
+            <td data-label="企业版"><span class="cell-yes"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span class="sr-only">包含</span></span></td>
+          </tr>
+          <tr data-same="false">
+            <th scope="row" class="cmp__feature">角色权限与审批流</th>
+            <td data-label="基础版"><span class="cell-no"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg><span class="sr-only">不包含</span></span></td>
+            <td data-label="团队版" class="cmp__hl"><span class="cell-yes"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span class="sr-only">包含</span></span></td>
+            <td data-label="企业版"><span class="cell-yes"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span class="sr-only">包含</span></span></td>
+          </tr>
+          <tr data-same="false">
+            <th scope="row" class="cmp__feature">单点登录（SSO）</th>
+            <td data-label="基础版"><span class="cell-no"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg><span class="sr-only">不包含</span></span></td>
+            <td data-label="团队版" class="cmp__hl"><span class="cell-no"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg><span class="sr-only">不包含</span></span></td>
+            <td data-label="企业版"><span class="cell-yes"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span class="sr-only">包含</span></span></td>
+          </tr>
+          <tr data-same="false">
+            <th scope="row" class="cmp__feature">操作日志留存</th>
+            <td data-label="基础版">7 天</td>
+            <td data-label="团队版" class="cmp__hl">90 天</td>
+            <td data-label="企业版">365 天</td>
+          </tr>
+          <tr data-same="false">
+            <th scope="row" class="cmp__feature">私有化部署</th>
+            <td data-label="基础版"><span class="cell-no"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg><span class="sr-only">不包含</span></span></td>
+            <td data-label="团队版" class="cmp__hl"><span class="cell-no"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg><span class="sr-only">不包含</span></span></td>
+            <td data-label="企业版"><span class="cell-yes"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span class="sr-only">包含</span></span></td>
+          </tr>
+          <tr data-same="false">
+            <th scope="row" class="cmp__feature">支持响应</th>
+            <td data-label="基础版">工单</td>
+            <td data-label="团队版" class="cmp__hl">工单 + 专属经理</td>
+            <td data-label="企业版">7×24 值班</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 客户评价轮播 ============ -->
+  <section class="voices" aria-labelledby="voices-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-head__title" id="voices-title">客户评价</h2>
+        <p class="section-head__desc">来自正在使用 Zhous 云平台的团队，按上线时间排序。</p>
+      </div>
+      <button type="button" class="btn btn--text" data-pseudo="查看全部客户案例">查看全部客户案例</button>
+    </div>
+
+    <div class="quote" aria-roledescription="轮播" aria-label="客户评价">
+      <svg class="quote__mark" aria-hidden="true" focusable="false"><use href="#i-quote"></use></svg>
+      <blockquote class="quote__body">
+        <p id="quote-text">把 6 个事业部的周报从 3 天压到 2 小时，团队版的价格几乎可以忽略。</p>
+      </blockquote>
+      <p class="quote__by"><span id="quote-author">陈思远</span> · <span id="quote-role">Zhous 数据平台负责人</span></p>
+      <div class="quote__foot">
+        <p class="quote__index" id="quote-index">1 / 3</p>
+        <div class="quote__nav">
+          <button type="button" class="icon-btn" data-carousel-prev aria-label="上一条评价">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-left"></use></svg>
+          </button>
+          <div class="quote__dots" role="group" aria-label="选择评价">
+            <button type="button" class="quote__dot is-active" data-carousel-dot="0" aria-current="true" aria-label="第 1 条评价"></button>
+            <button type="button" class="quote__dot" data-carousel-dot="1" aria-current="false" aria-label="第 2 条评价"></button>
+            <button type="button" class="quote__dot" data-carousel-dot="2" aria-current="false" aria-label="第 3 条评价"></button>
+          </div>
+          <button type="button" class="icon-btn" data-carousel-next aria-label="下一条评价">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-right"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-head__title" id="faq-title">常见问题</h2>
+        <p class="section-head__desc">计费、发票与部署相关的 5 个高频问题。</p>
+      </div>
+    </div>
+
+    <div class="faq__list">
+      <div class="faq__item">
+        <h3 class="faq__q">
+          <button type="button" class="faq__btn" id="faq-btn-1" aria-expanded="false" aria-controls="faq-a-1">
+            可以随时升级或降级方案吗？
+            <svg class="icon icon--sm faq__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-1" hidden>
+          <p>可以。升级即时生效，差价按剩余天数折算；降级在下一个计费周期生效，已付年费按剩余月份折算为余额，用于抵扣后续账单。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__q">
+          <button type="button" class="faq__btn" id="faq-btn-2" aria-expanded="false" aria-controls="faq-a-2">
+            年付的 8 折是怎么算出来的？
+            <svg class="icon icon--sm faq__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-2" hidden>
+          <p>年付金额 = 月付价格 × 12 × 0.8，结果四舍五入到元。以团队版为例：299 × 12 × 0.8 = 2,870 元/年，比逐月支付省 718 元。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__q">
+          <button type="button" class="faq__btn" id="faq-btn-3" aria-expanded="false" aria-controls="faq-a-3">
+            可以开具增值税专用发票吗？
+            <svg class="icon icon--sm faq__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-3" hidden>
+          <p>支持增值税普通发票与专用发票。在控制台「费用中心」提交开票信息，财务在 3 个工作日内开具并寄出，电子发票同步发送到企业邮箱。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__q">
+          <button type="button" class="faq__btn" id="faq-btn-4" aria-expanded="false" aria-controls="faq-a-4">
+            14 天试用到期后数据会保留吗？
+            <svg class="icon icon--sm faq__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-4" hidden>
+          <p>试用到期后数据保留 30 天，期间补差价即可转为正式版；超过 30 天未处理的工作区转为只读归档，可申请一次性导出。</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <h3 class="faq__q">
+          <button type="button" class="faq__btn" id="faq-btn-5" aria-expanded="false" aria-controls="faq-a-5">
+            私有化部署需要额外费用吗？
+            <svg class="icon icon--sm faq__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-a-5" hidden>
+          <p>企业版包含一套标准私有化部署实施（3 个环境以内）。定制化集成、专有硬件适配与驻场支持按人天另行报价，由企业顾问出具方案。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="footnote">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    本页为风格样板，数据为演示用假数据；除定价周期切换、仅看差异、客户评价轮播、FAQ 展开收起、关闭弹层、主题选择外的操作均只弹出提示。
+  </p>
+
+</main>
+
+<!-- ============ 伪交互提示层 ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <svg class="modal__icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--primary" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

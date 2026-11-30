@@ -1,0 +1,170 @@
+/* ==========================================================================
+   样板库汇总页 · 令牌
+   单浅色（light only）：无 data-theme、无暗色套、无主题切换脚本。
+   颜色唯一事实来源；css/main.css 只允许引用 var()，不写字面色值。
+   §20 基准：accent #0958d9 / bg #f0f2f5 / surface #fff /
+   border-container #e5e5e5 / border-ctl #8c8c8c /
+   text #1f1f1f · #595959 · #5f6673
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 表面阶梯 §20.2 ---------- */
+  --color-bg: #f0f2f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #fafafa;
+  --color-surface-3: #f5f5f5;
+
+  /* ---------- 文本层级 §20.3 ---------- */
+  --color-text: #1f1f1f;
+  --color-text-2: #595959;
+  --color-text-3: #5f6673;
+  --color-text-disabled: #8a8a8a;
+
+  /* ---------- 边框四级 §20.4 ---------- */
+  --color-border: #e5e5e5;
+  --color-border-light: #f0f0f0;
+  --color-divider: #f0f0f0;
+  --color-border-container: #e5e5e5;
+  --color-border-ctl: #8c8c8c;
+  --color-border-ctl-hover: #7a7a7a;
+  --color-border-strong: #949494;
+
+  /* ---------- 强调色 §20.6 ---------- */
+  --color-accent: #0958d9;
+  --color-accent-strong: #0958d9;
+  --color-accent-hover: #0847b3;
+  --color-accent-active: #063a96;
+  --color-accent-strong-hover: #0847b3;
+  --color-accent-strong-active: #063a96;
+  --color-accent-bg: #e8f1ff;
+  --color-accent-bg-2: #dbe9ff;
+  --color-on-accent: #ffffff;
+
+  /* ---------- 禁用 / 遮罩 ---------- */
+  --color-disabled-bg: #f5f5f5;
+  --color-disabled-border: #e5e5e5;
+  --color-overlay: rgba(0, 0, 0, 0.45);
+  --color-scroll-fade: rgba(31, 31, 31, 0.12);
+  --color-transparent: transparent;
+
+  /* ---------- 侧栏（保留基准令牌，本页侧栏为浅色） ---------- */
+  --color-sider: #ffffff;
+  --color-sider-deep: #f0f2f5;
+  --color-sider-text: #595959;
+  --color-sider-muted: #5f6673;
+  --color-sider-hover: #f5f5f5;
+  --color-sider-focus: #0958d9;
+
+  /* ---------- 状态色三件套 §20.6 ---------- */
+  --color-success: #0d6b3f;
+  --color-success-bg: #e6f7ee;
+  --color-success-line: #b6e6cb;
+  --color-warn: #8a4b00;
+  --color-warn-bg: #fff7e6;
+  --color-warn-line: #ffd591;
+  --color-danger: #b3362b;
+  --color-danger-strong: #b3362b;
+  --color-danger-bg: #fdecea;
+  --color-danger-line: #f5c2be;
+  --color-info: #0958d9;
+  --color-info-bg: #e8f1ff;
+  --color-info-line: #bcd7ff;
+
+  /* ---------- 头像 / 空态 / 骨架 ---------- */
+  --color-avatar-a: #0958d9;
+  --color-avatar-b: #1d7a5f;
+  --color-avatar-c: #9a5b00;
+  --color-avatar-d: #6b3fa0;
+  --color-avatar-e: #b3362b;
+  --color-empty-art: #c3c9d2;
+  --color-skeleton-a: #f2f2f2;
+  --color-skeleton-b: #e7e7e7;
+
+  /* ---------- 阴影 / 焦点 / 图表 ---------- */
+  --color-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --color-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --color-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --color-focus: #0958d9;
+  --color-state-primary: rgba(9, 88, 217, 0.08);
+  --color-state-primary-2: rgba(9, 88, 217, 0.12);
+  --color-chart-grid: #e5e5e5;
+
+  /* ======================================================================
+     兼容别名：组件 CSS 只引用这一层
+     ====================================================================== */
+  --primary: var(--color-accent-strong);
+  --primary-hover: var(--color-accent-strong-hover);
+  --primary-active: var(--color-accent-strong-active);
+  --primary-bg: var(--color-accent-bg);
+  --primary-line: var(--color-accent-bg-2);
+  --primary-text: var(--color-accent);
+  --primary-text-hover: var(--color-accent-hover);
+  --primary-text-active: var(--color-accent-active);
+  --on-accent: var(--color-on-accent);
+
+  --text: var(--color-text);
+  --text-2: var(--color-text-2);
+  --text-3: var(--color-text-3);
+  --text-disabled: var(--color-text-disabled);
+
+  --bg: var(--color-surface);
+  --page-bg: var(--color-bg);
+  --surface: var(--color-surface-2);
+  --surface-3: var(--color-surface-3);
+
+  --border: var(--color-border);
+  --border-light: var(--color-border-light);
+  --divider: var(--color-divider);
+  --border-container: var(--color-border-container);
+  --border-2: var(--color-border-strong);
+  --border-ctl: var(--color-border-ctl);
+  --border-ctl-hover: var(--color-border-ctl-hover);
+
+  --success: var(--color-success);
+  --success-bg: var(--color-success-bg);
+  --success-line: var(--color-success-line);
+  --warning: var(--color-warn);
+  --warning-bg: var(--color-warn-bg);
+  --warning-line: var(--color-warn-line);
+  --danger: var(--color-danger);
+  --danger-bg: var(--color-danger-bg);
+  --danger-line: var(--color-danger-line);
+  --info: var(--color-info);
+  --info-bg: var(--color-info-bg);
+  --info-line: var(--color-info-line);
+
+  --disabled-bg: var(--color-disabled-bg);
+  --disabled-border: var(--color-disabled-border);
+  --disabled-text: var(--color-text-disabled);
+
+  --empty-art: var(--color-empty-art);
+  --skeleton-a: var(--color-skeleton-a);
+  --skeleton-b: var(--color-skeleton-b);
+  --overlay: var(--color-overlay);
+  --scroll-fade: var(--color-scroll-fade);
+  --transparent: var(--color-transparent);
+
+  --shadow-card: var(--color-shadow-card);
+  --shadow-hover: var(--color-shadow-hover);
+  --shadow-pop: var(--color-shadow-pop);
+  --elev-1: var(--color-shadow-card);
+  --elev-2: var(--color-shadow-hover);
+  --elev-3: var(--color-shadow-pop);
+
+  --focus: var(--color-focus);
+  --state-primary: var(--color-state-primary);
+  --state-primary-2: var(--color-state-primary-2);
+  --chart-grid: var(--color-chart-grid);
+
+  /* 本页布局令牌 */
+  --header-h: 56px;
+  --sider-w: 232px;
+  --radius: 4px;
+  --radius-sm: 2px;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}

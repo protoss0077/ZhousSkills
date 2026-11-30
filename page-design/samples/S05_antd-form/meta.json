@@ -1,0 +1,153 @@
+{
+  "id": "S05",
+  "name": "antd-form",
+  "task": "数据录入/表单（分组+校验）",
+  "style_source": "Ant Design",
+  "style_keywords": [
+    "蓝主色 #0958d9",
+    "标签在上、错误贴字段",
+    "边框清晰",
+    "紧凑 8px 栅格",
+    "必填星号与进度条提示"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "单栏（窄版心）",
+  "density": "compact",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#0958d9",
+    "accent_bg": "#e8f1ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5714",
+    "scale": [
+      "24px",
+      "20px",
+      "16px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 8,
+  "radius": "6px",
+  "breakpoints": [
+    640,
+    768,
+    1024,
+    1440
+  ],
+  "best_for": [
+    "客户、合同、工单等需要分组的申请表单",
+    "字段多、必须即时校验并精准定位错误的录入场景",
+    "需要边填边看进度 / 费用预览的流程型表单"
+  ],
+  "not_for": [
+    "纯浏览的详情页或列表页",
+    "字段少到一屏放得下的简单弹窗",
+    "移动端优先的极端窄屏高频录入"
+  ],
+  "interactions": [
+    "失焦即时校验（必填 / 格式 / 数值范围），错误提示显示在字段下方",
+    "输入时自动重新校验，修正后错误即时消失",
+    "填写进度自动更新（必填项通过 x / 14）",
+    "合同金额与折扣变化时，预估首年费用实时计算",
+    "备注实时字数统计（0 / 200）",
+    "点「提交」做提交前校验：有错时顶部汇总错误并把焦点移到错误汇总容器，全部通过才弹提示",
+    "展开高级设置 / 收起（折扣、发票抬头、内部备注）",
+    "分组锚点跳转，滚动时锚点高亮（scrollspy）",
+    "点「重置表单」清空全部输入并清除错误",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）",
+    "合同金额与折扣实时计算（按折扣率联动，显示应付金额）",
+    "备注字数统计（0 / 200）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击面包屑「客户列表」「服务申请」",
+      "expected_result": "返回客户列表 / 服务申请列表",
+      "note": "样板只有一个页面，弹提示"
+    },
+    {
+      "trigger": "点击左上「返回工作台」",
+      "expected_result": "回到客户中心工作台",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「帮助中心」「通知中心」「账号菜单」",
+      "expected_result": "打开帮助文档 / 通知面板 / 账号菜单",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「上传附件」",
+      "expected_result": "选择本地文件并上传，回显附件列表",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「下载模板」",
+      "expected_result": "下载授权书模板文件",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「保存草稿」",
+      "expected_result": "暂存当前填写内容，稍后继续",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「取消」",
+      "expected_result": "放弃填写并返回上一页",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.48:1",
+    "body_contrast_min": "4.83:1",
+    "large_text_contrast": "16.48:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1f1f1f 在 #ffffff 上 16.48:1，正文级最低约 4.8:1（弱提示 #666a72）；错误文案 #b3362b 在 #fff2f0 上 ≥6:1。暗色：正文 #e6e6e6 在 #1f1f1f 上约 13.2:1，错误文案 #ff7875 约 5.5:1，链接 #69b1ff 约 6.9:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / 错误 / focus-visible 等交互态；禁用态按 WCAG 1.4.3 不活动组件不计入。 【M1 品牌色】Ant Design 亮 accent #0958d9 对白 6.16:1，暗 accent #69b1ff 对 #141414 8.19:1，品牌填充白字 6.16:1。",
+    "accent_contrast": "6.16:1",
+    "accent_dark_contrast": "8.19:1",
+    "accent_strong_contrast": "6.16:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "本页为 Ant Design 表单页，无侧栏；主题入口放在顶栏动作区，375 下隐藏「当前主题：」前缀只保留主题名。",
+    "主题入口位于顶栏，触发器显示「当前主题：<名称>」，菜单向下展开；宽度策略仍为 responsive，主题只改颜色不改布局。",
+    "表单错误态（边框/汇总条）使用令牌 --danger-*，深色下同样 ≥4.5:1；禁用态按 WCAG 1.4.3 不计入正文对比度。",
+    "Ant 默认 1px 细边框对白底低于 3:1：控件在焦点/错误态另有 2px 主色/危险色描边与 aria-invalid，登记为 WCAG 1.4.11 已知豁免。",
+    "首帧画布兜底色由内联脚本写入（#141414 / #f0f2f5 常量，与 --color-bg 两主题一致），属 L4-8 必需、非组件配色。"
+  ]
+}

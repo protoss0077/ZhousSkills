@@ -1,0 +1,140 @@
+{
+  "id": "S17",
+  "name": "arco-search",
+  "task": "搜索结果页（筛选+结果+空状态）",
+  "style_source": "Arco Design",
+  "style_keywords": [
+    "低饱和蓝主色、边框极淡",
+    "左侧筛选 + 右侧单列结果列表的双栏骨架",
+    "结果条目「分类 / 状态 / 编号」三段标签",
+    "空状态独立插画卡，分页与列表同时隐藏",
+    "关键词命中片段用浅色底标记"
+  ],
+  "layout_width_strategy": "responsive",
+  "layout_skeleton": "双栏 + 列表",
+  "density": "standard",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#165dff",
+    "accent_bg": "#e8f3ff",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.6",
+    "scale": [
+      "28px",
+      "24px",
+      "18px",
+      "17px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "4–12px",
+  "breakpoints": [
+    1024,
+    900,
+    640,
+    400
+  ],
+  "best_for": [
+    "站内检索 / 公开信息检索结果页，需要分类、时间、状态多维筛选",
+    "需要真实可达的空状态与「清除全部条件」恢复路径的检索场景",
+    "条目型结果（标题 + 摘要 + 来源 + 时间 + 编号）的列表展示"
+  ],
+  "not_for": [
+    "需要结果排序、相关性打分与向量检索的复杂搜索产品",
+    "以图片或卡片流为主的内容检索",
+    "需要保存检索式与结果集导出的分析场景"
+  ],
+  "interactions": [
+    "关键词搜索（输入 240ms 防抖 + 回车 / 按钮提交，清空关键词恢复全部结果，命中片段高亮）",
+    "分类筛选（政策文件 / 办事指南 / 数据目录 / 新闻动态，多选，分类条数由数据实时统计）",
+    "时间筛选（近 7 天 / 近 30 天 / 近一年，按 2026-11-30 基准日计算）",
+    "状态筛选（现行有效 / 已废止 / 征求意见）",
+    "清除筛选（一次重置关键词与全部分类、时间、状态条件，回到第 1 页）",
+    "折叠筛选（桌面可收起，≤900 默认收起，aria-expanded 与 aria-controls 同步）",
+    "分页翻页（每页 6 条，上一页 / 下一页 / 页码，aria-current 同步）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击顶栏「政策库」「数据集市」「帮助中心」",
+      "expected_result": "进入政策库 / 数据集市 / 帮助中心",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击顶栏「登录」「高级检索」",
+      "expected_result": "进入登录页 / 展开高级检索条件面板",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击结果标题「打开检索结果」",
+      "expected_result": "打开政策 / 指南 / 数据集的详情页",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击结果区「订阅此检索」",
+      "expected_result": "把当前检索条件保存为订阅并推送更新",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "15.18:1",
+    "body_contrast_min": "4.62:1",
+    "large_text_contrast": "5.19:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1d2129 在 #f7f8fa 上 15.18:1；次要正文 #4e5969 6.68:1，弱化元信息 #666a72 5.42:1；主色文字 #165dff 5.19:1，分类标签 #165dff 在 #e8f3ff 上 4.62:1。暗色：正文 #e5e6eb 在 #17171a 上 14.35:1，主色文字 #6aa1ff 在 #1a2c4d 上 5.40:1，反白文字在 #165dff 上 5.19:1。两套主题均按渲染后逐元素实测，覆盖 hover / aria-current / focus-visible；禁用态控件（首页的上一页按钮）按 WCAG 1.4.3 属非活动组件，不计入正文对比度要求。 【M1 品牌色】Arco Design 亮 accent #165dff 对白 5.19:1，暗 accent #4096ff 对 #141414 6.16:1，品牌填充白字 5.19:1。",
+    "accent_contrast": "5.19:1",
+    "accent_dark_contrast": "6.16:1",
+    "accent_strong_contrast": "5.19:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；顶栏动作区主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "主题入口位于顶栏右侧动作区（末位），触发器显示「当前主题：<名称>」，菜单向下展开并按视口夹取；≤640 隐藏前缀、≤480 隐藏箭头，不改变版心。",
+    "首帧画布兜底常量（#17171a / #f7f8fa）由 scripts/apply_theme.py 注入 head，属于 L4-8 防白闪必需，单独登记。",
+    "筛选栏在 ≤900 默认折叠（按钮 aria-expanded=false，面板 hidden），桌面默认展开；折叠只改面板可见性，不改变结果数与分页状态。",
+    "分类条数为内置 18 条数据的总量统计，不随其他筛选联动，避免出现「计数与结果不一致」；结果计数与分页页码由同一份筛选结果计算。",
+    "空状态保留 0 计数的结果头，隐藏订阅、分页与结果列表，只展示空状态卡（含「清除全部条件」按钮）。",
+    "交互控件边框统一取 --color-text-3（对 surface：亮 5.43:1 / 暗 6.44:1）；覆盖搜索框、状态下拉、分页按钮、默认按钮 hover 与主题触发器。",
+    "主题令牌与 S01 一致：light / dark 各 53 个 --color-* 令牌、差集 0；兼容别名比 S01 的 UNIVERSAL_ALIASES 多 9 个（风格补充），本页未引用这些多余别名；css/theme.css 与 js/theme.js 由 scripts/apply_theme.py 生成，未手改。",
+    "本页无必填表单字段，筛选控件不使用校验；.is-error 样式为跨样板统一预留。"
+  ]
+}

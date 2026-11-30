@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-theme-choice="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>材料上传 · 企业投资项目备案 · Zhous 政务服务</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#12161c' : '#ffffff';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到审批表单</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.6-3.2 7.7-8 9-4.8-1.3-8-4.4-8-9V6l8-3Z"/><path d="m8.6 12 2.2 2.2 4.6-4.6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21 20H3L12 3.8Z"/><path d="M12 9.6v4.6"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 3.8h3l1.4 4-2 1.4a12 12 0 0 0 6.2 6.2l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 6a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.8v11.2"/><path d="m7.2 11.2 4.8 4.8 4.8-4.8"/><path d="M4.8 19.2h14.4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V4.8h10V8"/><rect x="4.8" y="8" width="14.4" height="7.2" rx="1.6"/><path d="M7 15.2v4h10v-4"/><path d="M16.4 11h.01"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.2 12H4.8"/><path d="M10.4 6.4 4.8 12l5.6 5.6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.8 12h14.4"/><path d="m13.6 6.4 5.6 5.6-5.6 5.6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#" data-pseudo="政务服务首页" aria-label="Zhous 政务服务首页">
+      <span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+      <span class="brand__text">Zhous <strong>政务服务</strong></span>
+    </a>
+    <p class="topbar__title">企业投资项目备案</p>
+    <div class="topbar__actions">
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+      <span class="receipt-chip">受理编号 ZS-2026-11-0387</span>
+      <button type="button" class="btn btn--ghost btn--print" data-pseudo="打印受理单" aria-label="打印受理单">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-print"></use></svg>
+        <span class="btn__text">打印受理单</span>
+      </button>
+      <button type="button" class="icon-btn" data-pseudo="帮助" aria-label="帮助">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-help"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <main class="approval" id="main-content">
+    <aside class="rail" aria-labelledby="case-title">
+      <p class="eyebrow">Zhous 政务服务 · 企业投资备案</p>
+      <h1 id="case-title">企业投资项目备案</h1>
+      <div class="case-receipt">
+        <p class="case-receipt__label">受理编号</p>
+        <p class="case-receipt__value">ZS-2026-11-0387</p>
+      </div>
+
+      <ol class="flow" aria-label="审批流程">
+        <li class="flow__step is-done" data-step="1">
+          <span class="flow__mark" aria-hidden="true">✓</span>
+          <div class="flow__body">
+            <p class="flow__title">申请信息</p>
+            <p class="flow__status">已完成</p>
+            <p class="flow__meta">2026-11-30 09:12</p>
+          </div>
+        </li>
+        <li class="flow__step is-current" data-step="2" aria-current="step">
+          <span class="flow__mark" aria-hidden="true">2</span>
+          <div class="flow__body">
+            <p class="flow__title">材料上传</p>
+            <p class="flow__status">进行中</p>
+            <p class="flow__meta">已上传 4 / 4 份</p>
+          </div>
+        </li>
+        <li class="flow__step" data-step="3">
+          <span class="flow__mark" aria-hidden="true">3</span>
+          <div class="flow__body">
+            <p class="flow__title">审批确认</p>
+            <p class="flow__status">未开始</p>
+            <p class="flow__meta">核对信息并提交</p>
+          </div>
+        </li>
+        <li class="flow__step" data-step="4">
+          <span class="flow__mark" aria-hidden="true">4</span>
+          <div class="flow__body">
+            <p class="flow__title">完成</p>
+            <p class="flow__status">未开始</p>
+            <p class="flow__meta">出具备案回执</p>
+          </div>
+        </li>
+      </ol>
+
+      <dl class="case-meta">
+        <div><dt>经办人</dt><dd>周牧之 <span>工号 A-1042</span></dd></div>
+        <div><dt>承诺时限</dt><dd>5 个工作日 <span>2026-12-07 前</span></dd></div>
+        <div><dt>法定时限</dt><dd>20 个工作日</dd></div>
+        <div><dt>当前环节</dt><dd id="rail-step">材料上传</dd></div>
+      </dl>
+
+      <p class="rail__hotline">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg>
+        咨询 12345 · 工作日 9:00–17:00
+      </p>
+      <button type="button" class="btn btn--rail" data-pseudo="查看办理指南">
+        查看办理指南
+      </button>
+    </aside>
+
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="workspace__head">
+        <div class="workspace__head-main">
+          <p class="eyebrow" id="step-indicator">第 2 步 / 共 4 步</p>
+          <h2 id="workspace-title">材料上传</h2>
+          <p class="workspace__desc" id="workspace-desc">请核对材料清单与文件状态，确认后继续。</p>
+        </div>
+        <div class="workspace__meta">
+          <span class="tag tag--accent" id="step-chip">材料上传中</span>
+          <span class="receipt-inline">受理编号 ZS-2026-11-0387</span>
+        </div>
+      </div>
+
+      <form class="approval-form" id="approval-form" novalidate>
+        <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+          <p class="error-summary__title">
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+            有 <strong id="error-count">0</strong> 处需要修改，请处理后再继续
+          </p>
+          <ul class="error-summary__list" id="error-list"></ul>
+        </div>
+
+        <section class="step-panel" id="step-1" aria-labelledby="step-1-title" hidden>
+          <div class="step-panel__head">
+            <h2 id="step-1-title">申请信息</h2>
+            <p>以下信息来自统一身份认证与在线填表，可返回修改。</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field" data-field="apply-item">
+              <label class="field__label" for="apply-item">申请事项
+                <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span>
+              </label>
+              <span class="select-wrap">
+                <select class="input select" id="apply-item" name="item" required data-demo-value="企业投资项目备案"
+                        aria-describedby="hint-apply-item err-apply-item">
+                  <option value="">请选择申请事项</option>
+                  <option value="企业投资项目备案" selected>企业投资项目备案</option>
+                  <option value="企业技术改造备案">企业技术改造备案</option>
+                  <option value="外商投资项目备案">外商投资项目备案</option>
+                </select>
+              </span>
+              <p class="field__hint" id="hint-apply-item">备案类事项，不含核准</p>
+              <p class="field__error" id="err-apply-item" hidden></p>
+            </div>
+
+            <div class="field" data-field="applicant">
+              <label class="field__label" for="applicant">申请人
+                <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span>
+              </label>
+              <input class="input" id="applicant" name="applicant" type="text" required
+                     value="陈思远" data-demo-value="陈思远" placeholder="请输入申请人姓名"
+                     aria-describedby="hint-applicant err-applicant">
+              <p class="field__hint" id="hint-applicant">须与证件姓名一致</p>
+              <p class="field__error" id="err-applicant" hidden></p>
+            </div>
+
+            <div class="field" data-field="apply-phone">
+              <label class="field__label" for="apply-phone">联系电话
+                <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span>
+              </label>
+              <input class="input" id="apply-phone" name="phone" type="tel" inputmode="numeric" maxlength="11" required
+                     value="13800138000" data-demo-value="13800138000" placeholder="11 位手机号"
+                     aria-describedby="hint-apply-phone err-apply-phone">
+              <p class="field__hint" id="hint-apply-phone">审批节点变化时会短信通知</p>
+              <p class="field__error" id="err-apply-phone" hidden></p>
+            </div>
+
+            <div class="field" data-field="apply-id">
+              <label class="field__label" for="apply-id">证件号码
+                <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span>
+              </label>
+              <input class="input" id="apply-id" name="idcard" type="text" required
+                     value="310101199003074217" data-demo-value="310101199003074217" placeholder="18 位身份证号"
+                     aria-describedby="hint-apply-id err-apply-id">
+              <p class="field__hint" id="hint-apply-id">仅用于身份核验，页面不展示完整号码</p>
+              <p class="field__error" id="err-apply-id" hidden></p>
+            </div>
+
+            <div class="field field--full" data-field="apply-address">
+              <label class="field__label" for="apply-address">通讯地址
+                <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span>
+              </label>
+              <input class="input" id="apply-address" name="address" type="text" required
+                     value="上海市浦东新区张江路 88 号 6 楼"
+                     data-demo-value="上海市浦东新区张江路 88 号 6 楼"
+                     placeholder="省 / 市 / 区 / 详细地址"
+                     aria-describedby="hint-apply-address err-apply-address">
+              <p class="field__hint" id="hint-apply-address">用于线下核查与回执寄送</p>
+              <p class="field__error" id="err-apply-address" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="step-panel" id="step-2" aria-labelledby="step-2-title">
+          <div class="step-panel__head">
+            <h2 id="step-2-title">材料上传</h2>
+            <p>材料清单共 4 项，已上传 4 / 4 份，合计 4.10 MB；其中 2 份已核验。</p>
+          </div>
+
+          <div class="materials">
+            <div class="materials__head">
+              <p class="materials__count"><strong>4 / 4</strong> 份已上传 · 合计 4.10 MB</p>
+              <button type="button" class="btn btn--ghost btn--sm" data-pseudo="下载模板">
+                <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>
+                下载模板
+              </button>
+            </div>
+
+            <ul class="material-list">
+              <li class="material">
+                <span class="material__type" aria-hidden="true">PDF</span>
+                <div class="material__body">
+                  <p class="material__name">申请表（原件扫描）</p>
+                  <p class="material__meta">PDF · 1.20 MB · 上传于 2026-11-30 09:18</p>
+                </div>
+                <span class="tag tag--success">已核验</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-pseudo="上传材料" aria-label="替换申请表">替换</button>
+              </li>
+              <li class="material">
+                <span class="material__type" aria-hidden="true">PDF</span>
+                <div class="material__body">
+                  <p class="material__name">营业执照（副本）</p>
+                  <p class="material__meta">PDF · 0.86 MB · 上传于 2026-11-30 09:24</p>
+                </div>
+                <span class="tag tag--success">已核验</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-pseudo="上传材料" aria-label="替换营业执照">替换</button>
+              </li>
+              <li class="material">
+                <span class="material__type" aria-hidden="true">JPG</span>
+                <div class="material__body">
+                  <p class="material__name">法定代表人身份证明</p>
+                  <p class="material__meta">JPG · 1.40 MB · 上传于 2026-11-30 09:31</p>
+                </div>
+                <span class="tag tag--accent">已上传</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-pseudo="上传材料" aria-label="替换法定代表人身份证明">替换</button>
+              </li>
+              <li class="material">
+                <span class="material__type" aria-hidden="true">PDF</span>
+                <div class="material__body">
+                  <p class="material__name">授权委托书</p>
+                  <p class="material__meta">PDF · 0.64 MB · 上传于 2026-11-30 09:37</p>
+                </div>
+                <span class="tag tag--accent">已上传</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-pseudo="上传材料" aria-label="替换授权委托书">替换</button>
+              </li>
+            </ul>
+
+            <p class="materials__foot">已核验 2 份，其余 2 份将在审批确认环节复核；材料合计 4.10 MB。</p>
+          </div>
+
+          <div class="field field--choice" data-field="materials-confirm">
+            <label class="choice choice--block" for="materials-confirm">
+              <input type="checkbox" id="materials-confirm" name="materialsConfirm" required data-demo-checked="true"
+                     aria-describedby="err-materials-confirm">
+              <span>我承诺所提交材料真实、完整、有效，并愿意承担相应责任。
+                <span class="req" aria-hidden="true">*</span><span class="sr-only">（必选）</span>
+              </span>
+            </label>
+            <p class="field__error" id="err-materials-confirm" hidden></p>
+          </div>
+        </section>
+
+        <section class="step-panel" id="step-3" aria-labelledby="step-3-title" hidden>
+          <div class="step-panel__head">
+            <h2 id="step-3-title">审批确认</h2>
+            <p>请核对受理信息、经办人与承诺时限；返回上一步修改后，汇总会自动同步。</p>
+          </div>
+
+          <dl class="confirm-list">
+            <div><dt>受理编号</dt><dd>ZS-2026-11-0387</dd></div>
+            <div><dt>申请事项</dt><dd data-confirm="apply-item">—</dd></div>
+            <div><dt>申请人</dt><dd data-confirm="applicant">—</dd></div>
+            <div><dt>联系电话</dt><dd data-confirm="apply-phone">—</dd></div>
+            <div><dt>经办人</dt><dd>周牧之（工号 A-1042）</dd></div>
+            <div><dt>承诺时限</dt><dd>5 个工作日（2026-12-07 前）</dd></div>
+            <div><dt>材料清单</dt><dd>4 份，合计 4.10 MB，已核验 2 份</dd></div>
+          </dl>
+
+          <div class="field field--choice" data-field="confirm-submit">
+            <label class="choice choice--block" for="confirm-submit">
+              <input type="checkbox" id="confirm-submit" name="confirm" required data-demo-checked="true"
+                     aria-describedby="err-confirm-submit">
+              <span>我已核对以上信息与材料，确认提交审批。
+                <span class="req" aria-hidden="true">*</span><span class="sr-only">（必选）</span>
+              </span>
+            </label>
+            <p class="field__error" id="err-confirm-submit" hidden></p>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn btn--primary" id="btn-submit">提交审批</button>
+            <p class="submit-row__note">提交后由经办人复核；本样板不执行真实提交，不会出具回执。</p>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <a class="btn btn--ghost" href="#" id="btn-prev" aria-label="上一步">
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg>
+            上一步
+          </a>
+          <a class="btn btn--primary" href="#" id="btn-next" aria-label="下一步：审批确认">
+            下一步
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        <p class="form-note">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+          第 4 步「完成」在真实提交被受理后才会进入；本样板不执行真实提交，不会产生新的受理编号。
+        </p>
+      </form>
+    </section>
+  </main>
+</div>
+
+<p class="footnote">
+  <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+  本页为风格样板，数据为演示用假数据；除上一步/下一步切换、申请信息字段校验、材料真实性承诺勾选、提交确认、确认页汇总同步、关闭弹层、主题切换外的操作均只弹出提示。
+</p>
+
+<footer class="site-foot">
+  <p>© 2026 Zhous 政务服务</p>
+  <p class="site-foot__links">
+    <span>受理编号 ZS-2026-11-0387</span>
+    <span aria-hidden="true">·</span>
+    <button type="button" class="link-btn" data-pseudo="隐私政策">隐私政策</button>
+    <span aria-hidden="true">·</span>
+    <button type="button" class="link-btn" data-pseudo="服务协议">服务协议</button>
+  </p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <p class="modal__icon" aria-hidden="true"><svg class="icon"><use href="#i-info"></use></svg></p>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--primary modal__ok" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

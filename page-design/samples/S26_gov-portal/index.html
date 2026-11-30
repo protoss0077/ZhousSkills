@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-theme-choice="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>办事大厅 · Zhous 公共服务门户</title>
+<!-- 主题热切换：首帧定主题，避免白闪 -->
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('theme');
+    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    theme = (saved && saved !== 'auto') ? saved : sys;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themeChoice = saved || 'auto';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.themeChoice = 'auto';
+  }
+  document.documentElement.style.backgroundColor = theme === 'dark' ? '#141414' : '#f0f2f5';
+})();
+</script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要服务</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 20 6v6c0 4.6-3.2 7.7-8 9-4.8-1.3-8-4.4-8-9V6l8-2.8Z"/><path d="m8.7 12 2.2 2.2 4.5-4.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.5 20.5"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.4 20c0-3.3 3-5.4 6.6-5.4s6.6 2.1 6.6 5.4"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.8 12h14.4"/><path d="m13.6 6.4 5.6 5.6-5.6 5.6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6.4 9.4 5.6 5.6 5.6-5.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.4 10.6 12 4.2l7.6 6.4V20H4.4v-9.4Z"/><path d="M9.6 20v-6h4.8v6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.8 12h16.4"/><path d="M12 3.6c2.4 2.2 3.6 5 3.6 8.4s-1.2 6.2-3.6 8.4c-2.4-2.2-3.6-5-3.6-8.4S9.6 5.8 12 3.6Z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4.8 20V5.2h9.6V20"/><path d="M14.4 9.6h4.8V20"/><path d="M8 8.4h3.2M8 12h3.2M8 15.6h3.2M17 12.6h.01M17 16.2h.01"/><path d="M3.2 20h17.6"/></symbol>
+  <symbol id="i-medical" viewBox="0 0 24 24"><path d="M9.6 3.6h4.8v6h6v4.8h-6v6H9.6v-6h-6V9.6h6v-6Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2S3.8 15.2 3.8 9.4a4.4 4.4 0 0 1 8.2-2.3 4.4 4.4 0 0 1 8.2 2.3c0 5.8-8.2 10.8-8.2 10.8Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4.4 16.4v-3l1.8-5h11.6l1.8 5v3"/><path d="M4.4 13.4h15.2"/><circle cx="7.6" cy="17.4" r="1.6"/><circle cx="16.4" cy="17.4" r="1.6"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="1.8"/><path d="M12 7v5h4.6"/><path d="M12 12l-3.4 3.4"/><path d="M8.6 15.4 6 21"/><path d="M12 12.6l4.8 4.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2V12l3.4 2.2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.4 16.8V11a5.6 5.6 0 0 1 11.2 0v5.8l1.6 2H4.8l1.6-2Z"/><path d="M10 20.4h4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 8.1h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21 20H3L12 3.8Z"/><path d="M12 9.6v4.6"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 3.8h3l1.4 4-2 1.4a12 12 0 0 0 6.2 6.2l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 6a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.4-5.6 6.4-10.4a6.4 6.4 0 1 0-12.8 0C5.6 15.4 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.4 3.6 5.8 13.6h5.2l-1 6.8 7.6-10h-5.2l1-6.8Z"/></symbol>
+  <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M4.8 20V6.4h14.4V20"/><path d="M9.6 4v4.4h4.8V4"/><path d="M12 11v5M9.6 13.6h4.8"/><path d="M3.2 20h17.6"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3.6" y="5.6" width="16.8" height="12.8" rx="2"/><path d="M3.6 10h16.8"/><path d="M7 14.4h3.2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3.6 7.6 4.2v8.4L12 20.4l-7.6-4.2V7.8L12 3.6Z"/><path d="M4.4 7.8 12 12l7.6-4.2"/><path d="M12 12v8.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.8" r="3.6"/><path d="M5.2 20.2c0-3.4 3-5.6 6.8-5.6s6.8 2.2 6.8 5.6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.4 19.6V4.4"/><path d="M4.4 19.6h15.2"/><path d="M8 16v-4.6M12 16V8.4M16 16v-6.4M20 16v-2.6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#" data-pseudo="办事大厅首页" aria-label="Zhous 公共服务门户首页">
+      <span class="brand__mark" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+      <span class="brand__text"><span class="brand__name">Zhous</span><span class="brand__sub">公共服务</span></span>
+    </a>
+    <p class="topbar__title">办事大厅</p>
+    <form class="search search--top" id="top-search" role="search" novalidate>
+      <label class="sr-only" for="top-q">搜索服务事项</label>
+      <div class="search__row">
+        <svg class="icon icon--sm search__icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+        <input class="search__input" id="top-q" name="q" type="search" autocomplete="off"
+               placeholder="搜索服务事项" aria-describedby="top-search-error">
+        <button type="submit" class="search__submit" aria-label="搜索服务">
+          <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+        </button>
+      </div>
+      <p class="field__error search__error" id="top-search-error" role="alert" hidden></p>
+    </form>
+    <div class="topbar__actions">
+      <button type="button" class="btn btn--ghost btn--login" data-pseudo="登录" aria-label="登录统一身份认证">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-login"></use></svg>
+        <span class="btn__text">登录</span>
+      </button>
+        <!-- THEME-SELECT:BEGIN（主题下拉，自动生成） -->
+        <div class="theme-select theme-select--topbar">
+          <button type="button" class="theme-select__trigger" data-theme-select
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"
+                  aria-label="选择主题，当前：跟随系统" title="选择主题">
+            <span class="theme-select__caption">当前主题：</span><span class="theme-select__value" data-theme-current>跟随系统</span>
+            <span class="theme-select__caret" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu theme-menu--down" id="theme-menu" role="menu" aria-label="主题选择" hidden>
+            <p class="theme-menu__label" role="presentation">主题</p>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="true" data-theme-value="auto"
+                    data-label="跟随系统" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">跟随系统</span>
+              <span class="theme-menu__hint">随系统深浅色变化</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="light"
+                    data-label="浅色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">浅色</span>
+            </button>
+            <button type="button" class="theme-menu__item" role="menuitemradio"
+                    aria-checked="false" data-theme-value="dark"
+                    data-label="深色" tabindex="-1">
+              <span class="theme-menu__check" aria-hidden="true">✓</span>
+              <span class="theme-menu__name">深色</span>
+            </button>
+          </div>
+        </div>
+        <!-- THEME-SELECT:END -->
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero__eyebrow">
+        <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>
+        Zhous 公共服务 · 一网通办
+      </p>
+      <h1 id="hero-title">一站办事，省心省力</h1>
+      <p class="hero__lead">社保、公积金、出入境、企业开办等 8 项高频服务集中办理，统一入口、一次认证、全程可查。</p>
+
+      <form class="search search--hero" id="hero-search" role="search" novalidate>
+        <label class="sr-only" for="hero-q">搜索服务事项</label>
+        <div class="search__row">
+          <svg class="icon search__icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+          <input class="search__input" id="hero-q" name="q" type="search" autocomplete="off"
+                 placeholder="搜索服务事项，如「社保」「公积金」"
+                 aria-describedby="hero-search-hint hero-search-error">
+          <button type="submit" class="search__submit">搜索</button>
+        </div>
+        <p class="field__error search__error" id="hero-search-error" role="alert" hidden></p>
+      </form>
+      <p class="hero__hint" id="hero-search-hint">支持按事项名称、职能关键词搜索，也可从下方主题分类进入。</p>
+
+      <dl class="hero__stats">
+        <div class="hero__stat">
+          <dd>1,284 <span>件</span></dd>
+          <dt>今日办件</dt>
+        </div>
+        <div class="hero__stat">
+          <dd>1,246 <span>项</span></dd>
+          <dt>在线可办事项</dt>
+        </div>
+        <div class="hero__stat">
+          <dd>2.4 <span>个工作日</span></dd>
+          <dt>平均办理时长</dt>
+        </div>
+      </dl>
+    </section>
+
+    <div class="main">
+      <div class="bento">
+
+        <section id="services" class="bento__card bento__services" aria-labelledby="services-title">
+          <div class="card-head">
+            <div>
+              <h2 id="services-title">高频办事</h2>
+              <p class="card-desc">8 项高频服务，按主题筛选或直接搜索。</p>
+            </div>
+            <p class="services__count" id="result-count" role="status" aria-live="polite">共 <strong id="result-num">8</strong> 项服务</p>
+          </div>
+
+          <div class="services__tools">
+            <div class="chips" role="group" aria-label="按服务主题筛选">
+              <button type="button" class="chip" data-filter-chip="all" aria-pressed="true"><span class="chip__mark" aria-hidden="true">✓</span>全部服务 <span class="chip__num">8</span></button>
+              <button type="button" class="chip" data-filter-chip="social" aria-pressed="false"><span class="chip__mark" aria-hidden="true">✓</span>社会保障 <span class="chip__num">2</span></button>
+              <button type="button" class="chip" data-filter-chip="fund" aria-pressed="false"><span class="chip__mark" aria-hidden="true">✓</span>公积金 <span class="chip__num">1</span></button>
+              <button type="button" class="chip" data-filter-chip="exit" aria-pressed="false"><span class="chip__mark" aria-hidden="true">✓</span>出入境 <span class="chip__num">1</span></button>
+              <button type="button" class="chip" data-filter-chip="biz" aria-pressed="false"><span class="chip__mark" aria-hidden="true">✓</span>企业开办 <span class="chip__num">1</span></button>
+              <button type="button" class="chip" data-filter-chip="medical" aria-pressed="false"><span class="chip__mark" aria-hidden="true">✓</span>医疗保障 <span class="chip__num">1</span></button>
+              <button type="button" class="chip" data-filter-chip="marriage" aria-pressed="false"><span class="chip__mark" aria-hidden="true">✓</span>婚育服务 <span class="chip__num">1</span></button>
+              <button type="button" class="chip" data-filter-chip="traffic" aria-pressed="false"><span class="chip__mark" aria-hidden="true">✓</span>交通出行 <span class="chip__num">1</span></button>
+            </div>
+          </div>
+
+          <div class="services__grid" id="services-grid">
+            <a class="tile" href="#" data-pseudo="社保查询" data-cat="social" data-keywords="社保 社会保险 养老 医疗 参保 缴费 查询 个人权益">
+              <span class="tile__top">
+                <span class="tile__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+                <span class="tile__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="tile__name">社保查询</span>
+              <span class="tile__meta">社会保障 · 在线办理</span>
+            </a>
+            <a class="tile" href="#" data-pseudo="公积金提取" data-cat="fund" data-keywords="公积金 住房 提取 租房 购房 还贷">
+              <span class="tile__top">
+                <span class="tile__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg></span>
+                <span class="tile__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="tile__name">公积金提取</span>
+              <span class="tile__meta">住房保障 · 在线办理</span>
+            </a>
+            <a class="tile" href="#" data-pseudo="出入境预约" data-cat="exit" data-keywords="出入境 护照 港澳 台湾 签注 预约">
+              <span class="tile__top">
+                <span class="tile__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg></span>
+                <span class="tile__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="tile__name">出入境预约</span>
+              <span class="tile__meta">出入境 · 预约办理</span>
+            </a>
+            <a class="tile" href="#" data-pseudo="企业开办" data-cat="biz" data-keywords="企业 开办 营业执照 印章 税务 登记 一网通办">
+              <span class="tile__top">
+                <span class="tile__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-building"></use></svg></span>
+                <span class="tile__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="tile__name">企业开办</span>
+              <span class="tile__meta">企业开办 · 一网通办</span>
+            </a>
+            <a class="tile" href="#" data-pseudo="医保报销" data-cat="medical" data-keywords="医保 医疗 报销 门诊 住院 费用">
+              <span class="tile__top">
+                <span class="tile__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-medical"></use></svg></span>
+                <span class="tile__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="tile__name">医保报销</span>
+              <span class="tile__meta">医疗保障 · 在线办理</span>
+            </a>
+            <a class="tile" href="#" data-pseudo="婚育登记" data-cat="marriage" data-keywords="婚育 结婚 生育 登记 预约">
+              <span class="tile__top">
+                <span class="tile__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg></span>
+                <span class="tile__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="tile__name">婚育登记</span>
+              <span class="tile__meta">婚育服务 · 预约办理</span>
+            </a>
+            <a class="tile" href="#" data-pseudo="交通出行" data-cat="traffic" data-keywords="交通 驾驶证 行驶证 违法 出行 车辆">
+              <span class="tile__top">
+                <span class="tile__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-car"></use></svg></span>
+                <span class="tile__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="tile__name">交通出行</span>
+              <span class="tile__meta">交通出行 · 在线办理</span>
+            </a>
+            <a class="tile" href="#" data-pseudo="残疾人服务" data-cat="social" data-keywords="残疾人 助残 补贴 康复 证件 社会保障">
+              <span class="tile__top">
+                <span class="tile__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-access"></use></svg></span>
+                <span class="tile__arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="tile__name">残疾人服务</span>
+              <span class="tile__meta">社会保障 · 在线办理</span>
+            </a>
+          </div>
+
+          <p class="services__empty" id="services-empty" hidden>
+            未找到匹配的服务，可尝试「社保」「公积金」或「企业开办》。
+            <button type="button" class="link-btn" id="btn-clear-search">清空搜索条件</button>
+          </p>
+
+          <div class="card-foot">
+            <p class="card-foot__note">按主题与关键词组合筛选，结果实时更新。</p>
+            <button type="button" class="card-link" data-pseudo="查看全部服务">查看全部服务
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="bento__card bento__progress" aria-labelledby="progress-title">
+          <div class="card-head">
+            <div>
+              <h2 id="progress-title">办事进度查询</h2>
+              <p class="card-desc">查询本人或本企业近 12 个月的办理进度。</p>
+            </div>
+          </div>
+
+          <form class="progress-form" id="progress-form" novalidate>
+            <div class="field" id="progress-field">
+              <label class="field__label" for="progress-no">受理编号 / 身份证号
+                <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span>
+              </label>
+              <input class="input" id="progress-no" name="receipt" type="text" required
+                     value="ZS-2026-11-0387" data-demo-value="ZS-2026-11-0387"
+                     placeholder="如 ZS-2026-11-0387"
+                     aria-describedby="progress-hint progress-error">
+              <p class="field__hint" id="progress-hint">支持本人及本企业事项，结果以短信通知为准。</p>
+              <p class="field__error" id="progress-error" role="alert" hidden></p>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">查询进度</button>
+          </form>
+
+          <div class="recent">
+            <div class="recent__head">
+              <h3>最近办理</h3>
+              <span class="recent__note">近 30 天</span>
+            </div>
+            <ul class="recent__list">
+              <li class="recent__item">
+                <p class="recent__title"><span>企业投资项目备案</span><span class="tag tag--warn">材料复核中</span></p>
+                <p class="recent__meta">受理编号 ZS-2026-11-0387 · 预计 2026-12-07 前办结</p>
+              </li>
+              <li class="recent__item">
+                <p class="recent__title"><span>公积金提取</span><span class="tag tag--success">已办结</span></p>
+                <p class="recent__meta">受理编号 GJ-2026-11-1024 · 2026-11-22 办结</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-foot">
+            <p class="card-foot__note">进度数据每日 08:00 同步。</p>
+            <button type="button" class="card-link" data-pseudo="查看全部办理记录">查看全部办理记录
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="bento__card bento__notices" aria-labelledby="notices-title">
+          <div class="card-head">
+            <div>
+              <h2 id="notices-title">通知公告</h2>
+              <p class="card-desc">政策发布、窗口调整与办事提醒。</p>
+            </div>
+            <p class="card-head__meta" id="notice-count" role="status" aria-live="polite">共 6 条</p>
+          </div>
+
+          <form class="notice-filter" aria-label="按类别筛选通知公告">
+            <label class="filter-opt">
+              <input type="radio" name="notice-cat" value="all" checked>
+              <span>全部 <span class="filter-opt__num" data-count-for="all">6</span></span>
+            </label>
+            <label class="filter-opt">
+              <input type="radio" name="notice-cat" value="notice">
+              <span>通知公告 <span class="filter-opt__num" data-count-for="notice">3</span></span>
+            </label>
+            <label class="filter-opt">
+              <input type="radio" name="notice-cat" value="policy">
+              <span>政策解读 <span class="filter-opt__num" data-count-for="policy">2</span></span>
+            </label>
+            <label class="filter-opt">
+              <input type="radio" name="notice-cat" value="remind">
+              <span>办事提醒 <span class="filter-opt__num" data-count-for="remind">1</span></span>
+            </label>
+          </form>
+
+          <ul class="notice-list">
+            <li class="notice" data-cat="notice">
+              <span class="tag tag--info">通知公告</span>
+              <a class="notice__title" href="#" data-pseudo="查看公告详情">关于 2026 年 12 月社保缴费基数申报的通知</a>
+              <time class="notice__date" datetime="2026-11-28">2026-11-28</time>
+            </li>
+            <li class="notice" data-cat="notice">
+              <span class="tag tag--info">通知公告</span>
+              <a class="notice__title" href="#" data-pseudo="查看公告详情">Zhous 政务服务大厅窗口调整公告</a>
+              <time class="notice__date" datetime="2026-11-26">2026-11-26</time>
+            </li>
+            <li class="notice" data-cat="notice">
+              <span class="tag tag--info">通知公告</span>
+              <a class="notice__title" href="#" data-pseudo="查看公告详情">公积金提取「一件事」上线试运行</a>
+              <time class="notice__date" datetime="2026-11-24">2026-11-24</time>
+            </li>
+            <li class="notice" data-cat="policy">
+              <span class="tag tag--success">政策解读</span>
+              <a class="notice__title" href="#" data-pseudo="查看公告详情">《政务服务事项办事指南（2026 版）》解读</a>
+              <time class="notice__date" datetime="2026-11-21">2026-11-21</time>
+            </li>
+            <li class="notice" data-cat="policy">
+              <span class="tag tag--success">政策解读</span>
+              <a class="notice__title" href="#" data-pseudo="查看公告详情">企业开办「一网通办」材料精简说明</a>
+              <time class="notice__date" datetime="2026-11-18">2026-11-18</time>
+            </li>
+            <li class="notice" data-cat="remind">
+              <span class="tag tag--warn">办事提醒</span>
+              <a class="notice__title" href="#" data-pseudo="查看公告详情">12 月 1 日起出入境预约时段调整提醒</a>
+              <time class="notice__date" datetime="2026-11-15">2026-11-15</time>
+            </li>
+          </ul>
+
+          <div class="card-foot">
+            <p class="card-foot__note">公告按发布时间倒序排列。</p>
+            <button type="button" class="card-link" data-pseudo="查看全部公告">更多公告
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="bento__card bento__convenience" aria-labelledby="convenience-title">
+          <div class="card-head">
+            <div>
+              <h2 id="convenience-title">便民服务</h2>
+              <p class="card-desc">生活缴费、预约、网点查询等常用服务。</p>
+            </div>
+          </div>
+
+          <div class="convenience__grid">
+            <a class="quick" href="#" data-pseudo="水电气缴费">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bolt"></use></svg></span>
+              <span class="quick__text">水电气缴费</span>
+            </a>
+            <a class="quick" href="#" data-pseudo="预约挂号">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hospital"></use></svg></span>
+              <span class="quick__text">预约挂号</span>
+            </a>
+            <a class="quick" href="#" data-pseudo="交通违法查询">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-car"></use></svg></span>
+              <span class="quick__text">交通违法查询</span>
+            </a>
+            <a class="quick" href="#" data-pseudo="社保卡挂失">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-card"></use></svg></span>
+              <span class="quick__text">社保卡挂失</span>
+            </a>
+            <a class="quick" href="#" data-pseudo="公积金查询">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"></use></svg></span>
+              <span class="quick__text">公积金查询</span>
+            </a>
+            <a class="quick" href="#" data-pseudo="快递查询">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-box"></use></svg></span>
+              <span class="quick__text">快递查询</span>
+            </a>
+            <a class="quick" href="#" data-pseudo="社区服务">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg></span>
+              <span class="quick__text">社区服务</span>
+            </a>
+            <a class="quick" href="#" data-pseudo="出入境办证点">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg></span>
+              <span class="quick__text">出入境办证点</span>
+            </a>
+          </div>
+
+          <div class="convenience__grid" id="convenience-more" hidden>
+            <a class="quick" href="#" data-pseudo="长者服务">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"></use></svg></span>
+              <span class="quick__text">长者服务</span>
+            </a>
+            <a class="quick" href="#" data-pseudo="无障碍导航">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-access"></use></svg></span>
+              <span class="quick__text">无障碍导航</span>
+            </a>
+            <a class="quick" href="#" data-pseudo="办事网点">
+              <span class="quick__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg></span>
+              <span class="quick__text">办事网点</span>
+            </a>
+          </div>
+
+          <div class="convenience__foot">
+            <p class="convenience__note">服务由 Zhous 政务服务中心提供，热线 12345。</p>
+            <button type="button" class="more-btn" id="btn-convenience-more" aria-expanded="false" aria-controls="convenience-more">
+              <span class="more-btn__label">展开长者与网点服务</span>
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="bento__card bento__data" aria-labelledby="data-title">
+          <div class="data__head">
+            <div>
+              <h2 id="data-title">服务数据</h2>
+              <p class="data__updated">更新至 2026-11-30 08:00 · 来源：Zhous 政务服务中心</p>
+            </div>
+            <button type="button" class="card-link" data-pseudo="查看统计月报">查看统计月报
+              <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+          <dl class="data__list">
+            <div class="data__item">
+              <dt>今日办件</dt>
+              <dd>1,284 <span>件</span> <em class="data__delta">↑ 6.2%</em></dd>
+            </div>
+            <div class="data__item">
+              <dt>在线可办事项</dt>
+              <dd>1,246 <span>项</span></dd>
+            </div>
+            <div class="data__item">
+              <dt>平均办理时长</dt>
+              <dd>2.4 <span>个工作日</span></dd>
+            </div>
+            <div class="data__item">
+              <dt>一次办结率</dt>
+              <dd>92.6 <span>%</span></dd>
+            </div>
+            <div class="data__item">
+              <dt>群众好评率</dt>
+              <dd>98.6 <span>%</span></dd>
+            </div>
+          </dl>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <p class="footnote">
+    <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg>
+    本页为风格样板，数据为演示用假数据；除服务搜索、服务分类筛选、通知公告分类筛选、便民服务展开收起、关闭弹层、主题切换外的操作均只弹出提示。
+  </p>
+
+  <footer class="site-foot">
+    <p>© 2026 Zhous 公共服务门户</p>
+    <p class="site-foot__links">
+      <span><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg> 服务热线 12345</span>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link-btn" data-pseudo="网站地图">网站地图</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link-btn" data-pseudo="隐私政策">隐私政策</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="link-btn" data-pseudo="无障碍说明">无障碍说明</button>
+    </p>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <p class="modal__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg></p>
+    <h2 class="modal__title" id="modal-title">样板页面，功能未实现</h2>
+    <p class="modal__desc" id="modal-desc">真实业务逻辑不在本样板范围内。</p>
+    <button type="button" class="btn btn--primary modal__ok" data-modal-close id="modal-ok">知道了</button>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

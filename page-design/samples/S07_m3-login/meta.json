@@ -1,0 +1,129 @@
+{
+  "id": "S07",
+  "name": "m3-login",
+  "task": "登录/注册（单卡居中）",
+  "style_source": "Material 3",
+  "style_keywords": [
+    "28px 大圆角卡片",
+    "色彩角色化（primary / container / surface）",
+    "层级阴影",
+    "浮动标签描边文本框",
+    "块面分明"
+  ],
+  "layout_width_strategy": "fixed",
+  "layout_skeleton": "单栏（居中卡片）",
+  "density": "comfortable",
+  "color_mode": "auto",
+  "palette": {
+    "bg": "#f0f2f5",
+    "surface": "#ffffff",
+    "text": "#1f1f1f",
+    "text_secondary": "#595959",
+    "accent": "#6750a4",
+    "accent_bg": "#f2ecf9",
+    "success": "#0d6b3f",
+    "warn": "#8a4b00",
+    "danger": "#b3362b",
+    "border_ctl": "#949494"
+  },
+  "typography": {
+    "font_family": "'Roboto', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif",
+    "base_size": "14px",
+    "line_height": "1.5",
+    "scale": [
+      "24px",
+      "18px",
+      "16px",
+      "15px",
+      "14px",
+      "13px",
+      "12px"
+    ]
+  },
+  "spacing_base": 4,
+  "radius": "28px",
+  "breakpoints": [],
+  "best_for": [
+    "登录 / 注册 / 找回密码这类单入口页面",
+    "需要品牌感与轻量表单的认证场景",
+    "桌面与窄屏都保持同一张居中小卡片"
+  ],
+  "not_for": [
+    "信息密集的后台列表与详情页",
+    "需要多栏布局的复杂页面",
+    "手机端要求卡片满宽铺满的场景（fixed 策略会出横向滚动）"
+  ],
+  "interactions": [
+    "Tab 切换（登录 / 注册，点击或 ←/→/Home/End 键盘，ARIA tabs 面板同步、标题同步）",
+    "密码显示切换（眼睛图标，input type 与 aria-pressed、aria-label 同步）",
+    "验证码换一张（重新生成 4 位数字，同步按钮 aria-label）",
+    "失焦即时校验（登录 3 项；注册 6 项，含密码强度与两次密码一致）",
+    "输入时自动重新校验，修正后错误即时消失；改密码会连带复验确认密码",
+    "提交前校验：有错时表单内汇总错误壳并把焦点移到错误汇总容器，全部通过才弹提示",
+    "Enter 提交（原生表单提交，等价于点主按钮）",
+    "关闭弹层（点「知道了」/ Esc / 点遮罩）",
+    "主题选择（下拉列表：跟随系统 / 浅色 / 深色，热切换不刷新、持久化）"
+  ],
+  "pseudo_interactions": [
+    {
+      "trigger": "点击「忘记密码？」",
+      "expected_result": "进入手机号 / 邮箱找回密码流程",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「微信登录」「企业微信登录」",
+      "expected_result": "跳转第三方授权登录",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「服务条款」「隐私政策」",
+      "expected_result": "打开条款 / 隐私政策页或抽屉",
+      "note": "样板未实现，弹提示"
+    },
+    {
+      "trigger": "点击「帮助中心」",
+      "expected_result": "打开帮助文档",
+      "note": "样板未实现，弹提示"
+    }
+  ],
+  "files": {
+    "html": [
+      "index.html"
+    ],
+    "css": [
+      "css/main.css",
+      "css/theme.css"
+    ],
+    "js": [
+      "js/main.js",
+      "js/theme.js"
+    ],
+    "assets": [],
+    "screenshot": [
+      "screenshot.png",
+      "screenshot-dark.png"
+    ]
+  },
+  "wcag": {
+    "body_contrast": "16.71:1",
+    "body_contrast_min": "5.29:1",
+    "large_text_contrast": "16.71:1",
+    "focus_visible": true,
+    "keyboard_reachable": true,
+    "note": "亮色：正文 #1c1b1f 在 #fffbfe 上 16.71:1；次要 #49454f 9.11:1；主色文字 #6750a4 6.28:1；错误 #b3261e 在错误底上 5.14:1；最小非禁用文本 5.29:1。暗色：正文 #e6e1e5 在 #1d1b20 上约 13:1；主色文字 #d0bcff 约 9:1；错误汇总 #ffb4ab 在 #93000a 上 5.51:1。两套主题均按渲染后逐元素实测，覆盖 hover / 选中 / 错误 / focus-visible 等交互态；禁用态按 WCAG 1.4.3 不活动组件不计入。 【M1 品牌色】Material 3 亮 accent #6750a4 对白 6.44:1，暗 accent #cfbcff 对 #141414 10.78:1，品牌填充白字 6.44:1。",
+    "accent_contrast": "6.44:1",
+    "accent_dark_contrast": "10.78:1",
+    "accent_strong_contrast": "6.44:1"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "theme_strategy": "CSS 变量 + data-theme 热切换；登录卡片页脚主题下拉（跟随系统 / 浅色 / 深色，可扩展）；scripts/apply_theme.py 生成，颜色唯一来源 scripts/theme/palette.json",
+  "assumptions": [
+    "本页为登录页，无顶栏；主题入口放在登录卡片页脚上方，触发器显示「当前主题：<名称>」，菜单向上展开。",
+    "主题只改颜色，不改 400px 卡片宽度、圆角、间距与登录流程。",
+    "M3 的 primary/container/state 层颜色由主题别名映射到统一令牌；深色下品牌紫保持色相、按暗色令牌取值。",
+    "首帧画布兜底常量为 L4-8 必需，单独登记。"
+  ]
+}
